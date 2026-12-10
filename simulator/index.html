@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boedak Berdasi — Playtesting Simulator (Alpha-26W3.1)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L9 7h6l-3-5z" />
+          <path d="M10 7l-2 11 4 4 4-4-2-11" />
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title-row">
+          <h1>Boedak Berdasi</h1>
+          <span class="version-pill">ALPHA-26W3.1</span>
+        </div>
+        <p>Playtesting Tabletop &amp; Monte Carlo Balance Lab</p>
+      </div>
+    </div>
+
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="tab-playtest">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="3" />
+          <circle cx="8.5" cy="8.5" r="1.2" fill="currentColor" />
+          <circle cx="15.5" cy="15.5" r="1.2" fill="currentColor" />
+          <circle cx="12" cy="12" r="1.2" fill="currentColor" />
+        </svg>
+        Meja Meeting
+      </button>
+      <button class="tab-btn" data-tab="tab-montecarlo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 3v18h18" />
+          <path d="M7 15l4-5 4 3 5-7" />
+        </svg>
+        Simulasi Massal
+      </button>
+      <button class="tab-btn" data-tab="tab-cards">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="4" width="12" height="16" rx="2" />
+          <path d="M16 7h2a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9" />
+        </svg>
+        Database Kartu
+      </button>
+      <button class="tab-btn" data-tab="tab-creator-v3">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 20h9" />
+          <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+        </svg>
+        Creator v3
+      </button>
+      <button class="tab-btn" data-tab="tab-rulebook">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+        </svg>
+        Rulebook
+      </button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: INTERACTIVE TABLETOP PLAYTEST -->
+    <section id="tab-playtest" class="tab-panel active">
+      <div class="card-panel toolbar">
+        <div class="toolbar-group">
+          <span class="field-chip">
+            Pemain
+            <select id="pt-players">
+              <option value="3">3P (Special)</option>
+              <option value="4">4P</option>
+              <option value="5">5P (Sweet Spot)</option>
+              <option value="6" selected>6P (Standard)</option>
+            </select>
+          </span>
+          <span class="field-chip">
+            Mode
+            <select id="pt-mode">
+              <option value="1v_ai" selected>1 Human vs AI</option>
+              <option value="all_ai">Watch All AI</option>
+              <option value="hotseat">All-Human Hotseat</option>
+            </select>
+          </span>
+          <span class="field-chip">
+            Durasi
+            <select id="pt-preset">
+              <option value="18" selected>18 Turn (6/5/4/3)</option>
+              <option value="12">12 Turn (4/3/3/2)</option>
+            </select>
+          </span>
+          <span class="field-chip">
+            Tekanan
+            <select id="pt-difficulty">
+              <option value="santai">Santai</option>
+              <option value="tegang" selected>Tegang (Standard)</option>
+              <option value="brutal">Brutal PHK</option>
+            </select>
+          </span>
+          <label class="toggle-label">
+            <input type="checkbox" id="pt-modules" />
+            Industri + CEO + Dept
+          </label>
+          <label class="toggle-label simple-mode-toggle" title="Hapus tabel batas Q1–Q4: lempar Dadu Beban Kerja (2–4 kartu) & cocokkan #Tag Situasi!">
+            <input type="checkbox" id="pt-simple-mode" />
+            ⚡ Mode Simpel (Tag + Dadu)
+          </label>
+        </div>
+
+        <div class="toolbar-group">
+          <button class="btn btn-primary btn-sm" id="btn-new-game">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            Game Baru
+          </button>
+          <button class="btn btn-ghost btn-sm" id="btn-step-ai">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+            Step Aksi
+          </button>
+          <button class="btn btn-ghost btn-sm" id="btn-step-turn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 19 22 12 13 5 13 19"/><polygon points="2 19 11 12 2 5 2 19"/></svg>
+            Step Turn
+          </button>
+          <button class="btn btn-accent btn-sm" id="btn-auto-play">
+            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            Auto-Play
+          </button>
+        </div>
+      </div>
+
+      <div class="playtest-grid">
+        <div class="tabletop-column">
+          <!-- CIRCULAR BOARDROOM ARENA (Opponents around empty felt card table, YOU at bottom) -->
+          <div class="boardroom-arena" id="boardroom-arena">
+            <div class="seat-row seat-row-top" id="seats-top"></div>
+            <div class="seat-side seat-side-left" id="seats-left"></div>
+
+            <!-- OPEN EMPTY CARD-GAME FELT TABLE -->
+            <div class="meja-direksi">
+              <!-- Compact Perimeter Status Bar on Table Rim -->
+              <div class="table-rim-top">
+                <!-- Single-Number Company KPI Badge -->
+                <div class="company-kpi-badge tabular" id="company-kpi-badge">
+                  <span class="ck-label">KPI PERUSAHAAN</span>
+                  <div class="ck-num-row">
+                    <span class="ck-num" id="company-kpi-num">15</span>
+                    <span class="ck-max">/20</span>
+                    <span class="ck-zone" id="company-kpi-zone">Stabil</span>
+                  </div>
+                </div>
+
+                <!-- Quarter / Turn / Deck HUD -->
+                <div class="hud-pills tabular" id="direksi-hud"></div>
+
+                <!-- Compact Clickable D6 Die -->
+                <div class="dice-mini-wrap">
+                  <div class="dice-face dice-mini clickable" id="dice-face-display" title="Klik untuk lempar Dadu Situasi">D6</div>
+                </div>
+              </div>
+
+              <!-- Subtle Active Situasi / CEO / Industri Ticker -->
+              <div class="table-ticker" id="table-ticker"></div>
+
+              <!-- EMPTY CENTER PLAY FELT (Played & Staged Cards Go Here!) -->
+              <div class="table-play-zone" id="table-play-zone"></div>
+
+              <!-- Contextual Table Action Bar (Roll / WheelSpin / Submit / End Turn) -->
+              <div class="table-controls-bar" id="table-controls-bar"></div>
+            </div>
+
+            <div class="seat-side seat-side-right" id="seats-right"></div>
+          </div>
+
+          <!-- YOUR SEAT & FANNED CARD HAND (Bottom of Table) -->
+          <div class="hand-dock" id="hand-dock"></div>
+        </div>
+
+        <!-- DOCKED LIVE MEETING LOG -->
+        <aside class="log-panel">
+          <div class="log-header">
+            <div class="log-title">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="16" y1="13" x2="8" y2="13" />
+                <line x1="16" y1="17" x2="8" y2="17" />
+              </svg>
+              Notulen Rapat
+            </div>
+            <span style="font-size:10.5px; color:var(--muted); font-weight:700;">LIVE</span>
+          </div>
+          <div class="log-filters" id="log-filters">
+            <button class="log-filter-btn active" data-filter="all">Semua</button>
+            <button class="log-filter-btn" data-filter="major">Krisis &amp; Fired</button>
+            <button class="log-filter-btn" data-filter="effects">NT &amp; Bonus</button>
+          </div>
+          <div class="log-list" id="meeting-log"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 2: MONTE CARLO BALANCE SIMULATOR -->
+    <section id="tab-montecarlo" class="tab-panel">
+      <div class="mc-layout">
+        <div class="card-panel">
+          <h3 style="margin:0 0 12px; font-size:14.5px; font-weight:800;">Parameter Simulasi</h3>
+
+          <div class="form-group">
+            <label>Jumlah Pemain (3–6)</label>
+            <select id="mc-players">
+              <option value="3">3 Pemain (Special Case)</option>
+              <option value="4">4 Pemain</option>
+              <option value="5">5 Pemain (Sweet Spot)</option>
+              <option value="6" selected>6 Pemain (Standard)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Turn per Triwulan (Q1 / Q2 / Q3 / Q4)</label>
+            <div class="q-inputs">
+              <input type="number" id="mc-q1" value="6" min="1" max="10" />
+              <input type="number" id="mc-q2" value="5" min="1" max="10" />
+              <input type="number" id="mc-q3" value="4" min="1" max="10" />
+              <input type="number" id="mc-q4" value="3" min="1" max="10" />
+            </div>
+            <div style="display:flex; gap:6px; margin-top:7px;">
+              <button class="btn btn-ghost btn-sm" id="btn-preset-18" style="flex:1; justify-content:center;">18T Alpha</button>
+              <button class="btn btn-ghost btn-sm" id="btn-preset-12" style="flex:1; justify-content:center;">12T Fast</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Tingkat Tekanan Kantor (Difficulty)</label>
+            <select id="mc-difficulty">
+              <option value="santai">Santai (Ramah Pemula · ~80% Win)</option>
+              <option value="tegang" selected>Tegang (Standard Seimbang · ~58% Win)</option>
+              <option value="brutal">Brutal PHK (Hardcore · Krisis Berat)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Reputasi Awal Perusahaan (10–20)</label>
+            <input type="number" id="mc-rep" value="15" min="10" max="20" />
+          </div>
+
+          <div class="form-group">
+            <label>Penalti Reputasi Dadu Merah</label>
+            <select id="mc-red-rep">
+              <option value="-2" selected>-2 Reputasi (Standard Alpha)</option>
+              <option value="-1">-1 Reputasi (Lebih Lunak)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Probabilitas Lupa Etika per Presentasi (%)</label>
+            <input type="number" id="mc-etiquette" value="8" min="0" max="50" />
+          </div>
+
+          <div class="form-group">
+            <label>Asumsi Durasi per Presentasi (detik)</label>
+            <input type="number" id="mc-sec" value="45" min="15" max="120" />
+          </div>
+
+          <div class="form-group">
+            <label>Jumlah Simulasi (Iterasi)</label>
+            <select id="mc-iters">
+              <option value="200">200 Game (Cepat)</option>
+              <option value="500" selected>500 Game (Standar)</option>
+              <option value="1000">1.000 Game (Akurat)</option>
+              <option value="3000">3.000 Game (Presisi Tinggi)</option>
+            </select>
+          </div>
+
+          <div style="margin:10px 0; border-top:1px solid var(--border); padding-top:8px;">
+            <label class="check-row toggle-label">
+              <span>⚡ Mode Simpel (Situasi Tag + Dadu)</span>
+              <input type="checkbox" id="mc-simple-mode" />
+            </label>
+            <label class="check-row toggle-label">
+              <span>Memo Triwulan (Buff/Debuff)</span>
+              <input type="checkbox" id="mc-memo" checked />
+            </label>
+            <label class="check-row toggle-label">
+              <span>Agenda Pribadi (Hidden Mission)</span>
+              <input type="checkbox" id="mc-agenda" checked />
+            </label>
+            <label class="check-row toggle-label">
+              <span>Sticky Notes &amp; Interupsi "Maaf!"</span>
+              <input type="checkbox" id="mc-sticky" checked />
+            </label>
+            <label class="check-row toggle-label">
+              <span>Surat Peringatan (SP3 First-Strike)</span>
+              <input type="checkbox" id="mc-sp3" checked />
+            </label>
+            <label class="check-row toggle-label">
+              <span>Sinergi 4-Tag (Combo &amp; Tutup Lubang)</span>
+              <input type="checkbox" id="mc-synergy" checked />
+            </label>
+            <label class="check-row toggle-label">
+              <span>Kelalaian Tertutup (Face Down)</span>
+              <input type="checkbox" id="mc-blind-kel" checked />
+            </label>
+            <label class="check-row toggle-label">
+              <span>Payday +1 Reputasi</span>
+              <input type="checkbox" id="mc-payday-rep" checked />
+            </label>
+            <label class="check-row toggle-label">
+              <span>Industri + CEO + Departemen</span>
+              <input type="checkbox" id="mc-modules" />
+            </label>
+            <label class="check-row toggle-label">
+              <span>Mode 3P: SP3/Demosi Q1–Q2</span>
+              <input type="checkbox" id="mc-3p-sp3" checked />
+            </label>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:8px; margin-top:12px;">
+            <button class="btn btn-primary" id="btn-run-mc" style="justify-content:center;">Jalankan Simulasi</button>
+            <button class="btn btn-accent" id="btn-compare-presets" style="justify-content:center;">Bandingkan 18T vs 12T</button>
+            <button class="btn btn-ghost" id="btn-compare-simple" style="justify-content:center;">⚡ Bandingkan Standard vs Simpel</button>
+          </div>
+        </div>
+
+        <div>
+          <div id="mc-compare-container"></div>
+          <div class="kpi-metrics-grid" id="mc-metrics"></div>
+
+          <div class="charts-grid">
+            <div class="chart-box">
+              <h4>Kurva Reputasi Perusahaan &amp; KPI Penyintas per Turn</h4>
+              <div id="mc-trajectory-chart"></div>
+            </div>
+            <div class="chart-box">
+              <h4>Rata-rata Pemecatan per Triwulan</h4>
+              <div id="mc-fired-chart"></div>
+            </div>
+          </div>
+
+          <div class="card-panel">
+            <h4 style="margin:0 0 10px; font-size:13.5px; font-weight:800;">Diagnostik Balancing Otomatis</h4>
+            <div id="mc-insights"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: CARD DATABASE BROWSER & CARD CREATOR STUDIO -->
+    <section id="tab-cards" class="tab-panel">
+      <!-- Card Creator Studio (Collapsible) -->
+      <div class="card-panel creator-studio" id="card-creator-panel" style="display:none; margin-bottom:14px;">
+        <div class="creator-header">
+          <div>
+            <h3 style="margin:0; font-size:15.5px; font-weight:800;">Card Creator Studio — Buat &amp; Uji Kartu Kustom</h3>
+            <p style="margin:3px 0 0; font-size:12px; color:var(--muted);">
+              Generate nama otomatis, atur nilai KPI/Rep, pilih template logika <strong>Jika → Maka</strong>, lalu simpan langsung ke deck aktif!
+            </p>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn btn-accent btn-sm" id="btn-creator-random-all">🎲 Acak 1 Kartu Penuh</button>
+            <button class="btn btn-ghost btn-sm" id="btn-creator-close">Tutup Studio</button>
+          </div>
+        </div>
+
+        <div class="creator-grid">
+          <!-- Left: Form Controls -->
+          <div class="creator-form">
+            <input type="hidden" id="cc-editing-id" value="" />
+
+            <div class="cc-row">
+              <div class="form-group" style="flex:1; margin:0;">
+                <label>Nama Kartu</label>
+                <div style="display:flex; gap:6px;">
+                  <input type="text" id="cc-name" placeholder="Klik Acak Nama atau ketik sendiri..." />
+                  <button class="btn btn-primary btn-sm" id="btn-gen-name" type="button" style="white-space:nowrap;">🎲 Acak Nama</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="cc-row cc-cols-4">
+              <div class="form-group" style="margin:0;">
+                <label>Kategori Deck</label>
+                <select id="cc-category">
+                  <option value="kinerja">Kinerja (Hijau)</option>
+                  <option value="kelalaian">Kelalaian (Merah)</option>
+                  <option value="sikap">Aksi / Sikap (Pink)</option>
+                  <option value="situasi">Situasi (Kuning)</option>
+                </select>
+              </div>
+              <div class="form-group" style="margin:0;">
+                <label>Tag Kantor</label>
+                <select id="cc-tag">
+                  <option value="Dokumen">#Dokumen</option>
+                  <option value="Politisi">#Politisi</option>
+                  <option value="Operasional">#Operasional</option>
+                  <option value="Keuangan">#Keuangan</option>
+                </select>
+              </div>
+              <div class="form-group" style="margin:0;">
+                <label>Level / Timing</label>
+                <select id="cc-level"></select>
+              </div>
+              <div class="form-group" style="margin:0;">
+                <label>Jumlah (Copies)</label>
+                <input type="number" id="cc-copies" value="1" min="1" max="5" />
+              </div>
+            </div>
+
+            <!-- Standard Values (Kinerja / Kelalaian / Sikap) -->
+            <div class="cc-row cc-cols-2" id="cc-stats-standard">
+              <div class="form-group" style="margin:0;">
+                <label>KPI Pribadi: <strong id="cc-kpi-val" style="color:var(--gold-bright);">+1</strong></label>
+                <input type="range" id="cc-kpi" min="-4" max="4" step="1" value="1" />
+              </div>
+              <div class="form-group" style="margin:0;">
+                <label>Reputasi Perusahaan: <strong id="cc-rep-val" style="color:#60a5fa;">+1</strong></label>
+                <input type="range" id="cc-rep" min="-4" max="4" step="1" value="1" />
+              </div>
+            </div>
+
+            <!-- Situasi Values (Shown only when Category = Situasi) -->
+            <div class="cc-row cc-cols-3" id="cc-stats-situasi" style="display:none;">
+              <div class="form-group" style="margin:0;">
+                <label>Reputasi: <strong id="cc-sit-rep-val">-1</strong></label>
+                <input type="range" id="cc-sit-rep" min="-3" max="3" step="1" value="-1" />
+              </div>
+              <div class="form-group" style="margin:0;">
+                <label>Semua Manajer KPI: <strong id="cc-sit-allkpi-val">-1</strong></label>
+                <input type="range" id="cc-sit-allkpi" min="-2" max="2" step="1" value="-1" />
+              </div>
+              <div class="form-group" style="margin:0;">
+                <label>Tunjuk Bos (Acak) KPI: <strong id="cc-sit-rng-val">0</strong></label>
+                <input type="range" id="cc-sit-rng" min="-3" max="0" step="1" value="0" />
+              </div>
+            </div>
+
+            <!-- Logic & Effect Mechanism Template Builder -->
+            <div class="cc-logic-box" id="cc-logic-box">
+              <div class="cc-logic-title">Template Mekanisme &amp; Logika Efek (Syarat Jika → Efek Maka)</div>
+              <div class="cc-row cc-cols-2">
+                <div class="form-group" style="margin:0;">
+                  <label>Syarat (Jika)</label>
+                  <select id="cc-cond-type">
+                    <option value="none">Langsung (Tanpa Syarat · F2)</option>
+                    <option value="self_kritis">Jika KPI Anda Kritis (1–5)</option>
+                    <option value="self_pengawasan">Jika KPI Anda Pengawasan/Kritis (≤ 10)</option>
+                    <option value="self_aman">Jika KPI Anda Aman (11–15)</option>
+                    <option value="company_low">Jika Perusahaan Evaluasi/Krisis (≤ 10)</option>
+                    <option value="company_high">Jika Perusahaan Stabil/Sangat Baik (≥ 11)</option>
+                    <option value="tag_combo">Jika Main 2+ kartu Tag sama</option>
+                    <option value="next_safe">Jika Manajer berikut Aman/Pengawasan</option>
+                    <option value="interrupt_tag">Jika Rival main Tag ini (Interupsi MA'AF, PAK!)</option>
+                  </select>
+                </div>
+                <div class="form-group" style="margin:0;">
+                  <label>Efek Mekanisme (Maka)</label>
+                  <select id="cc-effect-type">
+                    <option value="none">Tidak ada efek ekstra (KPI &amp; Rep dasar saja)</option>
+                    <option value="gain_kpi">Maka +X KPI Pribadi</option>
+                    <option value="gain_rep">Maka +X Reputasi Perusahaan</option>
+                    <option value="lose_rep">Maka -X Reputasi Perusahaan</option>
+                    <option value="gain_bonus">Maka +X Token Bonus</option>
+                    <option value="gain_shield">Maka +X KPI Shield (Tameng)</option>
+                    <option value="mitigate_kelalaian">Asuransi Kontradiksi + Redam X KPI Kelalaian</option>
+                    <option value="shift_blame_highest">Lempar Salah (+1 KPI Diri, Rival Tertinggi -X KPI)</option>
+                    <option value="lose_kpi_next">Manajer Berikutnya -X KPI</option>
+                    <option value="lose_kpi_rng">Tunjuk Bos (Acak) 1 Manajer -X KPI</option>
+                    <option value="apply_sticky">Tempel Sticky Note ke Rival KPI Tertinggi</option>
+                    <option value="force_draw_kel">Paksa Rival tarik +X Kelalaian</option>
+                    <option value="steal_bonus">Curi X Token Bonus dari Rival Tertinggi</option>
+                    <option value="heal_kritis_all">Semua Manajer Kritis +X KPI</option>
+                    <option value="nt_shield_self">[NT 90°] +X KPI Shield di Turn Depan</option>
+                    <option value="nt_punish_rival">[NT 90°] Rival buka Kelalaian → -X KPI &amp; +1 Kel</option>
+                  </select>
+                </div>
+              </div>
+              <div class="cc-row cc-cols-2" style="margin-top:8px;">
+                <div class="form-group" style="margin:0;">
+                  <label>Besar Efek (X): <strong id="cc-eff-amt-val">1</strong></label>
+                  <input type="range" id="cc-eff-amt" min="1" max="3" step="1" value="1" />
+                </div>
+                <div class="form-group" style="margin:0;">
+                  <label>Sticky Note (khusus efek Sticky / INT)</label>
+                  <select id="cc-sticky-id">
+                    <option value="revisi">[REVISI] (#Dokumen)</option>
+                    <option value="diincer">[DIINCER BOS] (#Politisi)</option>
+                    <option value="lembur">[LEMBUR] (#Operasional)</option>
+                    <option value="beku_budget">[BEKU BUDGET] (#Keuangan)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="cc-row">
+              <div class="form-group" style="flex:1; margin:0;">
+                <label>Teks Efek di Kartu (otomatis dibuat — bisa diedit manual)</label>
+                <input type="text" id="cc-effect-text" placeholder="Otomatis terisi dari nilai & logika di atas..." />
+              </div>
+            </div>
+
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:4px;">
+              <button class="btn btn-primary" id="btn-cc-save" type="button">Simpan ke Deck Aktif</button>
+              <button class="btn btn-ghost btn-sm" id="btn-cc-copy-js" type="button">📋 Copy Kode JS</button>
+              <button class="btn btn-ghost btn-sm" id="btn-cc-reset" type="button">Reset Form</button>
+              <span id="cc-status-msg" style="font-size:11.5px; color:#4ade80; font-weight:700;"></span>
+            </div>
+          </div>
+
+          <!-- Right: Live Card Preview + Effect Impact Bar -->
+          <div class="creator-preview-col">
+            <div class="creator-preview-title">PREVIEW KARTU &amp; EFFECT BAR</div>
+            <div id="cc-live-card-slot" class="cc-live-card-slot"></div>
+            <div id="cc-live-effect-bar" class="cc-live-effect-bar"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-panel">
+        <div class="db-toolbar">
+          <div>
+            <h3 style="margin:0; font-size:15.5px; font-weight:800;" id="db-heading">Database Kartu Playtest (200+ Kartu)</h3>
+            <p style="margin:3px 0 0; font-size:12px; color:var(--muted);">
+              Bandingkan Effect Bar semua kartu, filter per Tag, atau klik <strong>+ Buat Kartu</strong> / <strong>Edit</strong> untuk mengubah deck live.
+            </p>
+          </div>
+          <div class="db-toolbar-actions">
+            <button class="btn btn-primary btn-sm" id="btn-toggle-creator">+ Buat Kartu</button>
+            <div class="view-toggle" id="db-view-toggle">
+              <button class="vt-btn active" data-view="grid" title="Tampilan Grid Kartu">⊞ Kartu</button>
+              <button class="vt-btn" data-view="list" title="Tampilan Tabel List">☰ List</button>
+            </div>
+            <select id="db-tag-filter" class="db-select">
+              <option value="all">Semua Tag</option>
+              <option value="Dokumen">#Dokumen</option>
+              <option value="Politisi">#Politisi</option>
+              <option value="Operasional">#Operasional</option>
+              <option value="Keuangan">#Keuangan</option>
+            </select>
+            <input type="text" id="db-search" placeholder="Cari nama, tag, efek, atau syarat..." style="width:220px; max-width:100%; padding:7px 11px; border-radius:8px; background:var(--surface-2); color:var(--ink); border:1px solid var(--border); font-family:inherit; font-size:12.5px;" />
+          </div>
+        </div>
+        <div class="filter-pills" id="db-filters"></div>
+        <div id="db-container"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: DEDICATED CARD CREATOR v3.0 (EDISI TUMPUKAN RAPAT) -->
+    <section id="tab-creator-v3" class="tab-panel">
+      <div class="card-panel creator-studio" style="margin-bottom:14px;">
+        <div class="creator-header">
+          <div>
+            <h3 style="margin:0; font-size:16px; font-weight:800;">✨ Card Creator v3.1 — Kartu Kotak 1:1 (65×65 mm) &amp; Deck per Departemen</h3>
+            <p style="margin:3px 0 0; font-size:12px; color:var(--muted);">
+              Skala <strong>KPI Cap 10 · Rep Cap 15 · 6 Deck Dept (50/50)</strong> · Preview <strong>Kotak 1:1</strong> · Cetak <strong>12 Kartu (3×4) per A4</strong>!
+            </p>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <a class="btn btn-ghost btn-sm" href="Boedak_Berdasi_Playmat_A4.pdf" target="_blank" download style="text-decoration:none;">📥 Playmat A4 PDF</a>
+            <a class="btn btn-ghost btn-sm" href="Boedak_Berdasi_Rulebook_v3.pdf" target="_blank" download style="text-decoration:none;">📥 Rulebook v3.1 PDF</a>
+            <button class="btn btn-accent btn-sm" id="btn-v3-random-all" type="button">🎲 Acak 1 Kartu 1:1</button>
+            <button class="btn btn-primary btn-sm" id="btn-v3-print-sheet" type="button">🖨️ Cetak Kartu 1:1 (12/A4)</button>
+          </div>
+        </div>
+
+        <div class="creator-grid">
+          <div class="creator-form">
+            <input type="hidden" id="v3-editing-id" value="" />
+
+            <div class="cc-row cc-cols-2">
+              <div class="form-group" style="margin:0;">
+                <label>Nama Kartu v3.1 (Kotak 1:1)</label>
+                <div style="display:flex; gap:6px;">
+                  <input type="text" id="v3-name" placeholder="Klik Acak Nama atau ketik sendiri..." />
+                  <button class="btn btn-primary btn-sm" id="btn-v3-gen-name" type="button" style="white-space:nowrap;">🎲 Acak Nama</button>
+                </div>
+              </div>
+              <div class="form-group" style="margin:0;">
+                <label>Deck Departemen Pemilik</label>
+                <select id="v3-dept">
+                  <option value="it">📄 Legal / IT (#Dokumen)</option>
+                  <option value="mkt">🗣️ Marketing / PR (#Politisi)</option>
+                  <option value="ops">⚙️ Operasional (#Operasional)</option>
+                  <option value="fin">💰 Finance (#Keuangan)</option>
+                  <option value="hrd">👔 HRD (#Dok + #Pol)</option>
+                  <option value="sls">📈 Sales (#Keu + #Ops)</option>
+                  <option value="umum">🏢 Deck Tengah (Situasi / Kelalaian)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="cc-row cc-cols-4">
+              <div class="form-group" style="margin:0;">
+                <label>Kategori v3.0</label>
+                <select id="v3-category">
+                  <option value="kinerja">Kinerja (Hijau · +Efek Tumpukan)</option>
+                  <option value="aksi">Aksi / Interupsi (Pink)</option>
+                  <option value="kelalaian">Kelalaian (Merah · Deck Tengah)</option>
+                  <option value="situasi">Situasi (Kuning · #Tag Fokus)</option>
+                </select>
+              </div>
+              <div class="form-group" style="margin:0;">
+                <label>Tag Kantor (Kombo Memo)</label>
+                <select id="v3-tag">
+                  <option value="Dokumen">#Dokumen → [REVISI]</option>
+                  <option value="Politisi">#Politisi → [DIINCER BOS]</option>
+                  <option value="Operasional">#Operasional → [LEMBUR]</option>
+                  <option value="Keuangan">#Keuangan → [BEKU BUDGET]</option>
+                </select>
+              </div>
+              <div class="form-group" style="margin:0;">
+                <label>Tipe / Level</label>
+                <select id="v3-level"></select>
+              </div>
+              <div class="form-group" style="margin:0;">
+                <label>Lembar (Copies)</label>
+                <input type="number" id="v3-copies" value="2" min="1" max="8" />
+              </div>
+            </div>
+
+            <div class="cc-row cc-cols-2">
+              <div class="form-group" style="margin:0;">
+                <label>KPI Manajer (Skala 0–10): <strong id="v3-kpi-val" style="color:var(--gold-bright);">+1</strong></label>
+                <input type="range" id="v3-kpi" min="-3" max="3" step="1" value="1" />
+              </div>
+              <div class="form-group" style="margin:0;">
+                <label>Reputasi Perusahaan (Skala 0–15): <strong id="v3-rep-val" style="color:#60a5fa;">+1</strong></label>
+                <input type="range" id="v3-rep" min="-3" max="3" step="1" value="1" />
+              </div>
+            </div>
+
+            <div class="cc-logic-box">
+              <div class="cc-logic-title">Template Logika Tumpukan v3.0 (Syarat Jika → Efek Maka / Memo)</div>
+              <div class="cc-row cc-cols-2">
+                <div class="form-group" style="margin:0;">
+                  <label>Syarat Tumpukan (Jika)</label>
+                  <select id="v3-cond-type">
+                    <option value="none">Langsung (Tanpa Syarat)</option>
+                    <option value="prev_same_tag" selected>Jika kartu tepat sebelum Anda sama #Tag (-1)</option>
+                    <option value="prev2_same_tag">Jika 2 kartu sebelumnya bertag sama (-2)</option>
+                    <option value="stack_tag_2">Jika sudah ada 2+ kartu #Tag ini di tumpukan</option>
+                    <option value="stack_len_3">Jika sudah ada 3+ kartu di tumpukan turn ini</option>
+                    <option value="first_in_stack">Jika main Pertama (Kartu #1) di tumpukan</option>
+                    <option value="self_kritis">Jika KPI Anda Kritis (1–3)</option>
+                    <option value="self_aman">Jika KPI Anda Aman (8–10)</option>
+                    <option value="company_low">Jika Perusahaan Evaluasi/Krisis (≤ 7)</option>
+                    <option value="has_memo">Jika ada Memo yang menempel di Anda</option>
+                    <option value="interrupt_tag">✋ INTERUPSI "MA'AF, PAK!" (+1 Kelalaian Tertutup)</option>
+                  </select>
+                </div>
+                <div class="form-group" style="margin:0;">
+                  <label>Mekanisme Efek (Maka)</label>
+                  <select id="v3-effect-type">
+                    <option value="none">Stat Dasar saja (KPI &amp; Rep)</option>
+                    <option value="gain_bonus" selected>Maka +X Token Bonus</option>
+                    <option value="gain_kpi">Maka +X KPI Ekstra</option>
+                    <option value="gain_rep">Maka +X Reputasi Perusahaan</option>
+                    <option value="peel_memo">Maka copot 1 Memo yang menempel di Anda</option>
+                    <option value="trigger_memo">📌 Terbit Memo #Tag ([REVISI]/[DIINCER]/[LEMBUR]/[BEKU])</option>
+                    <option value="hit_prev_player">⚔️ Pemilik kartu tepat sebelum Anda -X KPI</option>
+                    <option value="hit_next_player">⚔️ Pemain berikutnya -X KPI</option>
+                    <option value="counter_interrupt">✋ Counter Kinerja Rival &amp; -X KPI + Memo (+1 Kelalaian)</option>
+                    <option value="force_kel">🃏 Paksa Target tarik +X Kelalaian Tertutup</option>
+                    <option value="steal_prev_bonus">💰 Curi X Bonus dari pemilik kartu sebelumnya</option>
+                    <option value="backfire_same_tag">💥 [Kelalaian] Senjata Makan Tuan (cocok Interupsi = -1 KPI)</option>
+                    <option value="leak_stack">💥 [Kelalaian] Tumpukan Bocor (imbas -X KPI ke Tag sama)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="cc-row" style="margin-top:8px;">
+                <div class="form-group" style="margin:0;">
+                  <label>Besar Efek (X): <strong id="v3-eff-amt-val">1</strong></label>
+                  <input type="range" id="v3-eff-amt" min="1" max="3" step="1" value="1" />
+                </div>
+              </div>
+            </div>
+
+            <div class="cc-row">
+              <div class="form-group" style="flex:1; margin:0;">
+                <label>Teks Efek di Kartu (otomatis dibuat — bisa diedit manual)</label>
+                <input type="text" id="v3-effect-text" placeholder="Otomatis terisi dari logika v3.0..." />
+              </div>
+            </div>
+
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+              <button class="btn btn-primary" id="btn-v3-save" type="button">Simpan ke Deck v3.1</button>
+              <button class="btn btn-ghost btn-sm" id="btn-v3-export-json" type="button">📤 Export JSON</button>
+              <button class="btn btn-ghost btn-sm" id="btn-v3-load-starter" type="button">⚡ Reset Full Kit 6 Dept (104 Kartu)</button>
+              <button class="btn btn-ghost btn-sm" id="btn-v3-reset" type="button">Reset Form</button>
+              <span id="v3-status-msg" style="font-size:11.5px; color:#4ade80; font-weight:700;"></span>
+            </div>
+          </div>
+
+          <div class="creator-preview-col">
+            <div class="creator-preview-title">PREVIEW KARTU KOTAK 1:1 (65×65 mm) &amp; EFFECT BAR</div>
+            <div id="v3-live-card-slot" class="cc-live-card-slot v3-sq-slot"></div>
+            <div id="v3-live-effect-bar" class="cc-live-effect-bar"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-panel">
+        <div class="db-toolbar">
+          <div>
+            <h3 style="margin:0; font-size:15.5px; font-weight:800;" id="v3-deck-heading">Deck Playtest v3.1 Kotak 1:1</h3>
+            <p style="margin:3px 0 0; font-size:12px; color:var(--muted);">
+              Filter per Departemen lalu klik <strong>🖨️ Cetak Kartu 1:1 (12/A4)</strong> untuk print seluruh kit (9 lembar A4) atau 1 departemen saja (1 lembar A4)!
+            </p>
+          </div>
+          <div class="db-toolbar-actions">
+            <div class="view-toggle" id="v3-view-toggle">
+              <button class="vt-btn" data-view="grid">⊞ 1:1</button>
+              <button class="vt-btn active" data-view="list">☰ List</button>
+            </div>
+            <select id="v3-dept-filter" class="db-select">
+              <option value="all">Semua Deck Dept</option>
+              <option value="it">📄 Legal / IT (12)</option>
+              <option value="mkt">🗣️ Marketing / PR (12)</option>
+              <option value="ops">⚙️ Operasional (12)</option>
+              <option value="fin">💰 Finance (12)</option>
+              <option value="hrd">👔 HRD (12)</option>
+              <option value="sls">📈 Sales (12)</option>
+              <option value="umum">🏢 Tengah (Sit/Kel)</option>
+            </select>
+            <select id="v3-tag-filter" class="db-select">
+              <option value="all">Semua Tag</option>
+              <option value="Dokumen">#Dokumen</option>
+              <option value="Politisi">#Politisi</option>
+              <option value="Operasional">#Operasional</option>
+              <option value="Keuangan">#Keuangan</option>
+            </select>
+            <input type="text" id="v3-search" placeholder="Cari kartu v3..." style="width:200px; max-width:100%; padding:7px 11px; border-radius:8px; background:var(--surface-2); color:var(--ink); border:1px solid var(--border); font-family:inherit; font-size:12.5px;" />
+          </div>
+        </div>
+        <div class="filter-pills" id="v3-filters"></div>
+        <div id="v3-deck-container"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: INTERACTIVE RULEBOOK (v3.0 & v2.2) -->
+    <section id="tab-rulebook" class="tab-panel">
+      <div class="rb-layout">
+        <aside class="card-panel rb-sidebar">
+          <div class="rb-sidebar-head">
+            <h3 style="margin:0; font-size:14.5px; font-weight:800;">Daftar Isi Rulebook</h3>
+            <span class="version-pill" id="rb-ver-badge" style="font-size:10px;">v3.0</span>
+          </div>
+          <div class="view-toggle" id="rb-edition-toggle" style="width:100%; margin-bottom:10px;">
+            <button class="vt-btn active" data-ed="v3" style="flex:1;">v3.0 Tumpukan</button>
+            <button class="vt-btn" data-ed="v2" style="flex:1;">v2.2 Standard</button>
+          </div>
+          <input type="text" id="rb-search" placeholder="Cari aturan (mis. Lembur, SP3, Memo)..." class="rb-search-input" />
+          <nav class="rb-toc" id="rb-toc"></nav>
+          <div style="margin-top:12px; padding-top:10px; border-top:1px solid var(--border); display:flex; flex-direction:column; gap:6px;">
+            <a class="btn btn-accent btn-sm" href="Boedak_Berdasi_Rulebook_v3.pdf" target="_blank" download style="justify-content:center; text-decoration:none;">📥 Download Rulebook v3.1 PDF</a>
+            <a class="btn btn-ghost btn-sm" href="Boedak_Berdasi_Playmat_A4.pdf" target="_blank" download style="justify-content:center; text-decoration:none;">📥 Download Playmat A4 PDF</a>
+            <button class="btn btn-primary btn-sm" id="btn-rb-print" style="justify-content:center;">🖨️ Cetak Halaman Ini</button>
+          </div>
+        </aside>
+
+        <div class="rb-main" id="rb-content"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal: Hak Pilih Eksekutif (Scry 3 Pick 1) -->
+  <div class="modal-backdrop" id="scry-modal">
+    <div class="modal-box">
+      <h3 style="margin:0 0 6px; font-size:16px;">Hak Pilih Eksekutif — Pilih 1 dari 3 Kartu</h3>
+      <p style="margin:0 0 16px; font-size:12.5px; color:var(--muted);">
+        Klik 1 kartu untuk diambil ke tangan Anda. 2 kartu lainnya dikembalikan ke deck.
+      </p>
+      <div class="cards-row" id="scry-cards-container" style="justify-content:center;"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Agenda Pribadi Rahasia -->
+  <div class="modal-backdrop" id="agenda-modal">
+    <div class="modal-box" style="max-width:460px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="margin:0; font-size:15.5px;">Agenda Pribadi Rahasia Anda</h3>
+        <button class="btn btn-ghost btn-sm" id="btn-close-agenda">Tutup</button>
+      </div>
+      <div id="agenda-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Floating Card Hover Preview Inspector -->
+  <div class="card-hover-preview" id="card-hover-preview" aria-hidden="true"></div>
+
+  <script src="data/cards.js"></script>
+  <script src="data/rulebookData.js"></script>
+  <script src="data/rulebookV3Data.js"></script>
+  <script src="engine/gameEngine.js"></script>
+  <script src="ui/app.js"></script>
+  <script src="ui/creatorV3.js"></script>
+</body>
+</html>

@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boedak Berdasi v3.1 — Layout Meja Rapat U-Shape & Kartu Kotak 1:1</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-2: #1c2842;
+      --border: rgba(148, 163, 184, 0.24);
+      --gold: #f59e0b;
+      --gold-b: #fbbf24;
+      --ink: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: radial-gradient(circle at top, #17233f 0%, #0b1120 75%);
+      color: var(--ink);
+      padding: 18px;
+      line-height: 1.4;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+    .top {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      background: var(--surface); border: 1px solid rgba(245, 158, 11, 0.4); border-radius: 14px; padding: 13px 18px;
+    }
+    .top h1 { margin: 0; font-size: 17px; font-weight: 900; }
+    .top p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+    .btn {
+      background: var(--gold); color: #111827; border: none; border-radius: 8px; padding: 7px 13px;
+      font-weight: 800; font-size: 12px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-ghost { background: var(--surface-2); color: var(--ink); border: 1px solid var(--border); }
+
+    /* MAIN BOARDROOM ARENA MATCHING USER'S EXACT SKETCH */
+    .board-arena {
+      background: radial-gradient(ellipse at center 42%, #14532d 0%, #0d3a20 62%, #082314 100%);
+      border: 4px solid #78350f;
+      box-shadow: inset 0 0 46px rgba(0, 0, 0, 0.58), 0 18px 42px rgba(0, 0, 0, 0.5);
+      border-radius: 26px;
+      padding: 22px 24px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      position: relative;
+    }
+
+    /* TOP ROW: [Kinerja] [Aksi]  ---  [D6]  ---  [Situasi] [Kelalaian] */
+    .boss-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 26px;
+      flex-wrap: wrap;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed rgba(251, 191, 36, 0.26);
+    }
+    .boss-pair {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+    }
+    .deck-sq {
+      width: 112px;
+      height: 112px;
+      border-radius: 12px;
+      border: 2.5px solid rgba(255, 255, 255, 0.3);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8px;
+      font-weight: 900;
+      font-size: 11.5px;
+      box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.45), 6px 6px 0 rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+      transition: transform 0.16s ease;
+    }
+    .deck-sq:hover { transform: translateY(-3px); }
+    .deck-sq small { font-size: 9.5px; font-weight: 600; opacity: 0.88; margin-top: 3px; }
+    .d-kin { background: linear-gradient(145deg, #166534, #14532d); color: #bbf7d0; border-color: #4ade80; }
+    .d-aks { background: linear-gradient(145deg, #9d174d, #831843); color: #fbcfe8; border-color: #f472b6; }
+    .d-sit { background: linear-gradient(145deg, #b45309, #78350f); color: #fef3c7; border-color: #fbbf24; }
+    .d-kel { background: linear-gradient(145deg, #991b1b, #7f1d1d); color: #fecaca; border-color: #f87171; }
+
+    .d6-center-hub {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      padding: 0 8px;
+    }
+    .d6-cube {
+      width: 66px;
+      height: 66px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #fb923c, #ea580c);
+      color: #fff;
+      border: 2.5px solid #fed7aa;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 15px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45), inset 0 2px 3px rgba(255, 255, 255, 0.35);
+      cursor: pointer;
+      transition: transform 0.16s ease;
+    }
+    .d6-cube:hover { transform: scale(1.07) rotate(-4deg); }
+    .d6-cube small { font-size: 8px; font-weight: 800; letter-spacing: 0.4px; }
+    .rep-badge {
+      background: rgba(11, 17, 32, 0.78);
+      border: 1px solid rgba(74, 222, 128, 0.5);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #86efac;
+      white-space: nowrap;
+    }
+
+    /* MIDDLE ROW: [Left Manager] — [BIG TUMPUKAN KARTU] — [Right Manager] */
+    .mid-stage {
+      display: grid;
+      grid-template-columns: 165px 1fr 165px;
+      gap: 18px;
+      align-items: center;
+    }
+    @media (max-width: 960px) { .mid-stage { grid-template-columns: 1fr; } }
+
+    .tumpukan-box {
+      min-height: 220px;
+      background: rgba(7, 26, 15, 0.52);
+      border: 2.5px dashed rgba(251, 191, 36, 0.48);
+      border-radius: 20px;
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .tumpukan-head {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tumpukan-title {
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: #fde68a;
+    }
+    .focus-chip {
+      background: rgba(245, 158, 11, 0.22);
+      border: 1px solid rgba(251, 191, 36, 0.6);
+      color: #fef3c7;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .stack-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      padding: 4px 10px;
+    }
+    .stack-row .sq-card {
+      margin-left: -22px;
+      transition: transform 0.18s ease, z-index 0.18s;
+    }
+    .stack-row .sq-card:first-child { margin-left: 0; }
+    .stack-row .sq-card:hover { transform: translateY(-10px) scale(1.08); z-index: 20; }
+
+    /* SQUARE 1:1 CARD (65x65mm) */
+    .sq-card {
+      width: 126px;
+      height: 126px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+      color: #0f172a;
+      border: 2.5px solid #334155;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+    }
+    .sq-card.cat-kin { border-color: #16a34a; }
+    .sq-card.cat-aks { border-color: #db2777; }
+    .sq-card.cat-kel { border-color: #dc2626; }
+    .sq-card.cat-sit { border-color: #d97706; }
+    .sq-top {
+      padding: 3px 6px;
+      font-size: 8px;
+      font-weight: 900;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+    }
+    .cat-kin .sq-top { background: #15803d; }
+    .cat-aks .sq-top { background: #be185d; }
+    .cat-kel .sq-top { background: #b91c1c; }
+    .cat-sit .sq-top { background: #b45309; }
+    .sq-body { flex: 1; padding: 5px 6px; display: flex; flex-direction: column; gap: 3px; }
+    .sq-name { font-size: 9.8px; font-weight: 900; line-height: 1.15; }
+    .sq-stats { display: flex; gap: 3px; flex-wrap: wrap; }
+    .sq-pill { font-size: 7.5px; font-weight: 800; padding: 1px 4px; border-radius: 4px; background: #e2e8f0; color: #1e293b; }
+    .sq-pill.pos { background: #dcfce7; color: #166534; }
+    .sq-pill.neg { background: #fee2e2; color: #991b1b; }
+    .sq-text { font-size: 7.8px; line-height: 1.22; color: #334155; flex: 1; }
+    .sq-strip {
+      font-size: 7px; font-weight: 800; padding: 2.5px 4px; border-radius: 4px;
+      background: #0f172a; color: #fbbf24; text-align: center;
+    }
+
+    /* MANAGER DESK PODS (U-SHAPE HORSESHOE) */
+    .mgr-pod {
+      background: rgba(15, 23, 42, 0.86);
+      border: 1.5px solid rgba(148, 163, 184, 0.35);
+      border-radius: 14px;
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+    .mgr-pod.active-you {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.35), 0 10px 24px rgba(0, 0, 0, 0.45);
+    }
+    .mgr-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+    .mgr-kpi {
+      background: rgba(245, 158, 11, 0.2);
+      color: #fde68a;
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      border-radius: 6px;
+      padding: 1px 6px;
+      font-size: 10px;
+      font-weight: 900;
+    }
+    .mgr-mini-slots {
+      display: flex;
+      gap: 5px;
+      justify-content: center;
+    }
+    .m-slot {
+      width: 42px;
+      height: 42px;
+      border-radius: 6px;
+      border: 1.5px solid rgba(148, 163, 184, 0.4);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 7.5px;
+      font-weight: 900;
+      text-align: center;
+      line-height: 1.1;
+      cursor: pointer;
+      transition: transform 0.16s ease;
+    }
+    .m-slot.kin { background: #14532d; border-color: #4ade80; color: #bbf7d0; }
+    .m-slot.aks { background: #831843; border-color: #f472b6; color: #fbcfe8; }
+    .m-slot.trap {
+      background: repeating-linear-gradient(45deg, #1e1b4b, #1e1b4b 5px, #312e81 5px, #312e81 10px);
+      border-color: #a855f7; color: #e9d5ff;
+    }
+    .m-slot.rot { transform: rotate(90deg); border-color: #fbbf24; }
+    .mgr-sub { font-size: 9.5px; color: var(--muted); text-align: center; }
+
+    /* BOTTOM ARC OF 4 MANAGERS (MATCHING SKETCH'S CURVED BOTTOM ROW!) */
+    .bottom-arc {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      align-items: end;
+      padding: 4px 10px 0;
+    }
+    @media (max-width: 900px) { .bottom-arc { grid-template-columns: repeat(2, 1fr); } }
+    .arc-left { transform: rotate(10deg) translateY(-14px); }
+    .arc-mid { transform: translateY(4px); }
+    .arc-right { transform: rotate(-10deg) translateY(-14px); }
+    @media (max-width: 900px) { .arc-left, .arc-mid, .arc-right { transform: none; } }
+
+    .legend-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 18px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; font-size: 12px; color: var(--muted);
+    }
+    .legend-card strong { color: var(--ink); display: block; margin-bottom: 3px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Boedak Berdasi v3.1 — Layout Ruang Rapat U-Shape (Sesuai Sketsamu!)</h1>
+        <p><strong>Baris Atas:</strong> 4 Deck Kotak 1:1 + D6 di tengah · <strong>Tengah:</strong> Area Tumpukan Kartu Bersama · <strong>Melingkar (U-Shape):</strong> 6 Manajer + Slot Meja Kerja 1:1 ala Yu-Gi-Oh!</p>
+      </div>
+      <a class="btn btn-ghost" href="/">← Kembali ke Simulator</a>
+    </div>
+
+    <div class="board-arena">
+      <!-- TOP ROW: 2 DECKS LEFT — [D6] — 2 DECKS RIGHT (EXACTLY LIKE USER'S SKETCH!) -->
+      <div class="boss-top-bar">
+        <div class="boss-pair">
+          <div class="deck-sq d-kin" title="Deck Kinerja (28 kartu kotak 1:1)">
+            DECK<br/>KINERJA
+            <small>28 Kartu (1:1)</small>
+          </div>
+          <div class="deck-sq d-aks" title="Deck Aksi & Interupsi (24 kartu kotak 1:1)">
+            DECK<br/>AKSI / INT
+            <small>24 Kartu (1:1)</small>
+          </div>
+        </div>
+
+        <div class="d6-center-hub">
+          <div class="d6-cube" id="demo-d6" onclick="rollDemoD6()" title="Klik untuk tes lempar D6">
+            <span>D6</span>
+            <small>SITUASI</small>
+          </div>
+          <div class="rep-badge">🏢 Reputasi: 10 / 15 (Stabil)</div>
+        </div>
+
+        <div class="boss-pair">
+          <div class="deck-sq d-sit" title="Deck Situasi (#Tag Fokus · 16 kartu kotak 1:1)">
+            DECK<br/>SITUASI
+            <small>16 Kartu (1:1)</small>
+          </div>
+          <div class="deck-sq d-kel" title="Deck Kelalaian Tertutup (16 kartu kotak 1:1)">
+            DECK<br/>KELALAIAN
+            <small>16 Tertutup</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- MIDDLE: LEFT MANAGER — BIG CENTER TUMPUKAN KARTU — RIGHT MANAGER -->
+      <div class="mid-stage">
+        <!-- Manajer 1 (Kiri) -->
+        <div class="mgr-pod">
+          <div class="mgr-head"><span>Manajer 1 (Budi)</span><span class="mgr-kpi">6/10</span></div>
+          <div class="mgr-mini-slots">
+            <div class="m-slot kin" onclick="this.classList.toggle('rot')">KIN<br/>#DOK</div>
+            <div class="m-slot kin" onclick="this.classList.toggle('rot')">KIN<br/>#OPS</div>
+            <div class="m-slot trap">SET<br/>✋</div>
+          </div>
+          <div class="mgr-sub">Meja 3 Slot · Tangan 3 · Bonus 1</div>
+        </div>
+
+        <!-- BIG CENTER TUMPUKAN KARTU -->
+        <div class="tumpukan-box">
+          <div class="tumpukan-head">
+            <span class="tumpukan-title">TUMPUKAN KARTU RAPAT (URUTAN #1 → #2 → #3 → ...)</span>
+            <span class="focus-chip" id="demo-focus">🎯 Situasi Aktif: #Dokumen (Audit Mendadak)</span>
+          </div>
+
+          <div class="stack-row">
+            <div class="sq-card cat-kin">
+              <div class="sq-top"><span>#1 · BUDI</span><span>#Dokumen</span></div>
+              <div class="sq-body">
+                <div class="sq-name">Audit SOP Tanpa Cacat</div>
+                <div class="sq-stats"><span class="sq-pill pos">+1 KPI</span><span class="sq-pill pos">+1 Rep</span></div>
+                <div class="sq-text">Jika kartu sebelum Anda #Dokumen → Maka +1 Bonus.</div>
+                <div class="sq-strip">⚡ Kombo → [REVISI]</div>
+              </div>
+            </div>
+
+            <div class="sq-card cat-aks">
+              <div class="sq-top"><span>#2 · ANDI</span><span>#Dokumen</span></div>
+              <div class="sq-body">
+                <div class="sq-name">Lempar Revisi Kilat!</div>
+                <div class="sq-stats"><span class="sq-pill">Aksi</span><span class="sq-pill pos">Kombo!</span></div>
+                <div class="sq-text">Mendarat di atas Kinerja #Dokumen → Terbit [REVISI]!</div>
+                <div class="sq-strip">📌 TERBIT [REVISI]</div>
+              </div>
+            </div>
+
+            <div class="sq-card cat-kin">
+              <div class="sq-top"><span>#3 · REZA</span><span>#Operasional</span></div>
+              <div class="sq-body">
+                <div class="sq-name">Stabilisasi ERP</div>
+                <div class="sq-stats"><span class="sq-pill pos">+1 KPI</span><span class="sq-pill pos">+2 Rep</span></div>
+                <div class="sq-text">Beda Tag Situasi → Reza tarik 1 Kelalaian tertutup!</div>
+                <div class="sq-strip">⚡ Kombo → [LEMBUR]</div>
+              </div>
+            </div>
+
+            <div class="sq-card cat-aks">
+              <div class="sq-top"><span>#4 · DIMAS</span><span>#Operasional</span></div>
+              <div class="sq-body">
+                <div class="sq-name">Oper Pekerjaan Lembur!</div>
+                <div class="sq-stats"><span class="sq-pill">Aksi</span><span class="sq-pill pos">Kombo!</span></div>
+                <div class="sq-text">Di atas Kinerja #Operasional → Terbit [LEMBUR]!</div>
+                <div class="sq-strip">📌 TERBIT [LEMBUR]</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="font-size:10.5px; color:#bbf7d0; opacity:0.88; text-align:center;">
+            Semua manajer memajukan kartu <strong>dari Meja Kerja masing-masing</strong> ke sini secara berurutan (digeser menyamping agar Tag kartu sebelumnya tetap terbaca!)
+          </div>
+        </div>
+
+        <!-- Manajer 6 (Kanan) -->
+        <div class="mgr-pod">
+          <div class="mgr-head"><span>Manajer 6 (Hendra)</span><span class="mgr-kpi">6/10</span></div>
+          <div class="mgr-mini-slots">
+            <div class="m-slot kin" onclick="this.classList.toggle('rot')">KIN<br/>#KEU</div>
+            <div class="m-slot aks" onclick="this.classList.toggle('rot')">AKS<br/>#KEU</div>
+            <div class="m-slot trap">SET<br/>✋</div>
+          </div>
+          <div class="mgr-sub">Meja 3 Slot · Tangan 3 · Bonus 1</div>
+        </div>
+      </div>
+
+      <!-- BOTTOM U-SHAPE ARC: 4 MANAGERS FACING THE BOSS TOP BAR! -->
+      <div class="bottom-arc">
+        <div class="mgr-pod arc-left">
+          <div class="mgr-head"><span>Manajer 2 (Andi)</span><span class="mgr-kpi">7/10</span></div>
+          <div class="mgr-mini-slots">
+            <div class="m-slot kin" onclick="this.classList.toggle('rot')">KIN<br/>#DOK</div>
+            <div class="m-slot aks" onclick="this.classList.toggle('rot')">AKS<br/>#POL</div>
+            <div class="m-slot trap">SET<br/>✋</div>
+          </div>
+          <div class="mgr-sub">Meja 3 Slot · Tangan 3</div>
+        </div>
+
+        <div class="mgr-pod arc-mid active-you">
+          <div class="mgr-head"><span style="color:#fbbf24;">★ Manajer 3 (Anda)</span><span class="mgr-kpi">6/10</span></div>
+          <div class="mgr-mini-slots">
+            <div class="m-slot kin" onclick="this.classList.toggle('rot')" title="Klik untuk tes putar 90°">KIN<br/>#DOK</div>
+            <div class="m-slot kin rot" onclick="this.classList.toggle('rot')" title="Sedang miring 90° kena [REVISI]!">KIN<br/>#KEU</div>
+            <div class="m-slot trap" title="Interupsi SET Tertutup">SET<br/>✋</div>
+          </div>
+          <div class="mgr-sub" style="color:#fde68a;">Klik slot untuk tes putar 90° (Revisi)</div>
+        </div>
+
+        <div class="mgr-pod arc-mid">
+          <div class="mgr-head"><span>Manajer 4 (Dimas)</span><span class="mgr-kpi">6/10</span></div>
+          <div class="mgr-mini-slots">
+            <div class="m-slot kin" onclick="this.classList.toggle('rot')">KIN<br/>#POL</div>
+            <div class="m-slot kin" onclick="this.classList.toggle('rot')">KIN<br/>#OPS</div>
+            <div class="m-slot trap">SET<br/>✋</div>
+          </div>
+          <div class="mgr-sub">Meja 3 Slot · Tangan 3</div>
+        </div>
+
+        <div class="mgr-pod arc-right">
+          <div class="mgr-head"><span>Manajer 5 (Fajar)</span><span class="mgr-kpi">5/10</span></div>
+          <div class="mgr-mini-slots">
+            <div class="m-slot kin" onclick="this.classList.toggle('rot')">KIN<br/>#KEU</div>
+            <div class="m-slot aks" onclick="this.classList.toggle('rot')">AKS<br/>#OPS</div>
+            <div class="m-slot trap">SET<br/>✋</div>
+          </div>
+          <div class="mgr-sub">Meja 3 Slot · Tangan 3</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="legend-card">
+      <div><strong>1. Baris Atas (Zona Bos / Pimpinan)</strong>Semua 4 Deck (<code>Kinerja</code>, <code>Aksi/INT</code>, <code>Situasi</code>, <code>Kelalaian</code>) + Dadu <code>D6</code> sejajar di atas — tidak ada pemain yang membaca kartu Situasi terbalik!</div>
+      <div><strong>2. Tengah (Tumpukan Kartu Bersama)</strong>Area luas di tengah tempat semua kartu kotak <code>1:1</code> dari Meja Kerja tiap manajer dimajukan &amp; ditumpuk menyamping.</div>
+      <div><strong>3. Melingkar U-Shape (6 Manajer)</strong>Setiap manajer punya <strong>3 Slot Meja Kerja 1:1</strong> di depannya (<code>2 Terbuka</code> + <code>1 SET Tertutup</code>) + <strong>3 Kartu di Tangan</strong> buat isi ulang!</div>
+    </div>
+  </div>
+
+  <script>
+    const D6_DEMO = [
+      { label: 'MERAH', sub: '2 SITUASI', bg: 'linear-gradient(145deg,#ef4444,#b91c1c)', focus: '🎯 Situasi Aktif: #Operasional (Server Down) + #Keuangan' },
+      { label: 'PAYDAY', sub: '+1 REP', bg: 'linear-gradient(145deg,#22c55e,#15803d)', focus: '💰 PAYDAY! Cairkan Bonus & lempar ulang D6!' },
+      { label: 'BIASA', sub: '1 SITUASI', bg: 'linear-gradient(145deg,#fb923c,#ea580c)', focus: '🎯 Situasi Aktif: #Dokumen (Audit Mendadak)' },
+      { label: 'SIBUK', sub: '2 SITUASI', bg: 'linear-gradient(145deg,#cbd5e1,#64748b)', focus: '🎯 Situasi Aktif: #Politisi (Viral Medsos) + #Dokumen' },
+      { label: 'SUNNY', sub: '0 -KPI', bg: 'linear-gradient(145deg,#facc15,#ca8a04)', focus: '☀️ SUNNYDAY! Fokus #Keuangan (Bebas Pengurangan KPI!)' }
+    ];
+    let dIdx = 0;
+    function rollDemoD6() {
+      dIdx = (dIdx + 1) % D6_DEMO.length;
+      const f = D6_DEMO[dIdx];
+      const cube = document.getElementById('demo-d6');
+      cube.style.background = f.bg;
+      cube.innerHTML = `<span style="font-size:12px;">${f.label}</span><small>${f.sub}</small>`;
+      document.getElementById('demo-focus').textContent = f.focus;
+    }
+  </script>
+</body>
+</html>

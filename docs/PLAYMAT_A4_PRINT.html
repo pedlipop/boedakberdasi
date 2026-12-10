@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Boedak Berdasi v3.1 — Playmat A4 &amp; Papan Meja Direksi (Skala 1:1 · 65×65 mm)</title>
+  <style>
+    @page {
+      size: A4 landscape;
+      margin: 8mm;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, Arial, sans-serif;
+      color: #0f172a;
+      background: #ffffff;
+    }
+    .page {
+      width: 281mm;
+      height: 194mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      page-break-after: always;
+      break-after: page;
+      overflow: hidden;
+    }
+    .page:last-child { page-break-after: auto; break-after: auto; }
+
+    /* ================= PAGE 1: PAPAN TENGAH MEJA DIREKSI (U-SHAPE) ================= */
+    .board-frame {
+      width: 100%;
+      height: 100%;
+      border: 2.2pt solid #0f172a;
+      border-radius: 6mm;
+      padding: 4.5mm 5.5mm;
+      background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 3mm;
+    }
+    .board-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1.5pt solid #0f172a;
+      padding-bottom: 2.2mm;
+    }
+    .board-title {
+      font-size: 13pt;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      color: #0f172a;
+    }
+    .board-title span {
+      background: #0f172a;
+      color: #fbbf24;
+      font-size: 7.5pt;
+      padding: 1.5px 6px;
+      border-radius: 999px;
+      vertical-align: middle;
+      margin-left: 5px;
+    }
+    .rep-track-wrap {
+      display: flex;
+      align-items: center;
+      gap: 2mm;
+    }
+    .rep-lbl {
+      font-size: 7.5pt;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: #334155;
+      text-align: right;
+      line-height: 1.1;
+    }
+    .rep-cells {
+      display: flex;
+      gap: 1mm;
+    }
+    .rc {
+      width: 8.2mm;
+      height: 8.5mm;
+      border: 1pt solid #64748b;
+      border-radius: 1.6mm;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 8.5pt;
+      font-weight: 900;
+      background: #ffffff;
+    }
+    .rc.krisis { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+    .rc.eval { background: #fef9c3; border-color: #ca8a04; color: #854d0e; }
+    .rc.stabil { background: #dcfce7; border-color: #16a34a; color: #166534; }
+    .rc.great { background: #d1fae5; border-color: #059669; color: #065f46; }
+    .rc.start { box-shadow: inset 0 0 0 1.4pt #0f172a; }
+    .rc small { font-size: 4.8pt; font-weight: 800; line-height: 1; }
+
+    /* TOP ROW: [SITUASI] [AKTIF] -- [D6 & Q] -- [KELALAIAN] [PASAR] */
+    .top-deck-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 3mm;
+    }
+    .card-slot {
+      width: 66mm;
+      height: 66mm;
+      border: 1.6pt dashed #475569;
+      border-radius: 3.5mm;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 3mm;
+      position: relative;
+    }
+    .card-slot.sm-slot { width: 57mm; height: 66mm; }
+    .card-slot.sit { border-color: #d97706; background: #fffbeb; }
+    .card-slot.kel { border-color: #dc2626; background: #fef2f2; }
+    .card-slot.kin { border-color: #16a34a; background: #f0fdf4; }
+    .card-slot.trap { border-color: #7c3aed; background: #f5f3ff; }
+    .card-slot.deck { border-color: #0284c7; background: #f0f9ff; }
+    .slot-badge {
+      position: absolute;
+      top: 2mm;
+      left: 2.5mm;
+      right: 2.5mm;
+      font-size: 6.5pt;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #475569;
+      border-bottom: 0.6pt solid rgba(100, 116, 139, 0.3);
+      padding-bottom: 1mm;
+    }
+    .slot-main {
+      font-size: 10pt;
+      font-weight: 900;
+      color: #0f172a;
+      margin-top: 3mm;
+    }
+    .slot-sub {
+      font-size: 7.2pt;
+      color: #475569;
+      margin-top: 1.5mm;
+      line-height: 1.25;
+    }
+    .slot-dim {
+      position: absolute;
+      bottom: 1.8mm;
+      font-size: 6pt;
+      font-weight: 700;
+      color: #94a3b8;
+    }
+
+    .d6-hub {
+      flex: 1;
+      height: 66mm;
+      border: 1.5pt solid #0f172a;
+      border-radius: 3.5mm;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2.5mm 2mm;
+      text-align: center;
+    }
+    .d6-box {
+      width: 22mm;
+      height: 22mm;
+      border: 1.6pt dashed #ea580c;
+      border-radius: 3mm;
+      background: #fff7ed;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 10pt;
+      font-weight: 900;
+      color: #c2410c;
+    }
+    .q-track {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.2mm;
+      width: 100%;
+    }
+    .q-cell {
+      border: 1pt solid #0f172a;
+      border-radius: 1.5mm;
+      padding: 1.2mm 0;
+      font-size: 7.5pt;
+      font-weight: 900;
+      background: #f8fafc;
+    }
+    .q-cell.q4 { background: #fee2e2; color: #991b1b; border-color: #dc2626; }
+
+    /* CENTER BIG TUMPUKAN KARTU */
+    .tumpukan-arena {
+      flex: 1;
+      border: 2pt dashed #0f172a;
+      border-radius: 4.5mm;
+      background: #ffffff;
+      padding: 3.5mm 5mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .tumpukan-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .tumpukan-top strong {
+      font-size: 11pt;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+    }
+    .tumpukan-top span {
+      font-size: 7.5pt;
+      color: #475569;
+      font-weight: 700;
+    }
+    .tumpukan-guides {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 3mm;
+      align-items: center;
+      flex: 1;
+      margin: 2mm 0;
+    }
+    .tg-cell {
+      height: 66mm;
+      border: 1pt dotted #cbd5e1;
+      border-radius: 2.5mm;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #94a3b8;
+      font-size: 13pt;
+      font-weight: 900;
+    }
+    .tg-cell small { font-size: 6.5pt; font-weight: 700; margin-top: 2px; }
+    .u-seat-hint {
+      text-align: center;
+      font-size: 7.2pt;
+      font-weight: 800;
+      color: #334155;
+      border-top: 0.8pt solid #e2e8f0;
+      padding-top: 1.5mm;
+    }
+
+    /* ================= PAGE 2: PLAYMAT PRIBADI MEJA KERJA MANAJER (A4 TRUE 1:1!) ================= */
+    .mat-frame {
+      width: 100%;
+      height: 100%;
+      border: 2.2pt solid #0f172a;
+      border-radius: 6mm;
+      padding: 4mm 4.5mm;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .mat-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4mm;
+      border-bottom: 1.5pt solid #0f172a;
+      padding-bottom: 2mm;
+    }
+    .mat-id {
+      display: flex;
+      align-items: baseline;
+      gap: 3mm;
+    }
+    .mat-id strong { font-size: 13pt; font-weight: 900; }
+    .mat-id span { font-size: 8pt; color: #475569; font-weight: 700; }
+    .mat-top-boxes {
+      display: flex;
+      gap: 2.5mm;
+    }
+    .mini-box {
+      border: 1.2pt solid #334155;
+      border-radius: 2mm;
+      padding: 1.5mm 3mm;
+      font-size: 7pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      min-width: 30mm;
+      text-align: center;
+      background: #f8fafc;
+    }
+    .mini-box.sp3 { border-color: #dc2626; color: #991b1b; background: #fef2f2; min-width: 24mm; }
+    .mini-box.memo { border-color: #d97706; color: #92400e; background: #fffbeb; min-width: 44mm; }
+
+    .mat-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 66mm);
+      justify-content: space-between;
+      gap: 2.5mm;
+    }
+
+    .kpi-footer {
+      border-top: 1.5pt solid #0f172a;
+      padding-top: 2.2mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3mm;
+    }
+    .kpi-label {
+      font-size: 8.5pt;
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 1.15;
+    }
+    .kpi-label small { display: block; font-size: 6.5pt; color: #475569; font-weight: 700; }
+    .kpi-bar {
+      display: grid;
+      grid-template-columns: repeat(11, 1fr);
+      gap: 1.5mm;
+      flex: 1;
+    }
+    .kc {
+      height: 12.5mm;
+      border: 1.2pt solid #475569;
+      border-radius: 2mm;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 11pt;
+      font-weight: 900;
+      background: #f8fafc;
+    }
+    .kc small { font-size: 5.5pt; font-weight: 800; text-transform: uppercase; }
+    .kc.z0 { background: #111827; color: #f87171; border-color: #111827; }
+    .kc.zk { background: #fee2e2; color: #991b1b; border-color: #dc2626; }
+    .kc.zw { background: #fef9c3; color: #854d0e; border-color: #ca8a04; }
+    .kc.za { background: #dcfce7; color: #166534; border-color: #16a34a; }
+    .kc.start { box-shadow: inset 0 0 0 1.8pt #0f172a; }
+
+    /* ================= PAGE 3: LEMBAR TOKEN, 8 MEMO & SP3 SIAP GUNTING ================= */
+    .cut-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 3.5mm;
+    }
+    .memo-cut {
+      border: 1.6pt dashed #0f172a;
+      border-radius: 3mm;
+      padding: 3.5mm;
+      background: #fffbeb;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5mm;
+      min-height: 36mm;
+    }
+    .memo-cut strong { font-size: 10pt; font-weight: 900; color: #92400e; }
+    .memo-cut span { font-size: 7.5pt; font-weight: 800; color: #0f172a; }
+    .memo-cut p { margin: 0; font-size: 7.3pt; color: #334155; line-height: 1.3; }
+    .token-row {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 2.5mm;
+    }
+    .tok {
+      height: 18mm;
+      border: 1.3pt dashed #334155;
+      border-radius: 3mm;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-weight: 900;
+      font-size: 8.5pt;
+      background: #f8fafc;
+    }
+    .tok.bonus { background: #fef3c7; border-color: #d97706; color: #92400e; }
+    .tok.sp3 { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+    .tok.lead { background: #dbeafe; border-color: #2563eb; color: #1e40af; }
+    .tok small { font-size: 6pt; font-weight: 700; }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== HALAMAN 1: PAPAN TENGAH MEJA DIREKSI (U-SHAPE) ==================== -->
+  <section class="page">
+    <div class="board-frame">
+      <div class="board-header">
+        <div class="board-title">BOEDAK BERDASI — PAPAN MEJA DIREKSI <span>v3.1 · A4</span></div>
+        <div class="rep-track-wrap">
+          <div class="rep-lbl">REPUTASI<br/>PERUSAHAAN<br/>(START 10)</div>
+          <div class="rep-cells">
+            <div class="rc krisis">0<small>CRISIS</small></div>
+            <div class="rc krisis">1<small>CRISIS</small></div>
+            <div class="rc krisis">2<small>KRISIS</small></div>
+            <div class="rc krisis">3<small>KRISIS</small></div>
+            <div class="rc eval">4<small>EVAL</small></div>
+            <div class="rc eval">5<small>EVAL</small></div>
+            <div class="rc eval">6<small>RESET</small></div>
+            <div class="rc eval">7<small>EVAL</small></div>
+            <div class="rc stabil">8<small>STABIL</small></div>
+            <div class="rc stabil">9<small>STABIL</small></div>
+            <div class="rc stabil start">10<small>START</small></div>
+            <div class="rc stabil">11<small>STABIL</small></div>
+            <div class="rc stabil">12<small>STABIL</small></div>
+            <div class="rc great">13<small>BAIK+</small></div>
+            <div class="rc great">14<small>BAIK+</small></div>
+            <div class="rc great">15<small>MAX</small></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TOP BAR: [DECK SITUASI] [SITUASI AKTIF] -- [D6 & Q1-Q4] -- [DECK KELALAIAN] [PASAR / DISCARD] -->
+      <div class="top-deck-row">
+        <div class="card-slot sm-slot sit">
+          <div class="slot-badge">DECK SITUASI</div>
+          <div class="slot-main">SITUASI<br/>(TERTUTUP)</div>
+          <div class="slot-sub">Tarik 1–2 kartu sesuai hasil Dadu D6</div>
+          <div class="slot-dim">65×65 mm</div>
+        </div>
+
+        <div class="card-slot sm-slot sit">
+          <div class="slot-badge">SITUASI AKTIF TURN INI</div>
+          <div class="slot-main">FOKUS #TAG</div>
+          <div class="slot-sub">Jika 2 Situasi terbuka, kedua #Tag sah jadi Fokus!</div>
+          <div class="slot-dim">65×65 mm</div>
+        </div>
+
+        <div class="d6-hub">
+          <div style="font-size:7pt; font-weight:900; text-transform:uppercase; color:#475569;">DADU SITUASI</div>
+          <div class="d6-box">D6<span style="font-size:6.5pt;font-weight:700;">ROLL</span></div>
+          <div style="font-size:6pt; line-height:1.25; color:#334155;">
+            <strong>1</strong> Merah · <strong>2</strong> Payday<br/>
+            <strong>3-4</strong> Biasa · <strong>5</strong> Sibuk · <strong>6</strong> Sunny
+          </div>
+          <div class="q-track">
+            <div class="q-cell">Q1</div>
+            <div class="q-cell">Q2</div>
+            <div class="q-cell">Q3</div>
+            <div class="q-cell q4">Q4</div>
+          </div>
+        </div>
+
+        <div class="card-slot sm-slot kel">
+          <div class="slot-badge">DECK KELALAIAN</div>
+          <div class="slot-main">KELALAIAN<br/>(TERTUTUP!)</div>
+          <div class="slot-sub">Tarik jika beda #Tag Situasi / melakukan Interupsi</div>
+          <div class="slot-dim">65×65 mm</div>
+        </div>
+
+        <div class="card-slot sm-slot deck">
+          <div class="slot-badge">PASAR / DISCARD</div>
+          <div class="slot-main">ARSIP &amp;<br/>PASAR BONUS</div>
+          <div class="slot-sub">Kartu selesai turn atau beli pakai Bonus</div>
+          <div class="slot-dim">65×65 mm</div>
+        </div>
+      </div>
+
+      <!-- BIG CENTER TUMPUKAN KARTU -->
+      <div class="tumpukan-arena">
+        <div class="tumpukan-top">
+          <strong>TUMPUKAN KARTU RAPAT (URUTAN SEMUA MANAJER)</strong>
+          <span>Majukan kartu DARI MEJA KERJA secara bergiliran (#1 → #6) · Geser menyamping agar #Tag sebelumnya terbaca!</span>
+        </div>
+        <div class="tumpukan-guides">
+          <div class="tg-cell">#1<small>Pimpinan</small></div>
+          <div class="tg-cell">#2<small>Urutan 2</small></div>
+          <div class="tg-cell">#3<small>Urutan 3</small></div>
+          <div class="tg-cell">#4<small>Urutan 4</small></div>
+          <div class="tg-cell">#5<small>Urutan 5</small></div>
+          <div class="tg-cell">#6 / +L<small>Akhir / Lembur</small></div>
+        </div>
+        <div class="u-seat-hint">
+          ▲ Urutan Tag: <strong>[1]#Dok → [2]#Ops → [3]#Keu → [4]#Pol</strong> · Poker Tumpukan: <strong>FLUSH</strong> (4+ sama: +2/+3 Rep) · <strong>STRAIGHT</strong> (4 berurutan dr Situasi: +2 Rep &amp; +1B) · <strong>DOUBLE</strong> (2+2: +1 Rep) · <strong>BUNTU</strong> (-1 Rep) ▲
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== HALAMAN 2: PLAYMAT PRIBADI MEJA KERJA (A4 — CETAK 4-6×!) ==================== -->
+  <section class="page">
+    <div class="mat-frame">
+      <div class="mat-head">
+        <div class="mat-id">
+          <strong>MEJA KERJA MANAJER</strong>
+          <span>Departemen: _______________________ (Cetak 1 lembar A4 per pemain!)</span>
+        </div>
+        <div class="mat-top-boxes">
+          <div class="mini-box">🪙 BANK BONUS</div>
+          <div class="mini-box memo">📌 MEMO AKTIF (MAKS 1)</div>
+          <div class="mini-box sp3">⚠️ STATUS SP3</div>
+        </div>
+      </div>
+
+      <!-- ROW 1 (DEPAN): 3 SLOT LAPORAN TERTUTUP (SIAP MAJU) + 1 SLOT KELALAIAN TERTUNDA (TRUE 66×66 mm!) -->
+      <div class="mat-grid-4">
+        <div class="card-slot kin">
+          <div class="slot-badge">BARIS DEPAN · LAPORAN #1</div>
+          <div class="slot-main">SIAP MAJU<br/>(TERTUTUP)</div>
+          <div class="slot-sub">Hanya Anda yg boleh intip · Putar 90° jika kena [REVISI]</div>
+          <div class="slot-dim">65×65 mm (1:1)</div>
+        </div>
+        <div class="card-slot kin">
+          <div class="slot-badge">BARIS DEPAN · LAPORAN #2</div>
+          <div class="slot-main">SIAP MAJU<br/>(TERTUTUP)</div>
+          <div class="slot-sub">Buka &amp; majukan ke Tumpukan Tengah saat giliranmu</div>
+          <div class="slot-dim">65×65 mm (1:1)</div>
+        </div>
+        <div class="card-slot kin">
+          <div class="slot-badge">BARIS DEPAN · LAPORAN #3</div>
+          <div class="slot-main">SIAP MAJU<br/>(TERTUTUP)</div>
+          <div class="slot-sub">Bisa Combo Kinerja + Aksi se-Tag → Memo!</div>
+          <div class="slot-dim">65×65 mm (1:1)</div>
+        </div>
+        <div class="card-slot kel">
+          <div class="slot-badge">KELALAIAN TERTUNDA</div>
+          <div class="slot-main">TARUH TERTUTUP<br/>DI SINI!</div>
+          <div class="slot-sub">Buka barengan tepat sebelum Turn berikutnya!</div>
+          <div class="slot-dim">65×65 mm (1:1)</div>
+        </div>
+      </div>
+
+      <!-- ROW 2 (BELAKANG): 2 SLOT JEBAKAN SET TERTUTUP + DECK PRIBADI DEPT + DISCARD (TRUE 66×66 mm!) -->
+      <div class="mat-grid-4">
+        <div class="card-slot trap">
+          <div class="slot-badge">BARIS BELAKANG · JEBAKAN #1</div>
+          <div class="slot-main">SET TERTUTUP<br/>(TRAP CARD)</div>
+          <div class="slot-sub">Pasang Interupsi "MA'AF, PAK!" atau Bluff!</div>
+          <div class="slot-dim">65×65 mm (1:1)</div>
+        </div>
+        <div class="card-slot trap">
+          <div class="slot-badge">BARIS BELAKANG · JEBAKAN #2</div>
+          <div class="slot-main">SET TERTUTUP<br/>(TRAP CARD)</div>
+          <div class="slot-sub">Buka di luar giliran → +1 Kelalaian Tertutup</div>
+          <div class="slot-dim">65×65 mm (1:1)</div>
+        </div>
+        <div class="card-slot deck">
+          <div class="slot-badge">DECK PRIBADI DEPARTEMEN</div>
+          <div class="slot-main">INBOX BERKAS<br/>(12 KARTU)</div>
+          <div class="slot-sub">50% Tag Spesialis + 50% Umum · Habis? Kocok Arsip!</div>
+          <div class="slot-dim">65×65 mm (1:1)</div>
+        </div>
+        <div class="card-slot">
+          <div class="slot-badge">ARSIP / DISCARD PRIBADI</div>
+          <div class="slot-main">BERKAS SELESAI</div>
+          <div class="slot-sub">Kartumu dari Tumpukan Tengah kembali ke sini</div>
+          <div class="slot-dim">65×65 mm (1:1)</div>
+        </div>
+      </div>
+
+      <!-- FOOTER: KPI TRACK 0-10 -->
+      <div class="kpi-footer">
+        <div class="kpi-label">KPI MANAJER<small>START 6 · CAP 10</small></div>
+        <div class="kpi-bar">
+          <div class="kc z0">0<small>SP3/OUT</small></div>
+          <div class="kc zk">1<small>KRITIS</small></div>
+          <div class="kc zk">2<small>KRITIS</small></div>
+          <div class="kc zk">3<small>SP3/CUT</small></div>
+          <div class="kc zw">4<small>AWAS</small></div>
+          <div class="kc zw">5<small>AWAS</small></div>
+          <div class="kc zw start">6<small>START</small></div>
+          <div class="kc zw">7<small>AWAS</small></div>
+          <div class="kc za">8<small>AMAN</small></div>
+          <div class="kc za">9<small>AMAN</small></div>
+          <div class="kc za">10<small>MAX</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== HALAMAN 3: LEMBAR GUNTING MEMO, SP3 & TOKEN BONUS ==================== -->
+  <section class="page">
+    <div class="board-frame">
+      <div class="board-header">
+        <div class="board-title">LEMBAR GUNTING — 8 KARTU MEMO, TOKEN SP3 &amp; BONUS <span>v3.1 · A4</span></div>
+        <div style="font-size:8pt; font-weight:700; color:#475569;">Gunting sepanjang garis putus-putus · Tempel di kotak Memo Aktif pada Meja Kerja!</div>
+      </div>
+
+      <div class="cut-grid">
+        <div class="memo-cut"><strong>📌 MEMO [REVISI]</strong><span>Kombo #Dokumen + #Dokumen</span><p>Putar 1 kartu Meja Kerja target 90° (atau Kinerja non-#Dokumen turn depan -1 KPI). Copot: Main Kinerja #Dokumen.</p></div>
+        <div class="memo-cut"><strong>📌 MEMO [REVISI]</strong><span>Kombo #Dokumen + #Dokumen</span><p>Putar 1 kartu Meja Kerja target 90° (atau Kinerja non-#Dokumen turn depan -1 KPI). Copot: Main Kinerja #Dokumen.</p></div>
+        <div class="memo-cut" style="background:#fdf2f8;"><strong>📌 MEMO [DIINCER BOS]</strong><span>Kombo #Politisi + #Politisi</span><p>Turn depan, target otomatis jadi sasaran <strong>Tunjuk Bos (Acak)</strong> berikutnya! Copot: setelah kena / Kinerja #Politisi.</p></div>
+        <div class="memo-cut" style="background:#fdf2f8;"><strong>📌 MEMO [DIINCER BOS]</strong><span>Kombo #Politisi + #Politisi</span><p>Turn depan, target otomatis jadi sasaran <strong>Tunjuk Bos (Acak)</strong> berikutnya! Copot: setelah kena / Kinerja #Politisi.</p></div>
+        <div class="memo-cut" style="background:#f0fdf4;"><strong>📌 MEMO [LEMBUR]</strong><span>Kombo #Operasional + #Operasional</span><p><strong>RONDE LEMBUR (AKHIR FASE 2):</strong> Target wajib majukan <strong>1 kartu ekstra</strong> dari Meja Kerjanya sebelum Fase 3!</p></div>
+        <div class="memo-cut" style="background:#f0fdf4;"><strong>📌 MEMO [LEMBUR]</strong><span>Kombo #Operasional + #Operasional</span><p><strong>RONDE LEMBUR (AKHIR FASE 2):</strong> Target wajib majukan <strong>1 kartu ekstra</strong> dari Meja Kerjanya sebelum Fase 3!</p></div>
+        <div class="memo-cut" style="background:#eff6ff;"><strong>📌 MEMO [BEKU BUDGET]</strong><span>Kombo #Keuangan + #Keuangan</span><p>Turn depan, target <strong>tidak bisa memakai Token Bonus</strong> sama sekali! Copot: Main Kinerja #Keuangan.</p></div>
+        <div class="memo-cut" style="background:#eff6ff;"><strong>📌 MEMO [BEKU BUDGET]</strong><span>Kombo #Keuangan + #Keuangan</span><p>Turn depan, target <strong>tidak bisa memakai Token Bonus</strong> sama sekali! Copot: Main Kinerja #Keuangan.</p></div>
+      </div>
+
+      <div class="token-row">
+        <div class="tok sp3">⚠️ SP3<small>Nyawa Terakhir</small></div>
+        <div class="tok sp3">⚠️ SP3<small>Nyawa Terakhir</small></div>
+        <div class="tok sp3">⚠️ SP3<small>Nyawa Terakhir</small></div>
+        <div class="tok sp3">⚠️ SP3<small>Nyawa Terakhir</small></div>
+        <div class="tok sp3">⚠️ SP3<small>Nyawa Terakhir</small></div>
+        <div class="tok sp3">⚠️ SP3<small>Nyawa Terakhir</small></div>
+        <div class="tok lead">🎤 PIMPINAN<small>Pelempar D6</small></div>
+        <div class="tok lead">🏢 REP<small>Pion Reputasi</small></div>
+      </div>
+
+      <div class="token-row">
+        <div class="tok bonus">🪙 +1<small>BONUS</small></div>
+        <div class="tok bonus">🪙 +1<small>BONUS</small></div>
+        <div class="tok bonus">🪙 +1<small>BONUS</small></div>
+        <div class="tok bonus">🪙 +1<small>BONUS</small></div>
+        <div class="tok bonus">🪙 +1<small>BONUS</small></div>
+        <div class="tok bonus">🪙 +1<small>BONUS</small></div>
+        <div class="tok bonus">🪙 +1<small>BONUS</small></div>
+        <div class="tok bonus">🪙 +1<small>BONUS</small></div>
+      </div>
+
+      <div class="token-row">
+        <div class="tok bonus">🪙 +1<small>BONUS</small></div>
+        <div class="tok bonus">🪙 +1<small>BONUS</small></div>
+        <div class="tok bonus">🪙 +1<small>BONUS</small></div>
+        <div class="tok bonus">🪙 +1<small>BONUS</small></div>
+        <div class="tok bonus">🪙 +5<small>BONUS</small></div>
+        <div class="tok bonus">🪙 +5<small>BONUS</small></div>
+        <div class="tok bonus">🪙 +5<small>BONUS</small></div>
+        <div class="tok bonus">🪙 +5<small>BONUS</small></div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>
