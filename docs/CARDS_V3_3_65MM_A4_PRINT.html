@@ -1,0 +1,1779 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Boedak Berdasi v3.3 — Full Set 120 Kartu (65×65 mm · 10 Lembar A4)</title>
+  <style>
+    @page {
+      size: 210mm 297mm;
+      margin: 0;
+    }
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #e2e8f0;
+      font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+      color: #0f172a;
+    }
+    .no-print {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 10px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+    }
+    .no-print button {
+      background: #f59e0b;
+      color: #0f172a;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    @media print {
+      html, body { background: #ffffff; }
+      .no-print { display: none !important; }
+      .a4-page { margin: 0 !important; box-shadow: none !important; }
+    }
+
+    .a4-page {
+      width: 210mm;
+      height: 297mm;
+      margin: 8mm auto;
+      padding: 8mm 6mm 6mm 6mm;
+      background: #ffffff;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.15);
+      page-break-after: always;
+      break-after: page;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .a4-page:last-of-type {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    .page-head {
+      height: 6mm;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 7.2pt;
+      color: #475569;
+      border-bottom: 0.3mm solid #cbd5e1;
+      margin-bottom: 3mm;
+      padding: 0 1mm;
+    }
+    .page-head strong {
+      color: #0f172a;
+      letter-spacing: 0.2px;
+    }
+
+    /* Exact 3x4 grid of 65mm x 65mm cards */
+    /* Width: 3*65 + 2*1.5 = 198mm (fits in 210 - 12 = 198mm) */
+    /* Height: 4*65 + 3*1.5 = 264.5mm (fits in 297 - 14 - 9 = 274mm) */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 65mm);
+      grid-template-rows: repeat(4, 65mm);
+      gap: 1.5mm;
+      justify-content: center;
+      align-content: start;
+    }
+
+    .card {
+      width: 65mm;
+      height: 65mm;
+      border: 0.55mm solid #334155;
+      border-radius: 2.5mm;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      background: #ffffff;
+    }
+
+    .c-hdr {
+      color: #ffffff;
+      font-size: 6.6pt;
+      font-weight: 900;
+      padding: 1.3mm 2mm;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      letter-spacing: 0.25px;
+      flex-shrink: 0;
+    }
+
+    .c-body {
+      flex: 1;
+      padding: 2mm 2.2mm 1.5mm 2.2mm;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5mm;
+      overflow: hidden;
+    }
+
+    .c-title {
+      font-size: 9pt;
+      font-weight: 900;
+      line-height: 1.15;
+      color: #0f172a;
+    }
+    .c-sub {
+      font-size: 6.5pt;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    .c-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1mm;
+      align-items: center;
+    }
+    .pill {
+      font-size: 6.6pt;
+      font-weight: 800;
+      padding: 0.5mm 1.6mm;
+      border-radius: 1.2mm;
+      line-height: 1.2;
+    }
+    .pill.pos { background: #dcfce7; color: #166534; border: 0.2mm solid #86efac; }
+    .pill.neg { background: #fee2e2; color: #991b1b; border: 0.2mm solid #fca5a5; }
+    .pill.neu { background: #e2e8f0; color: #475569; }
+
+    .c-desc {
+      font-size: 7.3pt;
+      line-height: 1.32;
+      color: #1e293b;
+      flex: 1;
+    }
+
+    /* Memo styles */
+    .c-req {
+      font-size: 6.7pt;
+      line-height: 1.25;
+      color: #1e293b;
+    }
+    .c-box {
+      font-size: 6.5pt;
+      line-height: 1.22;
+      padding: 1mm 1.4mm;
+      border-radius: 1.2mm;
+    }
+    .c-box.good { background: #dcfce7; color: #14532d; border-left: 0.7mm solid #16a34a; }
+    .c-box.bad  { background: #fee2e2; color: #7f1d1d; border-left: 0.7mm solid #dc2626; }
+
+    /* Dept 3-zone styles */
+    .dept-body { gap: 1mm; padding: 1.5mm 1.8mm 1.2mm 1.8mm; }
+    .z-row {
+      font-size: 6.1pt;
+      line-height: 1.2;
+      padding: 0.9mm 1.3mm;
+      border-radius: 1.1mm;
+      color: #0f172a;
+    }
+    .z-red { background: #fef2f2; border-left: 0.8mm solid #dc2626; }
+    .z-amb { background: #fffbeb; border-left: 0.8mm solid #d97706; }
+    .z-grn { background: #f0fdf4; border-left: 0.8mm solid #16a34a; }
+
+    /* Reference card styles */
+    .ref-body { gap: 0.9mm; padding: 1.5mm 1.8mm 1mm 1.8mm; }
+    .ref-line {
+      font-size: 5.75pt;
+      line-height: 1.2;
+      color: #0f172a;
+    }
+
+    .c-foot {
+      background: #0f172a;
+      color: #fbbf24;
+      font-size: 5.5pt;
+      font-weight: 800;
+      padding: 1.1mm 1.8mm;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1mm;
+      flex-shrink: 0;
+    }
+    .c-code {
+      color: #94a3b8;
+      font-family: Consolas, monospace;
+      font-size: 5.2pt;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="no-print">
+    <div><strong>Boedak Berdasi v3.3 (Opsi D · 6P Default)</strong> — Full Set 120 Kartu Kotak 1:1 (65×65 mm · 10 Lembar A4 · Cetak Skala 100%)</div>
+    <button onclick="window.print()">🖨️ Cetak / Simpan PDF (A4 100%)</button>
+  </div>
+  
+  <section class="a4-page">
+    <div class="page-head">
+      <strong>BOEDAK BERDASI v3.3 (Opsi D · 6P Default) — Kartu Kotak 1:1 (65×65 mm)</strong>
+      <span>Hal. 1/10 · Deck Kinerja #Dokumen (12 Kartu)</span>
+    </div>
+    <div class="grid">
+      
+  <div class="card" style="border-color:#16a34a;background:#f0fdf4;">
+    <div class="c-hdr" style="background:#15803d;">
+      <span>KINERJA</span>
+      <span>[1] 📄 #Dokumen</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Laporan Poles Angka</div>
+      <div class="c-pills"><span class="pill pos">+2 KPI</span><span class="pill neg">-1 Rep</span><span class="pill" style="background:#fee2e2;color:#991b1b;">EGOIS</span></div>
+      <div class="c-desc">Tampil kinclong di slide direksi, meski datanya penuh polesan.</div>
+    </div>
+    <div class="c-foot"><span>Setor sesuai #Dokumen · Mangkrak: -1 KPI</span><span class="c-code">KIN-001</span></div>
+  </div>
+  <div class="card" style="border-color:#16a34a;background:#f0fdf4;">
+    <div class="c-hdr" style="background:#15803d;">
+      <span>KINERJA</span>
+      <span>[1] 📄 #Dokumen</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Tanda Tangan Bypass SOP</div>
+      <div class="c-pills"><span class="pill pos">+2 KPI</span><span class="pill neg">-1 Rep</span><span class="pill" style="background:#fee2e2;color:#991b1b;">EGOIS</span></div>
+      <div class="c-desc">Loloskan berkas tanpa verifikasi demi kejar target pribadi.</div>
+    </div>
+    <div class="c-foot"><span>Setor sesuai #Dokumen · Mangkrak: -1 KPI</span><span class="c-code">KIN-002</span></div>
+  </div>
+  <div class="card" style="border-color:#16a34a;background:#f0fdf4;">
+    <div class="c-hdr" style="background:#15803d;">
+      <span>KINERJA</span>
+      <span>[1] 📄 #Dokumen</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Audit ISO Lolos Sempurna</div>
+      <div class="c-pills"><span class="pill pos">+1 KPI</span><span class="pill pos">+1 Rep</span><span class="pill" style="background:#dcfce7;color:#14532d;">SOLID</span></div>
+      <div class="c-desc">Berkas rapi tanpa temuan; kredibilitas kantor terangkat.</div>
+    </div>
+    <div class="c-foot"><span>Setor sesuai #Dokumen · Mangkrak: -1 KPI</span><span class="c-code">KIN-003</span></div>
+  </div>
+  <div class="card" style="border-color:#16a34a;background:#f0fdf4;">
+    <div class="c-hdr" style="background:#15803d;">
+      <span>KINERJA</span>
+      <span>[1] 📄 #Dokumen</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">SOP Baru Efektif</div>
+      <div class="c-pills"><span class="pill pos">+1 KPI</span><span class="pill pos">+1 Rep</span><span class="pill" style="background:#dcfce7;color:#14532d;">SOLID</span></div>
+      <div class="c-desc">Prosedur disederhanakan; alur kerja tim makin cepat.</div>
+    </div>
+    <div class="c-foot"><span>Setor sesuai #Dokumen · Mangkrak: -1 KPI</span><span class="c-code">KIN-004</span></div>
+  </div>
+  <div class="card" style="border-color:#16a34a;background:#f0fdf4;">
+    <div class="c-hdr" style="background:#15803d;">
+      <span>KINERJA</span>
+      <span>[1] 📄 #Dokumen</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Rekap Notulen Rapat</div>
+      <div class="c-pills"><span class="pill pos">+1 KPI</span><span class="pill neu">0 Rep</span><span class="pill" style="background:#dcfce7;color:#14532d;">STANDAR</span></div>
+      <div class="c-desc">Catatan rapat tersusun rapi sesuai agenda divisi.</div>
+    </div>
+    <div class="c-foot"><span>Setor sesuai #Dokumen · Mangkrak: -1 KPI</span><span class="c-code">KIN-005</span></div>
+  </div>
+  <div class="card" style="border-color:#16a34a;background:#f0fdf4;">
+    <div class="c-hdr" style="background:#15803d;">
+      <span>KINERJA</span>
+      <span>[1] 📄 #Dokumen</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Arsip Kontrak Klien</div>
+      <div class="c-pills"><span class="pill pos">+1 KPI</span><span class="pill neu">0 Rep</span><span class="pill" style="background:#dcfce7;color:#14532d;">STANDAR</span></div>
+      <div class="c-desc">Dokumen legal tersimpan aman di folder bersama.</div>
+    </div>
+    <div class="c-foot"><span>Setor sesuai #Dokumen · Mangkrak: -1 KPI</span><span class="c-code">KIN-006</span></div>
+  </div>
+  <div class="card" style="border-color:#16a34a;background:#f0fdf4;">
+    <div class="c-hdr" style="background:#15803d;">
+      <span>KINERJA</span>
+      <span>[1] 📄 #Dokumen</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Review Draft MoU</div>
+      <div class="c-pills"><span class="pill pos">+1 KPI</span><span class="pill neu">0 Rep</span><span class="pill" style="background:#dcfce7;color:#14532d;">STANDAR</span></div>
+      <div class="c-desc">Koreksi pasal selesai tepat sebelum jam pulang.</div>
+    </div>
+    <div class="c-foot"><span>Setor sesuai #Dokumen · Mangkrak: -1 KPI</span><span class="c-code">KIN-007</span></div>
+  </div>
+  <div class="card" style="border-color:#16a34a;background:#f0fdf4;">
+    <div class="c-hdr" style="background:#15803d;">
+      <span>KINERJA</span>
+      <span>[1] 📄 #Dokumen</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Laporan Kepatuhan Bulanan</div>
+      <div class="c-pills"><span class="pill pos">+1 KPI</span><span class="pill neu">0 Rep</span><span class="pill" style="background:#dcfce7;color:#14532d;">STANDAR</span></div>
+      <div class="c-desc">Setoran rutin berkas administrasi tepat waktu.</div>
+    </div>
+    <div class="c-foot"><span>Setor sesuai #Dokumen · Mangkrak: -1 KPI</span><span class="c-code">KIN-008</span></div>
+  </div>
+  <div class="card" style="border-color:#16a34a;background:#f0fdf4;">
+    <div class="c-hdr" style="background:#15803d;">
+      <span>KINERJA</span>
+      <span>[1] 📄 #Dokumen</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Finalisasi Proposal Proyek</div>
+      <div class="c-pills"><span class="pill pos">+1 KPI</span><span class="pill neu">0 Rep</span><span class="pill" style="background:#dcfce7;color:#14532d;">STANDAR</span></div>
+      <div class="c-desc">Dokumen presentasi siap dibawa ke rapat direksi.</div>
+    </div>
+    <div class="c-foot"><span>Setor sesuai #Dokumen · Mangkrak: -1 KPI</span><span class="c-code">KIN-009</span></div>
+  </div>
+  <div class="card" style="border-color:#16a34a;background:#f0fdf4;">
+    <div class="c-hdr" style="background:#15803d;">
+      <span>KINERJA</span>
+      <span>[1] 📄 #Dokumen</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Bereskan Arsip Divisi Lain</div>
+      <div class="c-pills"><span class="pill neu">0 KPI</span><span class="pill pos">+1 Rep</span><span class="pill" style="background:#dcfce7;color:#14532d;">KORPORAT</span></div>
+      <div class="c-desc">Bantu rapikan dokumen berantakan demi nama baik kantor.</div>
+    </div>
+    <div class="c-foot"><span>Setor sesuai #Dokumen · Mangkrak: -1 KPI</span><span class="c-code">KIN-010</span></div>
+  </div>
+  <div class="card" style="border-color:#16a34a;background:#f0fdf4;">
+    <div class="c-hdr" style="background:#15803d;">
+      <span>KINERJA</span>
+      <span>[1] 📄 #Dokumen</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Dokumentasi Krisis Publik</div>
+      <div class="c-pills"><span class="pill neu">0 KPI</span><span class="pill pos">+1 Rep</span><span class="pill" style="background:#dcfce7;color:#14532d;">KORPORAT</span></div>
+      <div class="c-desc">Siapkan bukti resmi agar perusahaan aman dari somasi.</div>
+    </div>
+    <div class="c-foot"><span>Setor sesuai #Dokumen · Mangkrak: -1 KPI</span><span class="c-code">KIN-011</span></div>
+  </div>
+  <div class="card" style="border-color:#16a34a;background:#f0fdf4;">
+    <div class="c-hdr" style="background:#15803d;">
+      <span>KINERJA</span>
+      <span>[1] 📄 #Dokumen</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Standarisasi Template Kantor</div>
+      <div class="c-pills"><span class="pill neu">0 KPI</span><span class="pill pos">+1 Rep</span><span class="pill" style="background:#dcfce7;color:#14532d;">KORPORAT</span></div>
+      <div class="c-desc">Kerja sunyi di balik layar yang menyelamatkan citra tim.</div>
+    </div>
+    <div class="c-foot"><span>Setor sesuai #Dokumen · Mangkrak: -1 KPI</span><span class="c-code">KIN-012</span></div>
+  </div>
+    </div>
+  </section>
+
+  <section class="a4-page">
+    <div class="page-head">
+      <strong>BOEDAK BERDASI v3.3 (Opsi D · 6P Default) — Kartu Kotak 1:1 (65×65 mm)</strong>
+      <span>Hal. 2/10 · Deck Kinerja #Operasional (12 Kartu)</span>
+    </div>
+    <div class="grid">
+      
+  <div class="card" style="border-color:#16a34a;background:#f0fdf4;">
+    <div class="c-hdr" style="background:#15803d;">
+      <span>KINERJA</span>
+      <span>[2] ⚙️ #Operasional</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Proyek Asal Jadi Cepat</div>
+      <div class="c-pills"><span class="pill pos">+2 KPI</span><span class="pill neg">-1 Rep</span><span class="pill" style="background:#fee2e2;color:#991b1b;">EGOIS</span></div>
+      <div class="c-desc">Selesai duluan di atas kertas, tapi kualitas di lapangan ambyar.</div>
+    </div>
+    <div class="c-foot"><span>Setor sesuai #Operasional · Mangkrak: -1 Rep</span><span class="c-code">KIN-013</span></div>
+  </div>
+  <div class="card" style="border-color:#16a34a;background:#f0fdf4;">
+    <div class="c-hdr" style="background:#15803d;">
+      <span>KINERJA</span>
+      <span>[2] ⚙️ #Operasional</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Potong Standar Keselamatan</div>
+      <div class="c-pills"><span class="pill pos">+2 KPI</span><span class="pill neg">-1 Rep</span><span class="pill" style="background:#fee2e2;color:#991b1b;">EGOIS</span></div>
+      <div class="c-desc">Target output pribadimu melesat sambil memicu keluhan lapangan.</div>
+    </div>
+    <div class="c-foot"><span>Setor sesuai #Operasional · Mangkrak: -1 Rep</span><span class="c-code">KIN-014</span></div>
+  </div>
+  <div class="card" style="border-color:#16a34a;background:#f0fdf4;">
+    <div class="c-hdr" style="background:#15803d;">
+      <span>KINERJA</span>
+      <span>[2] ⚙️ #Operasional</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Zero Downtime Produksi</div>
+      <div class="c-pills"><span class="pill pos">+1 KPI</span><span class="pill pos">+1 Rep</span><span class="pill" style="background:#dcfce7;color:#14532d;">SOLID</span></div>
+      <div class="c-desc">Operasional berjalan mulus 100% sepanjang minggu.</div>
+    </div>
+    <div class="c-foot"><span>Setor sesuai #Operasional · Mangkrak: -1 Rep</span><span class="c-code">KIN-015</span></div>
+  </div>
+  <div class="card" style="border-color:#16a34a;background:#f0fdf4;">
+    <div class="c-hdr" style="background:#15803d;">
+      <span>KINERJA</span>
+      <span>[2] ⚙️ #Operasional</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Pengiriman Tepat Waktu</div>
+      <div class="c-pills"><span class="pill pos">+1 KPI</span><span class="pill pos">+1 Rep</span><span class="pill" style="background:#dcfce7;color:#14532d;">SOLID</span></div>
+      <div class="c-desc">Klien puas; proyek besar rampung sebelum tenggat.</div>
+    </div>
+    <div class="c-foot"><span>Setor sesuai #Operasional · Mangkrak: -1 Rep</span><span class="c-code">KIN-016</span></div>
+  </div>
+  <div class="card" style="border-color:#16a34a;background:#f0fdf4;">
+    <div class="c-hdr" style="background:#15803d;">
+      <span>KINERJA</span>
+      <span>[2] ⚙️ #Operasional</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Maintenance Server Rutin</div>
+      <div class="c-pills"><span class="pill pos">+1 KPI</span><span class="pill neu">0 Rep</span><span class="pill" style="background:#dcfce7;color:#14532d;">STANDAR</span></div>
+      <div class="c-desc">Pemeliharaan sistem berjalan sesuai jadwal kerja.</div>
+    </div>
+    <div class="c-foot"><span>Setor sesuai #Operasional · Mangkrak: -1 Rep</span><span class="c-code">KIN-017</span></div>
+  </div>
+  <div class="card" style="border-color:#16a34a;background:#f0fdf4;">
+    <div class="c-hdr" style="background:#15803d;">
+      <span>KINERJA</span>
+      <span>[2] ⚙️ #Operasional</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Monitoring Stok Gudang</div>
+      <div class="c-pills"><span class="pill pos">+1 KPI</span><span class="pill neu">0 Rep</span><span class="pill" style="background:#dcfce7;color:#14532d;">STANDAR</span></div>
+      <div class="c-desc">Logistik terpantau tanpa selisih berarti.</div>
+    </div>
+    <div class="c-foot"><span>Setor sesuai #Operasional · Mangkrak: -1 Rep</span><span class="c-code">KIN-018</span></div>
+  </div>
+  <div class="card" style="border-color:#16a34a;background:#f0fdf4;">
+    <div class="c-hdr" style="background:#15803d;">
+      <span>KINERJA</span>
+      <span>[2] ⚙️ #Operasional</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Eksekusi Jadwal Shift</div>
+      <div class="c-pills"><span class="pill pos">+1 KPI</span><span class="pill neu">0 Rep</span><span class="pill" style="background:#dcfce7;color:#14532d;">STANDAR</span></div>
+      <div class="c-desc">Pembagian tim lapangan lancar tanpa kendala.</div>
+    </div>
+    <div class="c-foot"><span>Setor sesuai #Operasional · Mangkrak: -1 Rep</span><span class="c-code">KIN-019</span></div>
+  </div>
+  <div class="card" style="border-color:#16a34a;background:#f0fdf4;">
+    <div class="c-hdr" style="background:#15803d;">
+      <span>KINERJA</span>
+      <span>[2] ⚙️ #Operasional</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Update Progres Harian</div>
+      <div class="c-pills"><span class="pill pos">+1 KPI</span><span class="pill neu">0 Rep</span><span class="pill" style="background:#dcfce7;color:#14532d;">STANDAR</span></div>
+      <div class="c-desc">Laporan lapangan masuk tepat waktu ke direksi.</div>
+    </div>
+    <div class="c-foot"><span>Setor sesuai #Operasional · Mangkrak: -1 Rep</span><span class="c-code">KIN-020</span></div>
+  </div>
+  <div class="card" style="border-color:#16a34a;background:#f0fdf4;">
+    <div class="c-hdr" style="background:#15803d;">
+      <span>KINERJA</span>
+      <span>[2] ⚙️ #Operasional</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Koordinasi Vendor Lapangan</div>
+      <div class="c-pills"><span class="pill pos">+1 KPI</span><span class="pill neu">0 Rep</span><span class="pill" style="background:#dcfce7;color:#14532d;">STANDAR</span></div>
+      <div class="c-desc">Pekerjaan mitra terkendali sesuai spesifikasi dasar.</div>
+    </div>
+    <div class="c-foot"><span>Setor sesuai #Operasional · Mangkrak: -1 Rep</span><span class="c-code">KIN-021</span></div>
+  </div>
+  <div class="card" style="border-color:#16a34a;background:#f0fdf4;">
+    <div class="c-hdr" style="background:#15803d;">
+      <span>KINERJA</span>
+      <span>[2] ⚙️ #Operasional</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Tambal Gangguan Darurat</div>
+      <div class="c-pills"><span class="pill neu">0 KPI</span><span class="pill pos">+1 Rep</span><span class="pill" style="background:#dcfce7;color:#14532d;">KORPORAT</span></div>
+      <div class="c-desc">Turun langsung padamkan masalah sistem demi jaga layanan.</div>
+    </div>
+    <div class="c-foot"><span>Setor sesuai #Operasional · Mangkrak: -1 Rep</span><span class="c-code">KIN-022</span></div>
+  </div>
+  <div class="card" style="border-color:#16a34a;background:#f0fdf4;">
+    <div class="c-hdr" style="background:#15803d;">
+      <span>KINERJA</span>
+      <span>[2] ⚙️ #Operasional</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Backup Shift Tim Sebelah</div>
+      <div class="c-pills"><span class="pill neu">0 KPI</span><span class="pill pos">+1 Rep</span><span class="pill" style="background:#dcfce7;color:#14532d;">KORPORAT</span></div>
+      <div class="c-desc">Ambil alih kendala lapangan tanpa tercatat di KPI pribadi.</div>
+    </div>
+    <div class="c-foot"><span>Setor sesuai #Operasional · Mangkrak: -1 Rep</span><span class="c-code">KIN-023</span></div>
+  </div>
+  <div class="card" style="border-color:#16a34a;background:#f0fdf4;">
+    <div class="c-hdr" style="background:#15803d;">
+      <span>KINERJA</span>
+      <span>[2] ⚙️ #Operasional</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Inspeksi Kualitas Menyeluruh</div>
+      <div class="c-pills"><span class="pill neu">0 KPI</span><span class="pill pos">+1 Rep</span><span class="pill" style="background:#dcfce7;color:#14532d;">KORPORAT</span></div>
+      <div class="c-desc">Tahan rilis cacat demi menyelamatkan reputasi produk.</div>
+    </div>
+    <div class="c-foot"><span>Setor sesuai #Operasional · Mangkrak: -1 Rep</span><span class="c-code">KIN-024</span></div>
+  </div>
+    </div>
+  </section>
+
+  <section class="a4-page">
+    <div class="page-head">
+      <strong>BOEDAK BERDASI v3.3 (Opsi D · 6P Default) — Kartu Kotak 1:1 (65×65 mm)</strong>
+      <span>Hal. 3/10 · Deck Kinerja #Keuangan (12 Kartu)</span>
+    </div>
+    <div class="grid">
+      
+  <div class="card" style="border-color:#16a34a;background:#f0fdf4;">
+    <div class="c-hdr" style="background:#15803d;">
+      <span>KINERJA</span>
+      <span>[3] 💰 #Keuangan</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Mark-Up Anggaran Proyek</div>
+      <div class="c-pills"><span class="pill pos">+2 KPI</span><span class="pill neg">-1 Rep</span><span class="pill" style="background:#fee2e2;color:#991b1b;">EGOIS</span></div>
+      <div class="c-desc">Laporan divisi terlihat surplus, tapi membebani kas perusahaan.</div>
+    </div>
+    <div class="c-foot"><span>Setor sesuai #Keuangan · Mangkrak: -1 KPI</span><span class="c-code">KIN-025</span></div>
+  </div>
+  <div class="card" style="border-color:#16a34a;background:#f0fdf4;">
+    <div class="c-hdr" style="background:#15803d;">
+      <span>KINERJA</span>
+      <span>[3] 💰 #Keuangan</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Tahan Bayar Vendor Klien</div>
+      <div class="c-pills"><span class="pill pos">+2 KPI</span><span class="pill neg">-1 Rep</span><span class="pill" style="background:#fee2e2;color:#991b1b;">EGOIS</span></div>
+      <div class="c-desc">Arus kas divisimu tampak cantik, namun vendor mulai protes.</div>
+    </div>
+    <div class="c-foot"><span>Setor sesuai #Keuangan · Mangkrak: -1 KPI</span><span class="c-code">KIN-026</span></div>
+  </div>
+  <div class="card" style="border-color:#16a34a;background:#f0fdf4;">
+    <div class="c-hdr" style="background:#15803d;">
+      <span>KINERJA</span>
+      <span>[3] 💰 #Keuangan</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Efisiensi Biaya Operasional</div>
+      <div class="c-pills"><span class="pill pos">+1 KPI</span><span class="pill pos">+1 Rep</span><span class="pill" style="background:#dcfce7;color:#14532d;">SOLID</span></div>
+      <div class="c-desc">Penghematan nyata tanpa mengorbankan kualitas kerja.</div>
+    </div>
+    <div class="c-foot"><span>Setor sesuai #Keuangan · Mangkrak: -1 KPI</span><span class="c-code">KIN-027</span></div>
+  </div>
+  <div class="card" style="border-color:#16a34a;background:#f0fdf4;">
+    <div class="c-hdr" style="background:#15803d;">
+      <span>KINERJA</span>
+      <span>[3] 💰 #Keuangan</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Closing Tender Profit Tinggi</div>
+      <div class="c-pills"><span class="pill pos">+1 KPI</span><span class="pill pos">+1 Rep</span><span class="pill" style="background:#dcfce7;color:#14532d;">SOLID</span></div>
+      <div class="c-desc">Margin sehat masuk kas dan mendongkrak valuasi kantor.</div>
+    </div>
+    <div class="c-foot"><span>Setor sesuai #Keuangan · Mangkrak: -1 KPI</span><span class="c-code">KIN-028</span></div>
+  </div>
+  <div class="card" style="border-color:#16a34a;background:#f0fdf4;">
+    <div class="c-hdr" style="background:#15803d;">
+      <span>KINERJA</span>
+      <span>[3] 💰 #Keuangan</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Rekonsiliasi Kas Bulanan</div>
+      <div class="c-pills"><span class="pill pos">+1 KPI</span><span class="pill neu">0 Rep</span><span class="pill" style="background:#dcfce7;color:#14532d;">STANDAR</span></div>
+      <div class="c-desc">Pembukuan seimbang sesuai pos anggaran divisi.</div>
+    </div>
+    <div class="c-foot"><span>Setor sesuai #Keuangan · Mangkrak: -1 KPI</span><span class="c-code">KIN-029</span></div>
+  </div>
+  <div class="card" style="border-color:#16a34a;background:#f0fdf4;">
+    <div class="c-hdr" style="background:#15803d;">
+      <span>KINERJA</span>
+      <span>[3] 💰 #Keuangan</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Verifikasi Invoice Masuk</div>
+      <div class="c-pills"><span class="pill pos">+1 KPI</span><span class="pill neu">0 Rep</span><span class="pill" style="background:#dcfce7;color:#14532d;">STANDAR</span></div>
+      <div class="c-desc">Tagihan tervalidasi rapi tanpa salah input.</div>
+    </div>
+    <div class="c-foot"><span>Setor sesuai #Keuangan · Mangkrak: -1 KPI</span><span class="c-code">KIN-030</span></div>
+  </div>
+  <div class="card" style="border-color:#16a34a;background:#f0fdf4;">
+    <div class="c-hdr" style="background:#15803d;">
+      <span>KINERJA</span>
+      <span>[3] 💰 #Keuangan</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Laporan Realisasi Budget</div>
+      <div class="c-pills"><span class="pill pos">+1 KPI</span><span class="pill neu">0 Rep</span><span class="pill" style="background:#dcfce7;color:#14532d;">STANDAR</span></div>
+      <div class="c-desc">Rincian pengeluaran divisi selesai tepat waktu.</div>
+    </div>
+    <div class="c-foot"><span>Setor sesuai #Keuangan · Mangkrak: -1 KPI</span><span class="c-code">KIN-031</span></div>
+  </div>
+  <div class="card" style="border-color:#16a34a;background:#f0fdf4;">
+    <div class="c-hdr" style="background:#15803d;">
+      <span>KINERJA</span>
+      <span>[3] 💰 #Keuangan</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Nego Diskon Supplier</div>
+      <div class="c-pills"><span class="pill pos">+1 KPI</span><span class="pill neu">0 Rep</span><span class="pill" style="background:#dcfce7;color:#14532d;">STANDAR</span></div>
+      <div class="c-desc">Harga pengadaan berhasil ditekan sesuai target.</div>
+    </div>
+    <div class="c-foot"><span>Setor sesuai #Keuangan · Mangkrak: -1 KPI</span><span class="c-code">KIN-032</span></div>
+  </div>
+  <div class="card" style="border-color:#16a34a;background:#f0fdf4;">
+    <div class="c-hdr" style="background:#15803d;">
+      <span>KINERJA</span>
+      <span>[3] 💰 #Keuangan</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Pencairan Dana Operasional</div>
+      <div class="c-pills"><span class="pill pos">+1 KPI</span><span class="pill neu">0 Rep</span><span class="pill" style="background:#dcfce7;color:#14532d;">STANDAR</span></div>
+      <div class="c-desc">Distribusi anggaran rutin berjalan mulus.</div>
+    </div>
+    <div class="c-foot"><span>Setor sesuai #Keuangan · Mangkrak: -1 KPI</span><span class="c-code">KIN-033</span></div>
+  </div>
+  <div class="card" style="border-color:#16a34a;background:#f0fdf4;">
+    <div class="c-hdr" style="background:#15803d;">
+      <span>KINERJA</span>
+      <span>[3] 💰 #Keuangan</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Subsidi Pos Darurat Kantor</div>
+      <div class="c-pills"><span class="pill neu">0 KPI</span><span class="pill pos">+1 Rep</span><span class="pill" style="background:#dcfce7;color:#14532d;">KORPORAT</span></div>
+      <div class="c-desc">Relakan anggaran divisimu demi menambal defisit perusahaan.</div>
+    </div>
+    <div class="c-foot"><span>Setor sesuai #Keuangan · Mangkrak: -1 KPI</span><span class="c-code">KIN-034</span></div>
+  </div>
+  <div class="card" style="border-color:#16a34a;background:#f0fdf4;">
+    <div class="c-hdr" style="background:#15803d;">
+      <span>KINERJA</span>
+      <span>[3] 💰 #Keuangan</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Audit Pajak Transparan</div>
+      <div class="c-pills"><span class="pill neu">0 KPI</span><span class="pill pos">+1 Rep</span><span class="pill" style="background:#dcfce7;color:#14532d;">KORPORAT</span></div>
+      <div class="c-desc">Bereskan laporan fiskal agar perusahaan bebas denda.</div>
+    </div>
+    <div class="c-foot"><span>Setor sesuai #Keuangan · Mangkrak: -1 KPI</span><span class="c-code">KIN-035</span></div>
+  </div>
+  <div class="card" style="border-color:#16a34a;background:#f0fdf4;">
+    <div class="c-hdr" style="background:#15803d;">
+      <span>KINERJA</span>
+      <span>[3] 💰 #Keuangan</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Dana Cadangan Krisis</div>
+      <div class="c-pills"><span class="pill neu">0 KPI</span><span class="pill pos">+1 Rep</span><span class="pill" style="background:#dcfce7;color:#14532d;">KORPORAT</span></div>
+      <div class="c-desc">Sisihkan margin pribadi untuk memperkuat kas bersama.</div>
+    </div>
+    <div class="c-foot"><span>Setor sesuai #Keuangan · Mangkrak: -1 KPI</span><span class="c-code">KIN-036</span></div>
+  </div>
+    </div>
+  </section>
+
+  <section class="a4-page">
+    <div class="page-head">
+      <strong>BOEDAK BERDASI v3.3 (Opsi D · 6P Default) — Kartu Kotak 1:1 (65×65 mm)</strong>
+      <span>Hal. 4/10 · Deck Kinerja #Politisi (12 Kartu)</span>
+    </div>
+    <div class="grid">
+      
+  <div class="card" style="border-color:#16a34a;background:#f0fdf4;">
+    <div class="c-hdr" style="background:#15803d;">
+      <span>KINERJA</span>
+      <span>[4] 🗣️ #Politisi</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Pansos Kredit Tim Lain</div>
+      <div class="c-pills"><span class="pill pos">+2 KPI</span><span class="pill neg">-1 Rep</span><span class="pill" style="background:#fee2e2;color:#991b1b;">EGOIS</span></div>
+      <div class="c-desc">Ambil panggung di depan direksi; moral internal kantor merosot.</div>
+    </div>
+    <div class="c-foot"><span>Setor sesuai #Politisi · Mangkrak: -1 Rep</span><span class="c-code">KIN-037</span></div>
+  </div>
+  <div class="card" style="border-color:#16a34a;background:#f0fdf4;">
+    <div class="c-hdr" style="background:#15803d;">
+      <span>KINERJA</span>
+      <span>[4] 🗣️ #Politisi</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Janji Manis Berlebihan</div>
+      <div class="c-pills"><span class="pill pos">+2 KPI</span><span class="pill neg">-1 Rep</span><span class="pill" style="background:#fee2e2;color:#991b1b;">EGOIS</span></div>
+      <div class="c-desc">Bos terpukau sekarang, tapi klien kecewa berat belakangan.</div>
+    </div>
+    <div class="c-foot"><span>Setor sesuai #Politisi · Mangkrak: -1 Rep</span><span class="c-code">KIN-038</span></div>
+  </div>
+  <div class="card" style="border-color:#16a34a;background:#f0fdf4;">
+    <div class="c-hdr" style="background:#15803d;">
+      <span>KINERJA</span>
+      <span>[4] 🗣️ #Politisi</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Lobi Mitra Strategis</div>
+      <div class="c-pills"><span class="pill pos">+1 KPI</span><span class="pill pos">+1 Rep</span><span class="pill" style="background:#dcfce7;color:#14532d;">SOLID</span></div>
+      <div class="c-desc">Jalin kerja sama baru yang menguntungkan seluruh perusahaan.</div>
+    </div>
+    <div class="c-foot"><span>Setor sesuai #Politisi · Mangkrak: -1 Rep</span><span class="c-code">KIN-039</span></div>
+  </div>
+  <div class="card" style="border-color:#16a34a;background:#f0fdf4;">
+    <div class="c-hdr" style="background:#15803d;">
+      <span>KINERJA</span>
+      <span>[4] 🗣️ #Politisi</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Presentasi Direksi Memukau</div>
+      <div class="c-pills"><span class="pill pos">+1 KPI</span><span class="pill pos">+1 Rep</span><span class="pill" style="background:#dcfce7;color:#14532d;">SOLID</span></div>
+      <div class="c-desc">Narasi meyakinkan membuat pemegang saham tersenyum.</div>
+    </div>
+    <div class="c-foot"><span>Setor sesuai #Politisi · Mangkrak: -1 Rep</span><span class="c-code">KIN-040</span></div>
+  </div>
+  <div class="card" style="border-color:#16a34a;background:#f0fdf4;">
+    <div class="c-hdr" style="background:#15803d;">
+      <span>KINERJA</span>
+      <span>[4] 🗣️ #Politisi</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Networking Lintas Divisi</div>
+      <div class="c-pills"><span class="pill pos">+1 KPI</span><span class="pill neu">0 Rep</span><span class="pill" style="background:#dcfce7;color:#14532d;">STANDAR</span></div>
+      <div class="c-desc">Bangun relasi mulus agar rapat berjalan kondusif.</div>
+    </div>
+    <div class="c-foot"><span>Setor sesuai #Politisi · Mangkrak: -1 Rep</span><span class="c-code">KIN-041</span></div>
+  </div>
+  <div class="card" style="border-color:#16a34a;background:#f0fdf4;">
+    <div class="c-hdr" style="background:#15803d;">
+      <span>KINERJA</span>
+      <span>[4] 🗣️ #Politisi</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Koordinasi Humas Internal</div>
+      <div class="c-pills"><span class="pill pos">+1 KPI</span><span class="pill neu">0 Rep</span><span class="pill" style="background:#dcfce7;color:#14532d;">STANDAR</span></div>
+      <div class="c-desc">Pesan manajemen tersampaikan rapi ke seluruh tim.</div>
+    </div>
+    <div class="c-foot"><span>Setor sesuai #Politisi · Mangkrak: -1 Rep</span><span class="c-code">KIN-042</span></div>
+  </div>
+  <div class="card" style="border-color:#16a34a;background:#f0fdf4;">
+    <div class="c-hdr" style="background:#15803d;">
+      <span>KINERJA</span>
+      <span>[4] 🗣️ #Politisi</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Briefing Stakeholder Utama</div>
+      <div class="c-pills"><span class="pill pos">+1 KPI</span><span class="pill neu">0 Rep</span><span class="pill" style="background:#dcfce7;color:#14532d;">STANDAR</span></div>
+      <div class="c-desc">Ekspektasi klien terjaga sesuai arahan pimpinan.</div>
+    </div>
+    <div class="c-foot"><span>Setor sesuai #Politisi · Mangkrak: -1 Rep</span><span class="c-code">KIN-043</span></div>
+  </div>
+  <div class="card" style="border-color:#16a34a;background:#f0fdf4;">
+    <div class="c-hdr" style="background:#15803d;">
+      <span>KINERJA</span>
+      <span>[4] 🗣️ #Politisi</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Pendekatan Klien Potensial</div>
+      <div class="c-pills"><span class="pill pos">+1 KPI</span><span class="pill neu">0 Rep</span><span class="pill" style="background:#dcfce7;color:#14532d;">STANDAR</span></div>
+      <div class="c-desc">Jajaki peluang kerja sama untuk triwulan depan.</div>
+    </div>
+    <div class="c-foot"><span>Setor sesuai #Politisi · Mangkrak: -1 Rep</span><span class="c-code">KIN-044</span></div>
+  </div>
+  <div class="card" style="border-color:#16a34a;background:#f0fdf4;">
+    <div class="c-hdr" style="background:#15803d;">
+      <span>KINERJA</span>
+      <span>[4] 🗣️ #Politisi</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Laporan Sentimen Pasar</div>
+      <div class="c-pills"><span class="pill pos">+1 KPI</span><span class="pill neu">0 Rep</span><span class="pill" style="background:#dcfce7;color:#14532d;">STANDAR</span></div>
+      <div class="c-desc">Rangkuman tren kompetitor dipaparkan di forum rapat.</div>
+    </div>
+    <div class="c-foot"><span>Setor sesuai #Politisi · Mangkrak: -1 Rep</span><span class="c-code">KIN-045</span></div>
+  </div>
+  <div class="card" style="border-color:#16a34a;background:#f0fdf4;">
+    <div class="c-hdr" style="background:#15803d;">
+      <span>KINERJA</span>
+      <span>[4] 🗣️ #Politisi</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Redam Gosip Media Sosial</div>
+      <div class="c-pills"><span class="pill neu">0 KPI</span><span class="pill pos">+1 Rep</span><span class="pill" style="background:#dcfce7;color:#14532d;">KORPORAT</span></div>
+      <div class="c-desc">Pasang badan klarifikasi isu miring demi nama perusahaan.</div>
+    </div>
+    <div class="c-foot"><span>Setor sesuai #Politisi · Mangkrak: -1 Rep</span><span class="c-code">KIN-046</span></div>
+  </div>
+  <div class="card" style="border-color:#16a34a;background:#f0fdf4;">
+    <div class="c-hdr" style="background:#15803d;">
+      <span>KINERJA</span>
+      <span>[4] 🗣️ #Politisi</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Mediasi Konflik Antar Divisi</div>
+      <div class="c-pills"><span class="pill neu">0 KPI</span><span class="pill pos">+1 Rep</span><span class="pill" style="background:#dcfce7;color:#14532d;">KORPORAT</span></div>
+      <div class="c-desc">Dinginkan suasana rapat agar proyek besar tidak pecah.</div>
+    </div>
+    <div class="c-foot"><span>Setor sesuai #Politisi · Mangkrak: -1 Rep</span><span class="c-code">KIN-047</span></div>
+  </div>
+  <div class="card" style="border-color:#16a34a;background:#f0fdf4;">
+    <div class="c-hdr" style="background:#15803d;">
+      <span>KINERJA</span>
+      <span>[4] 🗣️ #Politisi</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Siaran Pers Pemulihan Citra</div>
+      <div class="c-pills"><span class="pill neu">0 KPI</span><span class="pill pos">+1 Rep</span><span class="pill" style="background:#dcfce7;color:#14532d;">KORPORAT</span></div>
+      <div class="c-desc">Pulihkan kepercayaan publik tanpa mengejar pujian pribadi.</div>
+    </div>
+    <div class="c-foot"><span>Setor sesuai #Politisi · Mangkrak: -1 Rep</span><span class="c-code">KIN-048</span></div>
+  </div>
+    </div>
+  </section>
+
+  <section class="a4-page">
+    <div class="page-head">
+      <strong>BOEDAK BERDASI v3.3 (Opsi D · 6P Default) — Kartu Kotak 1:1 (65×65 mm)</strong>
+      <span>Hal. 5/10 · Deck Aksi #Dokumen & #Operasional (12 Kartu)</span>
+    </div>
+    <div class="grid">
+      
+  <div class="card" style="border-color:#db2777;background:#fdf2f8;">
+    <div class="c-hdr" style="background:#be185d;">
+      <span>AKSI</span>
+      <span>[1] 📄 #Dokumen</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Cek Ulang Lampiran!</div>
+      <div class="c-pills"><span class="pill" style="background:#fce7f3;color:#831843;">SERANG</span></div>
+      <div class="c-desc">Interupsi saat rival maju: KPI rival tersebut -1. (Kartu Kinerja rival tetap di tumpukan.)</div>
+    </div>
+    <div class="c-foot"><span>✋ Interupsi "MA'AF, PAK!" · 3+1 → [REVISI]</span><span class="c-code">AKS-001</span></div>
+  </div>
+  <div class="card" style="border-color:#db2777;background:#fdf2f8;">
+    <div class="c-hdr" style="background:#be185d;">
+      <span>AKSI</span>
+      <span>[1] 📄 #Dokumen</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Temuan Audit Mendadak</div>
+      <div class="c-pills"><span class="pill" style="background:#fce7f3;color:#831843;">SERANG</span></div>
+      <div class="c-desc">Pilih 1 manajer dengan KPI tertinggi: KPI-nya -1, Anda +1 Bonus.</div>
+    </div>
+    <div class="c-foot"><span>✋ Interupsi "MA'AF, PAK!" · 3+1 → [REVISI]</span><span class="c-code">AKS-002</span></div>
+  </div>
+  <div class="card" style="border-color:#db2777;background:#fdf2f8;">
+    <div class="c-hdr" style="background:#be185d;">
+      <span>AKSI</span>
+      <span>[1] 📄 #Dokumen</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Bukti Email Tersimpan</div>
+      <div class="c-pills"><span class="pill" style="background:#fce7f3;color:#831843;">BERTAHAN</span></div>
+      <div class="c-desc">Mainkan saat Sidak: batalkan 1 Kartu Kelalaian yang menimpa Anda (buang ke Discard).</div>
+    </div>
+    <div class="c-foot"><span>✋ Interupsi "MA'AF, PAK!" · 3+1 → [REVISI]</span><span class="c-code">AKS-003</span></div>
+  </div>
+  <div class="card" style="border-color:#db2777;background:#fdf2f8;">
+    <div class="c-hdr" style="background:#be185d;">
+      <span>AKSI</span>
+      <span>[1] 📄 #Dokumen</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Perisai SOP Resmi</div>
+      <div class="c-pills"><span class="pill" style="background:#fce7f3;color:#831843;">BERTAHAN</span></div>
+      <div class="c-desc">Sepanjang turn ini, KPI Anda kebal dari serangan Kartu Aksi &amp; Interupsi rival.</div>
+    </div>
+    <div class="c-foot"><span>✋ Interupsi "MA'AF, PAK!" · 3+1 → [REVISI]</span><span class="c-code">AKS-004</span></div>
+  </div>
+  <div class="card" style="border-color:#db2777;background:#fdf2f8;">
+    <div class="c-hdr" style="background:#be185d;">
+      <span>AKSI</span>
+      <span>[1] 📄 #Dokumen</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Susun Ulang Berkas</div>
+      <div class="c-pills"><span class="pill" style="background:#fce7f3;color:#831843;">TAKTIK</span></div>
+      <div class="c-desc">Tukar hingga 2 kartu antara Baris Depan Meja Kerja dan Tangan, lalu +1 Bonus.</div>
+    </div>
+    <div class="c-foot"><span>✋ Interupsi "MA'AF, PAK!" · 3+1 → [REVISI]</span><span class="c-code">AKS-005</span></div>
+  </div>
+  <div class="card" style="border-color:#db2777;background:#fdf2f8;">
+    <div class="c-hdr" style="background:#be185d;">
+      <span>AKSI</span>
+      <span>[1] 📄 #Dokumen</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Lampiran Penguat</div>
+      <div class="c-pills"><span class="pill" style="background:#fce7f3;color:#831843;">TAKTIK</span></div>
+      <div class="c-desc">Tambahkan +1 Reputasi Perusahaan. Jika sudah ada 3 #Dokumen di tumpukan, terbit [REVISI]!</div>
+    </div>
+    <div class="c-foot"><span>✋ Interupsi "MA'AF, PAK!" · 3+1 → [REVISI]</span><span class="c-code">AKS-006</span></div>
+  </div>
+  <div class="card" style="border-color:#db2777;background:#fdf2f8;">
+    <div class="c-hdr" style="background:#be185d;">
+      <span>AKSI</span>
+      <span>[2] ⚙️ #Operasional</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Sidak Lapangan!</div>
+      <div class="c-pills"><span class="pill" style="background:#fce7f3;color:#831843;">SERANG</span></div>
+      <div class="c-desc">Interupsi saat rival maju: KPI rival tersebut -1. (Kartu Kinerja rival tetap di tumpukan.)</div>
+    </div>
+    <div class="c-foot"><span>✋ Interupsi "MA'AF, PAK!" · 3+1 → [LEMBUR]</span><span class="c-code">AKS-007</span></div>
+  </div>
+  <div class="card" style="border-color:#db2777;background:#fdf2f8;">
+    <div class="c-hdr" style="background:#be185d;">
+      <span>AKSI</span>
+      <span>[2] ⚙️ #Operasional</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Lempar Beban Proyek</div>
+      <div class="c-pills"><span class="pill" style="background:#fce7f3;color:#831843;">SERANG</span></div>
+      <div class="c-desc">Pilih 1 rival: rival wajib buang 1 Kinerja acak dari Baris Depannya ke Discard (-1 KPI jika kosong).</div>
+    </div>
+    <div class="c-foot"><span>✋ Interupsi "MA'AF, PAK!" · 3+1 → [LEMBUR]</span><span class="c-code">AKS-008</span></div>
+  </div>
+  <div class="card" style="border-color:#db2777;background:#fdf2f8;">
+    <div class="c-hdr" style="background:#be185d;">
+      <span>AKSI</span>
+      <span>[2] ⚙️ #Operasional</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Pemadam Kebakaran</div>
+      <div class="c-pills"><span class="pill" style="background:#fce7f3;color:#831843;">BERTAHAN</span></div>
+      <div class="c-desc">Mainkan saat Sidak: kurangi dampak 1 Kelalaian (-KPI &amp; -Rep masing-masing berkurang 1).</div>
+    </div>
+    <div class="c-foot"><span>✋ Interupsi "MA'AF, PAK!" · 3+1 → [LEMBUR]</span><span class="c-code">AKS-009</span></div>
+  </div>
+  <div class="card" style="border-color:#db2777;background:#fdf2f8;">
+    <div class="c-hdr" style="background:#be185d;">
+      <span>AKSI</span>
+      <span>[2] ⚙️ #Operasional</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Shift Cadangan</div>
+      <div class="c-pills"><span class="pill" style="background:#fce7f3;color:#831843;">BERTAHAN</span></div>
+      <div class="c-desc">Mainkan saat kena [LEMBUR] atau Sidak: batalkan penalti KPI turn ini dan +1 Bonus.</div>
+    </div>
+    <div class="c-foot"><span>✋ Interupsi "MA'AF, PAK!" · 3+1 → [LEMBUR]</span><span class="c-code">AKS-010</span></div>
+  </div>
+  <div class="card" style="border-color:#db2777;background:#fdf2f8;">
+    <div class="c-hdr" style="background:#be185d;">
+      <span>AKSI</span>
+      <span>[2] ⚙️ #Operasional</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Eksekusi Kilat</div>
+      <div class="c-pills"><span class="pill" style="background:#fce7f3;color:#831843;">TAKTIK</span></div>
+      <div class="c-desc">Raih +1 KPI pribadi sekarang. Dapat diselipkan kapan saja saat penumpukan.</div>
+    </div>
+    <div class="c-foot"><span>✋ Interupsi "MA'AF, PAK!" · 3+1 → [LEMBUR]</span><span class="c-code">AKS-011</span></div>
+  </div>
+  <div class="card" style="border-color:#db2777;background:#fdf2f8;">
+    <div class="c-hdr" style="background:#be185d;">
+      <span>AKSI</span>
+      <span>[2] ⚙️ #Operasional</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Sinergi Lintas Lapangan</div>
+      <div class="c-pills"><span class="pill" style="background:#fce7f3;color:#831843;">TAKTIK</span></div>
+      <div class="c-desc">Tambahkan +1 Reputasi Perusahaan. Jika ada 3 #Operasional di tumpukan, terbit [LEMBUR]!</div>
+    </div>
+    <div class="c-foot"><span>✋ Interupsi "MA'AF, PAK!" · 3+1 → [LEMBUR]</span><span class="c-code">AKS-012</span></div>
+  </div>
+    </div>
+  </section>
+
+  <section class="a4-page">
+    <div class="page-head">
+      <strong>BOEDAK BERDASI v3.3 (Opsi D · 6P Default) — Kartu Kotak 1:1 (65×65 mm)</strong>
+      <span>Hal. 6/10 · Deck Aksi #Keuangan & #Politisi (12 Kartu)</span>
+    </div>
+    <div class="grid">
+      
+  <div class="card" style="border-color:#db2777;background:#fdf2f8;">
+    <div class="c-hdr" style="background:#be185d;">
+      <span>AKSI</span>
+      <span>[3] 💰 #Keuangan</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Tolak Klaim Reimburse!</div>
+      <div class="c-pills"><span class="pill" style="background:#fce7f3;color:#831843;">SERANG</span></div>
+      <div class="c-desc">Interupsi saat rival maju: rival -1 KPI dan kehilangan -1 Bonus (jika ada).</div>
+    </div>
+    <div class="c-foot"><span>✋ Interupsi "MA'AF, PAK!" · 3+1 → [BEKU BUDGET]</span><span class="c-code">AKS-013</span></div>
+  </div>
+  <div class="card" style="border-color:#db2777;background:#fdf2f8;">
+    <div class="c-hdr" style="background:#be185d;">
+      <span>AKSI</span>
+      <span>[3] 💰 #Keuangan</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Audit Pos Pengeluaran</div>
+      <div class="c-pills"><span class="pill" style="background:#fce7f3;color:#831843;">SERANG</span></div>
+      <div class="c-desc">Pilih 1 rival dengan Bonus terbanyak: curi 1 Token Bonus darinya.</div>
+    </div>
+    <div class="c-foot"><span>✋ Interupsi "MA'AF, PAK!" · 3+1 → [BEKU BUDGET]</span><span class="c-code">AKS-014</span></div>
+  </div>
+  <div class="card" style="border-color:#db2777;background:#fdf2f8;">
+    <div class="c-hdr" style="background:#be185d;">
+      <span>AKSI</span>
+      <span>[3] 💰 #Keuangan</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Dana Taktis Darurat</div>
+      <div class="c-pills"><span class="pill" style="background:#fce7f3;color:#831843;">BERTAHAN</span></div>
+      <div class="c-desc">Mainkan saat Sidak: bayar 1 Bonus untuk membatalkan 1 Kartu Kelalaian Anda.</div>
+    </div>
+    <div class="c-foot"><span>✋ Interupsi "MA'AF, PAK!" · 3+1 → [BEKU BUDGET]</span><span class="c-code">AKS-015</span></div>
+  </div>
+  <div class="card" style="border-color:#db2777;background:#fdf2f8;">
+    <div class="c-hdr" style="background:#be185d;">
+      <span>AKSI</span>
+      <span>[3] 💰 #Keuangan</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Asuransi Risiko</div>
+      <div class="c-pills"><span class="pill" style="background:#fce7f3;color:#831843;">BERTAHAN</span></div>
+      <div class="c-desc">Tahan penurunan Reputasi sebesar +2 Rep tepat sebelum Corporate Crisis terjadi.</div>
+    </div>
+    <div class="c-foot"><span>✋ Interupsi "MA'AF, PAK!" · 3+1 → [BEKU BUDGET]</span><span class="c-code">AKS-016</span></div>
+  </div>
+  <div class="card" style="border-color:#db2777;background:#fdf2f8;">
+    <div class="c-hdr" style="background:#be185d;">
+      <span>AKSI</span>
+      <span>[3] 💰 #Keuangan</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Pencairan Insentif</div>
+      <div class="c-pills"><span class="pill" style="background:#fce7f3;color:#831843;">TAKTIK</span></div>
+      <div class="c-desc">Raih +2 Token Bonus secara instan. (Tidak berlaku jika sedang kena [BEKU BUDGET].)</div>
+    </div>
+    <div class="c-foot"><span>✋ Interupsi "MA'AF, PAK!" · 3+1 → [BEKU BUDGET]</span><span class="c-code">AKS-017</span></div>
+  </div>
+  <div class="card" style="border-color:#db2777;background:#fdf2f8;">
+    <div class="c-hdr" style="background:#be185d;">
+      <span>AKSI</span>
+      <span>[3] 💰 #Keuangan</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Optimalisasi Kas Rapat</div>
+      <div class="c-pills"><span class="pill" style="background:#fce7f3;color:#831843;">TAKTIK</span></div>
+      <div class="c-desc">Raih +1 Reputasi Perusahaan. Jika ada 3 #Keuangan di tumpukan, terbit [BEKU BUDGET]!</div>
+    </div>
+    <div class="c-foot"><span>✋ Interupsi "MA'AF, PAK!" · 3+1 → [BEKU BUDGET]</span><span class="c-code">AKS-018</span></div>
+  </div>
+  <div class="card" style="border-color:#db2777;background:#fdf2f8;">
+    <div class="c-hdr" style="background:#be185d;">
+      <span>AKSI</span>
+      <span>[4] 🗣️ #Politisi</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Koreksi di Depan Bos!</div>
+      <div class="c-pills"><span class="pill" style="background:#fce7f3;color:#831843;">SERANG</span></div>
+      <div class="c-desc">Interupsi saat rival maju: rival -1 KPI dan Anda mencuri +1 KPI (maks 10).</div>
+    </div>
+    <div class="c-foot"><span>✋ Interupsi "MA'AF, PAK!" · 3+1 → [DIINCER BOS]</span><span class="c-code">AKS-019</span></div>
+  </div>
+  <div class="card" style="border-color:#db2777;background:#fdf2f8;">
+    <div class="c-hdr" style="background:#be185d;">
+      <span>AKSI</span>
+      <span>[4] 🗣️ #Politisi</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Bisik-Bisik Direksi</div>
+      <div class="c-pills"><span class="pill" style="background:#fce7f3;color:#831843;">SERANG</span></div>
+      <div class="c-desc">Pilih 1 rival: jika ia punya Kelalaian tertutup, langsung buka 1 Kelalaiannya di Fase 3!</div>
+    </div>
+    <div class="c-foot"><span>✋ Interupsi "MA'AF, PAK!" · 3+1 → [DIINCER BOS]</span><span class="c-code">AKS-020</span></div>
+  </div>
+  <div class="card" style="border-color:#db2777;background:#fdf2f8;">
+    <div class="c-hdr" style="background:#be185d;">
+      <span>AKSI</span>
+      <span>[4] 🗣️ #Politisi</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Alihkan Isu ke Tetangga</div>
+      <div class="c-pills"><span class="pill" style="background:#fce7f3;color:#831843;">BERTAHAN</span></div>
+      <div class="c-desc">Mainkan saat Sidak: pindahkan 1 Kartu Kelalaian tertutup Anda ke Slot Kelalaian 1 rival!</div>
+    </div>
+    <div class="c-foot"><span>✋ Interupsi "MA'AF, PAK!" · 3+1 → [DIINCER BOS]</span><span class="c-code">AKS-021</span></div>
+  </div>
+  <div class="card" style="border-color:#db2777;background:#fdf2f8;">
+    <div class="c-hdr" style="background:#be185d;">
+      <span>AKSI</span>
+      <span>[4] 🗣️ #Politisi</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Klarifikasi Cepat</div>
+      <div class="c-pills"><span class="pill" style="background:#fce7f3;color:#831843;">BERTAHAN</span></div>
+      <div class="c-desc">Lepas 1 Memo yang sedang menempel di meja Anda sekarang juga.</div>
+    </div>
+    <div class="c-foot"><span>✋ Interupsi "MA'AF, PAK!" · 3+1 → [DIINCER BOS]</span><span class="c-code">AKS-022</span></div>
+  </div>
+  <div class="card" style="border-color:#db2777;background:#fdf2f8;">
+    <div class="c-hdr" style="background:#be185d;">
+      <span>AKSI</span>
+      <span>[4] 🗣️ #Politisi</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Lobi Panggung Utama</div>
+      <div class="c-pills"><span class="pill" style="background:#fce7f3;color:#831843;">TAKTIK</span></div>
+      <div class="c-desc">Raih +1 KPI pribadi sekarang dan tentukan siapa yang maju berikutnya.</div>
+    </div>
+    <div class="c-foot"><span>✋ Interupsi "MA'AF, PAK!" · 3+1 → [DIINCER BOS]</span><span class="c-code">AKS-023</span></div>
+  </div>
+  <div class="card" style="border-color:#db2777;background:#fdf2f8;">
+    <div class="c-hdr" style="background:#be185d;">
+      <span>AKSI</span>
+      <span>[4] 🗣️ #Politisi</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Pencitraan Forum</div>
+      <div class="c-pills"><span class="pill" style="background:#fce7f3;color:#831843;">TAKTIK</span></div>
+      <div class="c-desc">Raih +1 Reputasi Perusahaan. Jika ada 3 #Politisi di tumpukan, terbit [DIINCER BOS]!</div>
+    </div>
+    <div class="c-foot"><span>✋ Interupsi "MA'AF, PAK!" · 3+1 → [DIINCER BOS]</span><span class="c-code">AKS-024</span></div>
+  </div>
+    </div>
+  </section>
+
+  <section class="a4-page">
+    <div class="page-head">
+      <strong>BOEDAK BERDASI v3.3 (Opsi D · 6P Default) — Kartu Kotak 1:1 (65×65 mm)</strong>
+      <span>Hal. 7/10 · Deck Situasi 1–12 (12 Kartu)</span>
+    </div>
+    <div class="grid">
+      
+  <div class="card" style="border-color:#d97706;background:#fffbeb;">
+    <div class="c-hdr" style="background:#b45309;">
+      <span>SITUASI</span>
+      <span>[1] 📄 #Dokumen</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Audit Eksternal Mendadak</div>
+      <div class="c-pills"><span class="pill neg">-1 KPI</span><span class="pill neg">-1 Rep</span><span class="pill" style="background:#fef3c7;color:#78350f;">KRISIS</span></div>
+      <div class="c-desc">Semua manajer -1 KPI, Reputasi -1.</div>
+    </div>
+    <div class="c-foot"><span>🎯 Fokus Rapat Turn Ini: #Dokumen</span><span class="c-code">SIT-001</span></div>
+  </div>
+  <div class="card" style="border-color:#d97706;background:#fffbeb;">
+    <div class="c-hdr" style="background:#b45309;">
+      <span>SITUASI</span>
+      <span>[1] 📄 #Dokumen</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Gugatan Hukum Mantan Mitra</div>
+      <div class="c-pills"><span class="pill neg">-1 KPI</span><span class="pill neg">-2 Rep</span><span class="pill" style="background:#fef3c7;color:#78350f;">KRISIS</span></div>
+      <div class="c-desc">Tunjuk Bos (RNG): target -1 KPI. Reputasi -2.</div>
+    </div>
+    <div class="c-foot"><span>🎯 Fokus Rapat Turn Ini: #Dokumen</span><span class="c-code">SIT-002</span></div>
+  </div>
+  <div class="card" style="border-color:#d97706;background:#fffbeb;">
+    <div class="c-hdr" style="background:#b45309;">
+      <span>SITUASI</span>
+      <span>[1] 📄 #Dokumen</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Presentasi Dadakan Tanpa Slide</div>
+      <div class="c-pills"><span class="pill neg">-2 KPI</span><span class="pill" style="background:#fef3c7;color:#78350f;">KRISIS</span></div>
+      <div class="c-desc">Tunjuk Bos (RNG): target -2 KPI.</div>
+    </div>
+    <div class="c-foot"><span>🎯 Fokus Rapat Turn Ini: #Dokumen</span><span class="c-code">SIT-003</span></div>
+  </div>
+  <div class="card" style="border-color:#d97706;background:#fffbeb;">
+    <div class="c-hdr" style="background:#b45309;">
+      <span>SITUASI</span>
+      <span>[1] 📄 #Dokumen</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Investor Puas Laporan Rapi!</div>
+      <div class="c-pills"><span class="pill pos">+1 KPI</span><span class="pill pos">+2 Rep</span><span class="pill" style="background:#dcfce7;color:#166534;">PELUANG</span></div>
+      <div class="c-desc">Semua manajer +1 KPI, Reputasi +2!</div>
+    </div>
+    <div class="c-foot"><span>🎯 Fokus Rapat Turn Ini: #Dokumen</span><span class="c-code">SIT-004</span></div>
+  </div>
+  <div class="card" style="border-color:#d97706;background:#fffbeb;">
+    <div class="c-hdr" style="background:#b45309;">
+      <span>SITUASI</span>
+      <span>[4] 🗣️ #Politisi</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Skandal Viral di Medsos</div>
+      <div class="c-pills"><span class="pill neg">-1 KPI</span><span class="pill neg">-2 Rep</span><span class="pill" style="background:#fef3c7;color:#78350f;">KRISIS</span></div>
+      <div class="c-desc">Semua manajer -1 KPI, Reputasi -2.</div>
+    </div>
+    <div class="c-foot"><span>🎯 Fokus Rapat Turn Ini: #Politisi</span><span class="c-code">SIT-005</span></div>
+  </div>
+  <div class="card" style="border-color:#d97706;background:#fffbeb;">
+    <div class="c-hdr" style="background:#b45309;">
+      <span>SITUASI</span>
+      <span>[4] 🗣️ #Politisi</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Gosip PHK Massal Menyebar</div>
+      <div class="c-pills"><span class="pill neg">-1 KPI</span><span class="pill neg">-1 Rep</span><span class="pill" style="background:#fef3c7;color:#78350f;">KRISIS</span></div>
+      <div class="c-desc">Manajer Zona Pengawasan/Kritis -1 KPI. Reputasi -1.</div>
+    </div>
+    <div class="c-foot"><span>🎯 Fokus Rapat Turn Ini: #Politisi</span><span class="c-code">SIT-006</span></div>
+  </div>
+  <div class="card" style="border-color:#d97706;background:#fffbeb;">
+    <div class="c-hdr" style="background:#b45309;">
+      <span>SITUASI</span>
+      <span>[4] 🗣️ #Politisi</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Manajer Bintang Jadi Sasaran Iri</div>
+      <div class="c-pills"><span class="pill neg">-2 KPI</span><span class="pill" style="background:#fef3c7;color:#78350f;">KRISIS</span></div>
+      <div class="c-desc">Manajer dengan KPI Tertinggi kena -2 KPI.</div>
+    </div>
+    <div class="c-foot"><span>🎯 Fokus Rapat Turn Ini: #Politisi</span><span class="c-code">SIT-007</span></div>
+  </div>
+  <div class="card" style="border-color:#d97706;background:#fffbeb;">
+    <div class="c-hdr" style="background:#b45309;">
+      <span>SITUASI</span>
+      <span>[4] 🗣️ #Politisi</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Liputan Positif Media Nasional!</div>
+      <div class="c-pills"><span class="pill pos">+1 KPI</span><span class="pill pos">+2 Rep</span><span class="pill" style="background:#dcfce7;color:#166534;">PELUANG</span></div>
+      <div class="c-desc">Semua manajer +1 KPI, Reputasi +2!</div>
+    </div>
+    <div class="c-foot"><span>🎯 Fokus Rapat Turn Ini: #Politisi</span><span class="c-code">SIT-008</span></div>
+  </div>
+  <div class="card" style="border-color:#d97706;background:#fffbeb;">
+    <div class="c-hdr" style="background:#b45309;">
+      <span>SITUASI</span>
+      <span>[2] ⚙️ #Operasional</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Server Down Saat Jam Puncak</div>
+      <div class="c-pills"><span class="pill neg">-2 KPI</span><span class="pill neg">-2 Rep</span><span class="pill" style="background:#fef3c7;color:#78350f;">KRISIS</span></div>
+      <div class="c-desc">Tunjuk Bos (RNG): target -2 KPI. Reputasi -2.</div>
+    </div>
+    <div class="c-foot"><span>🎯 Fokus Rapat Turn Ini: #Operasional</span><span class="c-code">SIT-009</span></div>
+  </div>
+  <div class="card" style="border-color:#d97706;background:#fffbeb;">
+    <div class="c-hdr" style="background:#b45309;">
+      <span>SITUASI</span>
+      <span>[2] ⚙️ #Operasional</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Deadline Dimajukan Sepihak</div>
+      <div class="c-pills"><span class="pill neg">-1 KPI</span><span class="pill neg">-1 Rep</span><span class="pill" style="background:#fef3c7;color:#78350f;">KRISIS</span></div>
+      <div class="c-desc">Semua manajer -1 KPI, Reputasi -1.</div>
+    </div>
+    <div class="c-foot"><span>🎯 Fokus Rapat Turn Ini: #Operasional</span><span class="c-code">SIT-010</span></div>
+  </div>
+  <div class="card" style="border-color:#d97706;background:#fffbeb;">
+    <div class="c-hdr" style="background:#b45309;">
+      <span>SITUASI</span>
+      <span>[2] ⚙️ #Operasional</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Migrasi Sistem ERP Kacau</div>
+      <div class="c-pills"><span class="pill neg">-1 KPI</span><span class="pill neg">-1 Rep</span><span class="pill" style="background:#fef3c7;color:#78350f;">KRISIS</span></div>
+      <div class="c-desc">Semua manajer -1 KPI, Reputasi -1.</div>
+    </div>
+    <div class="c-foot"><span>🎯 Fokus Rapat Turn Ini: #Operasional</span><span class="c-code">SIT-011</span></div>
+  </div>
+  <div class="card" style="border-color:#d97706;background:#fffbeb;">
+    <div class="c-hdr" style="background:#b45309;">
+      <span>SITUASI</span>
+      <span>[2] ⚙️ #Operasional</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Penghargaan Industri Terbaik!</div>
+      <div class="c-pills"><span class="pill pos">+3 Rep</span><span class="pill" style="background:#dcfce7;color:#166534;">PELUANG</span></div>
+      <div class="c-desc">Reputasi Perusahaan +3!</div>
+    </div>
+    <div class="c-foot"><span>🎯 Fokus Rapat Turn Ini: #Operasional</span><span class="c-code">SIT-012</span></div>
+  </div>
+    </div>
+  </section>
+
+  <section class="a4-page">
+    <div class="page-head">
+      <strong>BOEDAK BERDASI v3.3 (Opsi D · 6P Default) — Kartu Kotak 1:1 (65×65 mm)</strong>
+      <span>Hal. 8/10 · Deck Situasi 13–16 & Kelalaian Ringan (12 Kartu)</span>
+    </div>
+    <div class="grid">
+      
+  <div class="card" style="border-color:#d97706;background:#fffbeb;">
+    <div class="c-hdr" style="background:#b45309;">
+      <span>SITUASI</span>
+      <span>[3] 💰 #Keuangan</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Krisis Likuiditas Kas Kantor</div>
+      <div class="c-pills"><span class="pill neg">-1 KPI</span><span class="pill neg">-2 Rep</span><span class="pill" style="background:#fef3c7;color:#78350f;">KRISIS</span></div>
+      <div class="c-desc">Manajer Zona Pengawasan/Kritis -1 KPI. Reputasi -2.</div>
+    </div>
+    <div class="c-foot"><span>🎯 Fokus Rapat Turn Ini: #Keuangan</span><span class="c-code">SIT-013</span></div>
+  </div>
+  <div class="card" style="border-color:#d97706;background:#fffbeb;">
+    <div class="c-hdr" style="background:#b45309;">
+      <span>SITUASI</span>
+      <span>[3] 💰 #Keuangan</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Pemotongan Anggaran Lembur</div>
+      <div class="c-pills"><span class="pill neg">-1 KPI</span><span class="pill neg">-1 Rep</span><span class="pill" style="background:#fef3c7;color:#78350f;">KRISIS</span></div>
+      <div class="c-desc">Semua manajer -1 KPI, Reputasi -1.</div>
+    </div>
+    <div class="c-foot"><span>🎯 Fokus Rapat Turn Ini: #Keuangan</span><span class="c-code">SIT-014</span></div>
+  </div>
+  <div class="card" style="border-color:#d97706;background:#fffbeb;">
+    <div class="c-hdr" style="background:#b45309;">
+      <span>SITUASI</span>
+      <span>[3] 💰 #Keuangan</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Denda Kepatuhan Pajak</div>
+      <div class="c-pills"><span class="pill neg">-2 Rep</span><span class="pill" style="background:#fef3c7;color:#78350f;">KRISIS</span></div>
+      <div class="c-desc">Reputasi Perusahaan -2.</div>
+    </div>
+    <div class="c-foot"><span>🎯 Fokus Rapat Turn Ini: #Keuangan</span><span class="c-code">SIT-015</span></div>
+  </div>
+  <div class="card" style="border-color:#d97706;background:#fffbeb;">
+    <div class="c-hdr" style="background:#b45309;">
+      <span>SITUASI</span>
+      <span>[3] 💰 #Keuangan</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Menang Tender Besar!</div>
+      <div class="c-pills"><span class="pill pos">+2 Rep</span><span class="pill" style="background:#dcfce7;color:#166534;">PELUANG</span></div>
+      <div class="c-desc">Reputasi +2 &amp; semua manajer +1 Bonus!</div>
+    </div>
+    <div class="c-foot"><span>🎯 Fokus Rapat Turn Ini: #Keuangan</span><span class="c-code">SIT-016</span></div>
+  </div>
+  <div class="card" style="border-color:#dc2626;background:#fef2f2;">
+    <div class="c-hdr" style="background:#b91c1c;">
+      <span>KELALAIAN</span>
+      <span>[1] 📄 #Dokumen</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Typo di Slide Direksi</div>
+      <div class="c-pills"><span class="pill neg">-1 KPI</span><span class="pill" style="background:#fee2e2;color:#7f1d1d;">RINGAN</span></div>
+      <div class="c-desc">Kesalahan kecil tapi bikin malu di ruang rapat.</div>
+    </div>
+    <div class="c-foot"><span>🔒 Borok Tertutup · Bongkar saat Sidak / Tutup Buku</span><span class="c-code">KEL-001</span></div>
+  </div>
+  <div class="card" style="border-color:#dc2626;background:#fef2f2;">
+    <div class="c-hdr" style="background:#b91c1c;">
+      <span>KELALAIAN</span>
+      <span>[1] 📄 #Dokumen</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Typo di Slide Direksi</div>
+      <div class="c-pills"><span class="pill neg">-1 KPI</span><span class="pill" style="background:#fee2e2;color:#7f1d1d;">RINGAN</span></div>
+      <div class="c-desc">Kesalahan kecil tapi bikin malu di ruang rapat.</div>
+    </div>
+    <div class="c-foot"><span>🔒 Borok Tertutup · Bongkar saat Sidak / Tutup Buku</span><span class="c-code">KEL-002</span></div>
+  </div>
+  <div class="card" style="border-color:#dc2626;background:#fef2f2;">
+    <div class="c-hdr" style="background:#b91c1c;">
+      <span>KELALAIAN</span>
+      <span>[4] 🗣️ #Politisi</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Salah Kirim Chat Grup</div>
+      <div class="c-pills"><span class="pill neg">-1 KPI</span><span class="pill" style="background:#fee2e2;color:#7f1d1d;">RINGAN</span></div>
+      <div class="c-desc">Salah kirim curhatan kantor ke grup yang ada bos.</div>
+    </div>
+    <div class="c-foot"><span>🔒 Borok Tertutup · Bongkar saat Sidak / Tutup Buku</span><span class="c-code">KEL-003</span></div>
+  </div>
+  <div class="card" style="border-color:#dc2626;background:#fef2f2;">
+    <div class="c-hdr" style="background:#b91c1c;">
+      <span>KELALAIAN</span>
+      <span>[4] 🗣️ #Politisi</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Salah Kirim Chat Grup</div>
+      <div class="c-pills"><span class="pill neg">-1 KPI</span><span class="pill" style="background:#fee2e2;color:#7f1d1d;">RINGAN</span></div>
+      <div class="c-desc">Salah kirim curhatan kantor ke grup yang ada bos.</div>
+    </div>
+    <div class="c-foot"><span>🔒 Borok Tertutup · Bongkar saat Sidak / Tutup Buku</span><span class="c-code">KEL-004</span></div>
+  </div>
+  <div class="card" style="border-color:#dc2626;background:#fef2f2;">
+    <div class="c-hdr" style="background:#b91c1c;">
+      <span>KELALAIAN</span>
+      <span>[2] ⚙️ #Operasional</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Telat Update Progres</div>
+      <div class="c-pills"><span class="pill neg">-1 KPI</span><span class="pill" style="background:#fee2e2;color:#7f1d1d;">RINGAN</span></div>
+      <div class="c-desc">Laporan harian bolong saat ditanyakan direksi.</div>
+    </div>
+    <div class="c-foot"><span>🔒 Borok Tertutup · Bongkar saat Sidak / Tutup Buku</span><span class="c-code">KEL-005</span></div>
+  </div>
+  <div class="card" style="border-color:#dc2626;background:#fef2f2;">
+    <div class="c-hdr" style="background:#b91c1c;">
+      <span>KELALAIAN</span>
+      <span>[2] ⚙️ #Operasional</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Telat Update Progres</div>
+      <div class="c-pills"><span class="pill neg">-1 KPI</span><span class="pill" style="background:#fee2e2;color:#7f1d1d;">RINGAN</span></div>
+      <div class="c-desc">Laporan harian bolong saat ditanyakan direksi.</div>
+    </div>
+    <div class="c-foot"><span>🔒 Borok Tertutup · Bongkar saat Sidak / Tutup Buku</span><span class="c-code">KEL-006</span></div>
+  </div>
+  <div class="card" style="border-color:#dc2626;background:#fef2f2;">
+    <div class="c-hdr" style="background:#b91c1c;">
+      <span>KELALAIAN</span>
+      <span>[3] 💰 #Keuangan</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Kwitansi Reimburse Hilang</div>
+      <div class="c-pills"><span class="pill neg">-1 KPI</span><span class="pill" style="background:#fee2e2;color:#7f1d1d;">RINGAN</span></div>
+      <div class="c-desc">Nota pengeluaran hilang sehingga dipotong pribadi.</div>
+    </div>
+    <div class="c-foot"><span>🔒 Borok Tertutup · Bongkar saat Sidak / Tutup Buku</span><span class="c-code">KEL-007</span></div>
+  </div>
+  <div class="card" style="border-color:#dc2626;background:#fef2f2;">
+    <div class="c-hdr" style="background:#b91c1c;">
+      <span>KELALAIAN</span>
+      <span>[3] 💰 #Keuangan</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Kwitansi Reimburse Hilang</div>
+      <div class="c-pills"><span class="pill neg">-1 KPI</span><span class="pill" style="background:#fee2e2;color:#7f1d1d;">RINGAN</span></div>
+      <div class="c-desc">Nota pengeluaran hilang sehingga dipotong pribadi.</div>
+    </div>
+    <div class="c-foot"><span>🔒 Borok Tertutup · Bongkar saat Sidak / Tutup Buku</span><span class="c-code">KEL-008</span></div>
+  </div>
+    </div>
+  </section>
+
+  <section class="a4-page">
+    <div class="page-head">
+      <strong>BOEDAK BERDASI v3.3 (Opsi D · 6P Default) — Kartu Kotak 1:1 (65×65 mm)</strong>
+      <span>Hal. 9/10 · Deck Kelalaian Berat/Fatal & Memo Set 1 (12 Kartu)</span>
+    </div>
+    <div class="grid">
+      
+  <div class="card" style="border-color:#dc2626;background:#fef2f2;">
+    <div class="c-hdr" style="background:#b91c1c;">
+      <span>KELALAIAN</span>
+      <span>[1] 📄 #Dokumen</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">File Kontrak Corrupt</div>
+      <div class="c-pills"><span class="pill neg">-2 KPI</span><span class="pill neg">-1 Rep</span><span class="pill" style="background:#fee2e2;color:#7f1d1d;">BERAT</span></div>
+      <div class="c-desc">Dokumen penting rusak menjelang penandatanganan.</div>
+    </div>
+    <div class="c-foot"><span>🔒 Borok Tertutup · Bongkar saat Sidak / Tutup Buku</span><span class="c-code">KEL-009</span></div>
+  </div>
+  <div class="card" style="border-color:#dc2626;background:#fef2f2;">
+    <div class="c-hdr" style="background:#b91c1c;">
+      <span>KELALAIAN</span>
+      <span>[1] 📄 #Dokumen</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">File Kontrak Corrupt</div>
+      <div class="c-pills"><span class="pill neg">-2 KPI</span><span class="pill neg">-1 Rep</span><span class="pill" style="background:#fee2e2;color:#7f1d1d;">BERAT</span></div>
+      <div class="c-desc">Dokumen penting rusak menjelang penandatanganan.</div>
+    </div>
+    <div class="c-foot"><span>🔒 Borok Tertutup · Bongkar saat Sidak / Tutup Buku</span><span class="c-code">KEL-010</span></div>
+  </div>
+  <div class="card" style="border-color:#dc2626;background:#fef2f2;">
+    <div class="c-hdr" style="background:#b91c1c;">
+      <span>KELALAIAN</span>
+      <span>[4] 🗣️ #Politisi</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Salah CC ke Komisaris</div>
+      <div class="c-pills"><span class="pill neg">-2 KPI</span><span class="pill neg">-1 Rep</span><span class="pill" style="background:#fee2e2;color:#7f1d1d;">BERAT</span></div>
+      <div class="c-desc">Konflik internal bocor langsung ke jajaran komisaris.</div>
+    </div>
+    <div class="c-foot"><span>🔒 Borok Tertutup · Bongkar saat Sidak / Tutup Buku</span><span class="c-code">KEL-011</span></div>
+  </div>
+  <div class="card" style="border-color:#dc2626;background:#fef2f2;">
+    <div class="c-hdr" style="background:#b91c1c;">
+      <span>KELALAIAN</span>
+      <span>[4] 🗣️ #Politisi</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Salah CC ke Komisaris</div>
+      <div class="c-pills"><span class="pill neg">-2 KPI</span><span class="pill neg">-1 Rep</span><span class="pill" style="background:#fee2e2;color:#7f1d1d;">BERAT</span></div>
+      <div class="c-desc">Konflik internal bocor langsung ke jajaran komisaris.</div>
+    </div>
+    <div class="c-foot"><span>🔒 Borok Tertutup · Bongkar saat Sidak / Tutup Buku</span><span class="c-code">KEL-012</span></div>
+  </div>
+  <div class="card" style="border-color:#dc2626;background:#fef2f2;">
+    <div class="c-hdr" style="background:#b91c1c;">
+      <span>KELALAIAN</span>
+      <span>[3] 💰 #Keuangan</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Salah Input Nol Invoice</div>
+      <div class="c-pills"><span class="pill neg">-2 KPI</span><span class="pill neg">-1 Rep</span><span class="pill" style="background:#fee2e2;color:#7f1d1d;">BERAT</span></div>
+      <div class="c-desc">Selisih tagihan besar bikin klien marah &amp; rugi kas.</div>
+    </div>
+    <div class="c-foot"><span>🔒 Borok Tertutup · Bongkar saat Sidak / Tutup Buku</span><span class="c-code">KEL-013</span></div>
+  </div>
+  <div class="card" style="border-color:#dc2626;background:#fef2f2;">
+    <div class="c-hdr" style="background:#b91c1c;">
+      <span>KELALAIAN</span>
+      <span>[3] 💰 #Keuangan</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Salah Input Nol Invoice</div>
+      <div class="c-pills"><span class="pill neg">-2 KPI</span><span class="pill neg">-1 Rep</span><span class="pill" style="background:#fee2e2;color:#7f1d1d;">BERAT</span></div>
+      <div class="c-desc">Selisih tagihan besar bikin klien marah &amp; rugi kas.</div>
+    </div>
+    <div class="c-foot"><span>🔒 Borok Tertutup · Bongkar saat Sidak / Tutup Buku</span><span class="c-code">KEL-014</span></div>
+  </div>
+  <div class="card" style="border-color:#dc2626;background:#fef2f2;">
+    <div class="c-hdr" style="background:#b91c1c;">
+      <span>KELALAIAN</span>
+      <span>[2] ⚙️ #Operasional</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Server Produksi Tumbang</div>
+      <div class="c-pills"><span class="pill neg">-3 KPI</span><span class="pill neg">-2 Rep</span><span class="pill" style="background:#7f1d1d;color:#ffffff;">FATAL</span></div>
+      <div class="c-desc">Layanan lumpuh total saat jam sibuk! BAHAYA BESAR!</div>
+    </div>
+    <div class="c-foot"><span>🔒 Borok Tertutup · Bongkar saat Sidak / Tutup Buku</span><span class="c-code">KEL-015</span></div>
+  </div>
+  <div class="card" style="border-color:#dc2626;background:#fef2f2;">
+    <div class="c-hdr" style="background:#b91c1c;">
+      <span>KELALAIAN</span>
+      <span>[3] 💰 #Keuangan</span>
+    </div>
+    <div class="c-body">
+      <div class="c-title">Budget Proyek Jebol 50%</div>
+      <div class="c-pills"><span class="pill neg">-3 KPI</span><span class="pill neg">-2 Rep</span><span class="pill" style="background:#7f1d1d;color:#ffffff;">FATAL</span></div>
+      <div class="c-desc">Pembengkakan biaya parah mengancam kas perusahaan!</div>
+    </div>
+    <div class="c-foot"><span>🔒 Borok Tertutup · Bongkar saat Sidak / Tutup Buku</span><span class="c-code">KEL-016</span></div>
+  </div>
+    <div class="card" style="border-color:#7c3aed;background:#f5f3ff;">
+      <div class="c-hdr" style="background:#6d28d9;">
+        <span>📌 MEMO · SET 1</span>
+        <span>[1] #Dokumen</span>
+      </div>
+      <div class="c-body">
+        <div class="c-title">MEMO [REVISI]</div>
+        <div class="c-req"><b>Syarat:</b> Setor Kinerja sesuai #Tag Situasi di giliran depan.</div>
+        <div class="c-box good"><b>✔</b> LOLOS: Memo lepas + +1 KPI!</div>
+        <div class="c-box bad"><b>✘</b> GAGAL: Tarik 1 Kelalaian &amp; tetap nempel.</div>
+      </div>
+      <div class="c-foot"><span>Wajib tempel ke rival (maks 1 Memo/pemain)</span><span class="c-code">MEM-001</span></div>
+    </div>
+    <div class="card" style="border-color:#7c3aed;background:#f5f3ff;">
+      <div class="c-hdr" style="background:#6d28d9;">
+        <span>📌 MEMO · SET 1</span>
+        <span>[2] #Operasional</span>
+      </div>
+      <div class="c-body">
+        <div class="c-title">MEMO [LEMBUR]</div>
+        <div class="c-req"><b>Syarat:</b> Akhir Fase 2 giliran depan, majukan 1 Kinerja ekstra dari Tangan.</div>
+        <div class="c-box good"><b>✔</b> LOLOS (#Tag cocok): Efek jalan + +1 Bonus!</div>
+        <div class="c-box bad"><b>✘</b> GAGAL: Burnout -1 KPI (+Kelalaian bila beda Tag).</div>
+      </div>
+      <div class="c-foot"><span>Wajib tempel ke rival (maks 1 Memo/pemain)</span><span class="c-code">MEM-002</span></div>
+    </div>
+    <div class="card" style="border-color:#7c3aed;background:#f5f3ff;">
+      <div class="c-hdr" style="background:#6d28d9;">
+        <span>📌 MEMO · SET 1</span>
+        <span>[3] #Keuangan</span>
+      </div>
+      <div class="c-body">
+        <div class="c-title">MEMO [BEKU BUDGET]</div>
+        <div class="c-req"><b>Syarat:</b> Dilarang memakai Token Bonus sampai giliran depan selesai.</div>
+        <div class="c-box good"><b>✔</b> LOLOS (tanpa Kelalaian): +1 Bonus &amp; +1 Rep!</div>
+        <div class="c-box bad"><b>✘</b> GAGAL (kena Kelalaian): Hangus -1 Bonus.</div>
+      </div>
+      <div class="c-foot"><span>Wajib tempel ke rival (maks 1 Memo/pemain)</span><span class="c-code">MEM-003</span></div>
+    </div>
+    <div class="card" style="border-color:#7c3aed;background:#f5f3ff;">
+      <div class="c-hdr" style="background:#6d28d9;">
+        <span>📌 MEMO · SET 1</span>
+        <span>[4] #Politisi</span>
+      </div>
+      <div class="c-body">
+        <div class="c-title">MEMO [DIINCER BOS]</div>
+        <div class="c-req"><b>Syarat:</b> Otomatis jadi prioritas Tunjuk Bos (maju pertama &amp; disidak duluan).</div>
+        <div class="c-box good"><b>✔</b> LOLOS (cocok #Tag &amp; bebas Kel): +1 KPI!</div>
+        <div class="c-box bad"><b>✘</b> GAGAL: Kena semprot ekstra -1 KPI!</div>
+      </div>
+      <div class="c-foot"><span>Wajib tempel ke rival (maks 1 Memo/pemain)</span><span class="c-code">MEM-004</span></div>
+    </div>
+    </div>
+  </section>
+
+  <section class="a4-page">
+    <div class="page-head">
+      <strong>BOEDAK BERDASI v3.3 (Opsi D · 6P Default) — Kartu Kotak 1:1 (65×65 mm)</strong>
+      <span>Hal. 10/10 · Memo Set 2, 6 Departemen & Referensi Cepat (12 Kartu)</span>
+    </div>
+    <div class="grid">
+      
+    <div class="card" style="border-color:#7c3aed;background:#f5f3ff;">
+      <div class="c-hdr" style="background:#6d28d9;">
+        <span>📌 MEMO · SET 2</span>
+        <span>[1] #Dokumen</span>
+      </div>
+      <div class="c-body">
+        <div class="c-title">MEMO [REVISI]</div>
+        <div class="c-req"><b>Syarat:</b> Setor Kinerja sesuai #Tag Situasi di giliran depan.</div>
+        <div class="c-box good"><b>✔</b> LOLOS: Memo lepas + +1 KPI!</div>
+        <div class="c-box bad"><b>✘</b> GAGAL: Tarik 1 Kelalaian &amp; tetap nempel.</div>
+      </div>
+      <div class="c-foot"><span>Wajib tempel ke rival (maks 1 Memo/pemain)</span><span class="c-code">MEM-005</span></div>
+    </div>
+    <div class="card" style="border-color:#7c3aed;background:#f5f3ff;">
+      <div class="c-hdr" style="background:#6d28d9;">
+        <span>📌 MEMO · SET 2</span>
+        <span>[2] #Operasional</span>
+      </div>
+      <div class="c-body">
+        <div class="c-title">MEMO [LEMBUR]</div>
+        <div class="c-req"><b>Syarat:</b> Akhir Fase 2 giliran depan, majukan 1 Kinerja ekstra dari Tangan.</div>
+        <div class="c-box good"><b>✔</b> LOLOS (#Tag cocok): Efek jalan + +1 Bonus!</div>
+        <div class="c-box bad"><b>✘</b> GAGAL: Burnout -1 KPI (+Kelalaian bila beda Tag).</div>
+      </div>
+      <div class="c-foot"><span>Wajib tempel ke rival (maks 1 Memo/pemain)</span><span class="c-code">MEM-006</span></div>
+    </div>
+    <div class="card" style="border-color:#7c3aed;background:#f5f3ff;">
+      <div class="c-hdr" style="background:#6d28d9;">
+        <span>📌 MEMO · SET 2</span>
+        <span>[3] #Keuangan</span>
+      </div>
+      <div class="c-body">
+        <div class="c-title">MEMO [BEKU BUDGET]</div>
+        <div class="c-req"><b>Syarat:</b> Dilarang memakai Token Bonus sampai giliran depan selesai.</div>
+        <div class="c-box good"><b>✔</b> LOLOS (tanpa Kelalaian): +1 Bonus &amp; +1 Rep!</div>
+        <div class="c-box bad"><b>✘</b> GAGAL (kena Kelalaian): Hangus -1 Bonus.</div>
+      </div>
+      <div class="c-foot"><span>Wajib tempel ke rival (maks 1 Memo/pemain)</span><span class="c-code">MEM-007</span></div>
+    </div>
+    <div class="card" style="border-color:#7c3aed;background:#f5f3ff;">
+      <div class="c-hdr" style="background:#6d28d9;">
+        <span>📌 MEMO · SET 2</span>
+        <span>[4] #Politisi</span>
+      </div>
+      <div class="c-body">
+        <div class="c-title">MEMO [DIINCER BOS]</div>
+        <div class="c-req"><b>Syarat:</b> Otomatis jadi prioritas Tunjuk Bos (maju pertama &amp; disidak duluan).</div>
+        <div class="c-box good"><b>✔</b> LOLOS (cocok #Tag &amp; bebas Kel): +1 KPI!</div>
+        <div class="c-box bad"><b>✘</b> GAGAL: Kena semprot ekstra -1 KPI!</div>
+      </div>
+      <div class="c-foot"><span>Wajib tempel ke rival (maks 1 Memo/pemain)</span><span class="c-code">MEM-008</span></div>
+    </div>
+    <div class="card" style="border-color:#334155;background:#f8fafc;">
+      <div class="c-hdr" style="background:#0f172a;">
+        <span>🏢 DEPARTEMEN</span>
+        <span>1× / TRIWULAN</span>
+      </div>
+      <div class="c-body dept-body">
+        <div class="c-title">HRD <span class="c-sub">· Human Resources</span></div>
+        <div class="z-row z-red">Kritis (1–3): Abaikan 1 Kelalaian atau bebas 1 sanksi etika rapat.</div>
+        <div class="z-row z-amb">Pengawasan (4–7): Intip 1 kartu tertutup di Meja Kerja / Slot Kelalaian lawan.</div>
+        <div class="z-row z-grn">Aman (8–10): Paksa 1 manajer lain menarik 1 Kartu Kelalaian tertutup.</div>
+      </div>
+      <div class="c-foot"><span>Identitas Departemen · Aktif sesuai Zona KPI</span><span class="c-code">DEP-001</span></div>
+    </div>
+    <div class="card" style="border-color:#334155;background:#f8fafc;">
+      <div class="c-hdr" style="background:#0f172a;">
+        <span>🏢 DEPARTEMEN</span>
+        <span>1× / TRIWULAN</span>
+      </div>
+      <div class="c-body dept-body">
+        <div class="c-title">FINANCE <span class="c-sub">· Keuangan &amp; Budget</span></div>
+        <div class="z-row z-red">Kritis (1–3): Buang 1 kartu dari Tangan untuk meraih +2 Bonus instan.</div>
+        <div class="z-row z-amb">Pengawasan (4–7): Diskon 1 Bonus saat memakai penukaran Bonus turn ini.</div>
+        <div class="z-row z-grn">Aman (8–10): Bekukan penggunaan Token Bonus 1 rival hingga turn depan.</div>
+      </div>
+      <div class="c-foot"><span>Identitas Departemen · Aktif sesuai Zona KPI</span><span class="c-code">DEP-002</span></div>
+    </div>
+    <div class="card" style="border-color:#334155;background:#f8fafc;">
+      <div class="c-hdr" style="background:#0f172a;">
+        <span>🏢 DEPARTEMEN</span>
+        <span>1× / TRIWULAN</span>
+      </div>
+      <div class="c-body dept-body">
+        <div class="c-title">OPERASIONAL <span class="c-sub">· Eksekusi Lapangan</span></div>
+        <div class="z-row z-red">Kritis (1–3): Pulihkan +2 KPI pribadi, namun Reputasi Perusahaan turun -1.</div>
+        <div class="z-row z-amb">Pengawasan (4–7): Buang 1 kartu dari Tangan untuk menaikkan +1 Reputasi.</div>
+        <div class="z-row z-grn">Aman (8–10): Tambah +1 KPI ekstra saat menyetor Kinerja #Operasional.</div>
+      </div>
+      <div class="c-foot"><span>Identitas Departemen · Aktif sesuai Zona KPI</span><span class="c-code">DEP-003</span></div>
+    </div>
+    <div class="card" style="border-color:#334155;background:#f8fafc;">
+      <div class="c-hdr" style="background:#0f172a;">
+        <span>🏢 DEPARTEMEN</span>
+        <span>1× / TRIWULAN</span>
+      </div>
+      <div class="c-body dept-body">
+        <div class="c-title">LEGAL / IT <span class="c-sub">· Kepatuhan &amp; Sistem</span></div>
+        <div class="z-row z-red">Kritis (1–3): Tunda efek 1 Kelalaian atau Memo Anda ke turn berikutnya.</div>
+        <div class="z-row z-amb">Pengawasan (4–7): Batalkan &amp; lepas 1 Memo yang menempel di meja mana pun.</div>
+        <div class="z-row z-grn">Aman (8–10): Kebal terhadap Interupsi lawan sepanjang presentasi turn ini.</div>
+      </div>
+      <div class="c-foot"><span>Identitas Departemen · Aktif sesuai Zona KPI</span><span class="c-code">DEP-004</span></div>
+    </div>
+    <div class="card" style="border-color:#334155;background:#f8fafc;">
+      <div class="c-hdr" style="background:#0f172a;">
+        <span>🏢 DEPARTEMEN</span>
+        <span>1× / TRIWULAN</span>
+      </div>
+      <div class="c-body dept-body">
+        <div class="c-title">MARKETING / PR <span class="c-sub">· Humas &amp; Citra</span></div>
+        <div class="z-row z-red">Kritis (1–3): Pindahkan 1 Kelalaian tertutup Anda ke Slot Kelalaian lawan.</div>
+        <div class="z-row z-amb">Pengawasan (4–7): Serobot giliran maju sekarang atau alihkan Tunjuk Bos ke lawan.</div>
+        <div class="z-row z-grn">Aman (8–10): Raih +1 KPI ekstra bila Tumpukan Rapat mencapai kombinasi sah.</div>
+      </div>
+      <div class="c-foot"><span>Identitas Departemen · Aktif sesuai Zona KPI</span><span class="c-code">DEP-005</span></div>
+    </div>
+    <div class="card" style="border-color:#334155;background:#f8fafc;">
+      <div class="c-hdr" style="background:#0f172a;">
+        <span>🏢 DEPARTEMEN</span>
+        <span>1× / TRIWULAN</span>
+      </div>
+      <div class="c-body dept-body">
+        <div class="c-title">GENERAL AFFAIRS <span class="c-sub">· Umum &amp; Logistik</span></div>
+        <div class="z-row z-red">Kritis (1–3): Ambil 1 kartu pilihan dari Discard Kinerja/Aksi ke Tangan.</div>
+        <div class="z-row z-amb">Pengawasan (4–7): Tambah batas pasang kartu tertutup Meja Kerja (+1 slot) turn ini.</div>
+        <div class="z-row z-grn">Aman (8–10): Dapatkan +1 Bonus dan +1 Reputasi Perusahaan sekaligus.</div>
+      </div>
+      <div class="c-foot"><span>Identitas Departemen · Aktif sesuai Zona KPI</span><span class="c-code">DEP-006</span></div>
+    </div>
+    <div class="card" style="border-color:#0284c7;background:#f0f9ff;">
+      <div class="c-hdr" style="background:#0369a1;">
+        <span>📖 REFERENSI</span>
+        <span>v3.3 · 6P DEFAULT</span>
+      </div>
+      <div class="c-body ref-body">
+        <div class="c-title">ALUR TURN &amp; TUMPUKAN</div>
+        <div class="ref-line"><b>Jatah/Triwulan:</b> P+1 Kinerja + 3 Aksi (Q4: P + 2). Tanpa refill tiap turn!</div><div class="ref-line"><b>F1 D6:</b> 1 Merah (2 Sit,-1K,-2R) · 2 Payday (+1R, cair, ulang) · 3-4 Biasa · 5 Sibuk (2 Sit) · 6 Sunny (bebas -KPI).</div><div class="ref-line"><b>F2 Rapat:</b> Volunteer/RNG maju 1 Kinerja. Beda #Tag = +1 Kelalaian. Interupsi "MA'AF, PAK!" pakai Aksi Baris Belakang (3+1 = Memo).</div><div class="ref-line"><b>F3 Sidak & Tumpukan:</b> RNG bongkar borok 1 target (3 borok = meledak!). T1 Double Pair (2+2): +1R · T2 Flush (4): +2R (+1K jika cocok) · T3 Super Flush (5+): +3R +1K +1B · <b>Buntu: -2R!</b></div>
+      </div>
+      <div class="c-foot"><span>Referensi Meja #1 · Simpan di Tengah Papan</span><span class="c-code">REF-001</span></div>
+    </div>
+    <div class="card" style="border-color:#0284c7;background:#f0f9ff;">
+      <div class="c-hdr" style="background:#0369a1;">
+        <span>📖 REFERENSI</span>
+        <span>v3.3 · OPSI D</span>
+      </div>
+      <div class="c-body ref-body">
+        <div class="c-title">TUTUP BUKU, SP &amp; Q4 RUPS</div>
+        <div class="ref-line"><b>Tutup Buku Akhir Q:</b> Bongkar sisa borok Kelalaian! Kinerja mangkrak: #Ops/#Pol = -1 Rep (maks -1/org), #Dok/#Keu = -1 KPI. Buang sisa, tarik ulang.</div><div class="ref-line"><b>SP1→SP2 (Q1–Q3):</b> KPI 0 → SP+1, KPI reset 3, Payday -1B. Pemutihan di KPI 8–10. <b>Akhir Q3 masih SP2 = FIRED!</b></div><div class="ref-line"><b>Q4 NO MERCY:</b> SP mati (KPI 0 = FIRED). <b>Bailout mati (Rep &lt; 2 = BANGKRUT / Kalah Grup!)</b>. Sorotan RUPS (-1K terendah).</div><div class="ref-line"><b>Menang Penuh (1/6):</b> Rep 8–15 &amp; KPI 8–10. <b>Parsial:</b> Selamat (KPI 4–7 / Rep 4–7). <b>Crisis Q1–Q3:</b> Rep &lt; 2 → Layoff &amp; reset 6.</div>
+      </div>
+      <div class="c-foot"><span>Referensi Meja #2 · Simpan di Tengah Papan</span><span class="c-code">REF-002</span></div>
+    </div>
+    </div>
+  </section>
+</body>
+</html>
