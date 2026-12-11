@@ -2,271 +2,254 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <title>Boedak Berdasi — Rulebook Playtest Fisik v3.1 (Meja Kerja &amp; Tumpukan Rapat)</title>
+  <title>Boedak Berdasi — Panduan Bermain v3.5 (Jelas, Ringkas &amp; Mudah Dipahami)</title>
   <style>
-    @page { size: A4; margin: 13mm 14mm 14mm 14mm; }
-    * { box-sizing: border-box; }
+    @page { size: A4; margin: 12mm 13mm 13mm 13mm; }
+    * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
     body {
       font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
-      color: #111827; background: #ffffff; margin: 0; padding: 0; font-size: 9.7pt; line-height: 1.46;
+      color: #1e293b; background: #ffffff; margin: 0; padding: 0; font-size: 9.3pt; line-height: 1.44;
     }
-    .cover-banner {
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 65%, #334155 100%);
-      color: #f8fafc; border-radius: 12px; padding: 16px 20px; margin-bottom: 12px; border-bottom: 4px solid #f59e0b;
+    .cover {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 68%, #334155 100%);
+      color: #f8fafc; border-radius: 12px; padding: 14px 18px; margin-bottom: 10px; border-bottom: 4px solid #f59e0b;
     }
-    .cover-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
-    .cover-title { font-size: 22pt; font-weight: 900; letter-spacing: -0.5px; margin: 0; line-height: 1.1; }
-    .cover-badge { background: #f59e0b; color: #111827; font-weight: 800; font-size: 8.2pt; padding: 4px 10px; border-radius: 999px; text-transform: uppercase; white-space: nowrap; }
-    .cover-sub { margin: 5px 0 11px; font-size: 9.6pt; color: #cbd5e1; font-style: italic; }
-    .meta-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-    .meta-box { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16); border-radius: 7px; padding: 5px 8px; }
-    .meta-box span { display: block; font-size: 7pt; text-transform: uppercase; letter-spacing: 0.4px; color: #fbbf24; font-weight: 700; }
-    .meta-box strong { font-size: 8.5pt; color: #ffffff; }
+    .cover-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .cover-title { font-size: 21pt; font-weight: 900; margin: 0; line-height: 1.1; }
+    .cover-badge { background: #f59e0b; color: #0f172a; font-weight: 800; font-size: 7.8pt; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+    .cover-sub { margin: 4px 0 9px; font-size: 9.3pt; color: #cbd5e1; }
+    .meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+    .meta div { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16); border-radius: 7px; padding: 4px 8px; }
+    .meta span { display: block; font-size: 6.7pt; text-transform: uppercase; color: #fbbf24; font-weight: 700; }
+    .meta strong { font-size: 8.3pt; color: #ffffff; }
 
     h2 {
-      font-size: 12pt; font-weight: 800; color: #0f172a; border-bottom: 2px solid #f59e0b; padding-bottom: 3px;
-      margin: 12px 0 7px; display: flex; align-items: center; gap: 7px; page-break-after: avoid;
+      font-size: 11.4pt; font-weight: 900; color: #0f172a; border-bottom: 2px solid #f59e0b; padding-bottom: 3px;
+      margin: 10px 0 6px; display: flex; align-items: center; gap: 7px; page-break-after: avoid;
     }
-    .sec-num { background: #0f172a; color: #fbbf24; font-size: 8.2pt; font-weight: 800; padding: 2px 7px; border-radius: 999px; }
-    h3 { font-size: 10pt; font-weight: 800; color: #1e293b; margin: 9px 0 4px; page-break-after: avoid; }
-    p { margin: 0 0 6px; }
-    ul, ol { margin: 0 0 7px; padding-left: 18px; }
+    .num { background: #0f172a; color: #fbbf24; font-size: 7.8pt; font-weight: 800; padding: 2px 7px; border-radius: 999px; }
+    p { margin: 0 0 5px; }
+    ul, ol { margin: 0 0 6px; padding-left: 17px; }
     li { margin-bottom: 2.5px; }
-    code { background: #f1f5f9; border: 1px solid #cbd5e1; color: #0f172a; font-family: Consolas, monospace; font-size: 8.4pt; font-weight: 700; padding: 0.5px 4px; border-radius: 4px; }
+    code { background: #f1f5f9; border: 1px solid #cbd5e1; color: #0f172a; font-family: Consolas, monospace; font-size: 8.2pt; font-weight: 800; padding: 0.5px 4px; border-radius: 4px; }
 
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 7px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-bottom: 7px; }
-    .callout { border-radius: 8px; padding: 8px 10px; border: 1px solid #cbd5e1; border-left: 4px solid #f59e0b; background: #fffbeb; margin-bottom: 7px; break-inside: avoid; }
-    .callout.dark { background: #f8fafc; border-left-color: #0f172a; }
-    .callout.green { background: #f0fdf4; border-left-color: #16a34a; }
-    .callout.red { background: #fef2f2; border-left-color: #dc2626; }
-    .callout.blue { background: #eff6ff; border-left-color: #2563eb; }
-    .tag-card { border: 1px solid #cbd5e1; border-radius: 8px; padding: 6px 8px; background: #f8fafc; break-inside: avoid; }
-    .tag-card strong { display: block; font-size: 9.2pt; color: #0f172a; }
-    .tag-card span { font-size: 8pt; color: #475569; }
-    .memo-pill { display: inline-block; margin-top: 3px; background: #fef3c7; border: 1px solid #f59e0b; color: #92400e; font-size: 7.2pt; font-weight: 800; padding: 1px 5px; border-radius: 4px; }
+    .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 6px; }
+    .g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 6px; }
+    .g4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 7px; }
 
-    table { width: 100%; border-collapse: collapse; font-size: 8.5pt; margin: 5px 0 9px; break-inside: avoid; }
-    th, td { border: 1px solid #cbd5e1; padding: 4.5px 7px; text-align: left; vertical-align: top; }
-    th { background: #0f172a; color: #f8fafc; font-size: 7.8pt; text-transform: uppercase; letter-spacing: 0.4px; }
+    .box {
+      border: 1px solid #cbd5e1; border-left: 4px solid #0f172a; background: #f8fafc;
+      border-radius: 8px; padding: 7px 9px; margin-bottom: 6px; break-inside: avoid;
+    }
+    .box.green { background: #f0fdf4; border-left-color: #16a34a; }
+    .box.red   { background: #fef2f2; border-left-color: #dc2626; }
+    .box.amber { background: #fffbeb; border-left-color: #d97706; }
+    .box.teal  { background: #f0fdfa; border-left-color: #0d9488; }
+    .box.blue  { background: #eff6ff; border-left-color: #2563eb; }
+
+    .tcard { border: 1px solid #cbd5e1; border-radius: 8px; padding: 6px 8px; background: #f8fafc; break-inside: avoid; }
+    .tcard strong { display: block; font-size: 8.9pt; color: #0f172a; }
+    .tcard span { display: block; font-size: 7.8pt; color: #475569; }
+    .mpill { display: inline-block; margin-top: 3px; background: #f5f3ff; border: 1px solid #a78bfa; color: #5b21b6; font-size: 7pt; font-weight: 800; padding: 1px 5px; border-radius: 4px; }
+
+    .step { border: 1px solid #cbd5e1; border-radius: 9px; padding: 7px 10px; margin-bottom: 7px; background: #ffffff; break-inside: avoid; }
+    .step-h { display: flex; align-items: center; gap: 7px; margin-bottom: 4px; }
+    .spill { background: #0f172a; color: #fbbf24; font-size: 7.4pt; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
+    .spill.g { background: #15803d; color: #fff; }
+    .spill.r { background: #b91c1c; color: #fff; }
+    .spill.t { background: #0f766e; color: #fff; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 8.2pt; margin: 4px 0 7px; break-inside: avoid; }
+    th, td { border: 1px solid #cbd5e1; padding: 4px 6px; text-align: left; vertical-align: top; }
+    th { background: #0f172a; color: #f8fafc; font-size: 7.5pt; text-transform: uppercase; }
     tbody tr:nth-child(even) { background: #f8fafc; }
 
-    .phase-card { border: 1px solid #cbd5e1; border-radius: 8px; padding: 7.5px 10px; margin-bottom: 7px; background: #ffffff; break-inside: avoid; }
-    .phase-head { display: flex; align-items: center; gap: 7px; margin-bottom: 4px; }
-    .phase-pill { background: #1e293b; color: #fbbf24; font-size: 7.5pt; font-weight: 800; padding: 2px 7px; border-radius: 999px; text-transform: uppercase; }
-    .phase-pill.red { background: #b91c1c; color: #ffffff; }
-    .phase-pill.green { background: #15803d; color: #ffffff; }
+    .glos { font-size: 8pt; break-inside: auto; }
+    .glos tr { break-inside: avoid; }
+    .glos td:first-child { font-weight: 800; color: #0f172a; width: 28%; white-space: nowrap; }
 
     .page-break { page-break-before: always; }
-    .cheat-sheet { border: 2px dashed #0f172a; border-radius: 12px; padding: 13px 15px; background: #f8fafc; }
-    .cheat-title { text-align: center; font-size: 12.5pt; font-weight: 900; color: #0f172a; margin: 0 0 3px; text-transform: uppercase; }
-    .cheat-sub { text-align: center; font-size: 8.4pt; color: #475569; margin: 0 0 10px; }
-    .footer-note { margin-top: 9px; padding-top: 5px; border-top: 1px solid #e2e8f0; font-size: 7.8pt; color: #64748b; display: flex; justify-content: space-between; }
+    .foot { margin-top: 8px; padding-top: 5px; border-top: 1px solid #e2e8f0; font-size: 7.6pt; color: #64748b; display: flex; justify-content: space-between; }
   </style>
 </head>
 <body>
 
-  <div class="cover-banner">
+  <div class="cover">
     <div class="cover-top">
       <div>
         <h1 class="cover-title">BOEDAK BERDASI</h1>
-        <p class="cover-sub">A semi-cooperative corporate survival card game inspired by the realities of office life.</p>
+        <p class="cover-sub">Jaga kantor tetap hidup, sambil bersaing agar tidak dipecat.</p>
       </div>
-      <div class="cover-badge">RULEBOOK v3.1 · MEJA KERJA &amp; TUMPUKAN</div>
+      <div class="cover-badge">PANDUAN BERMAIN · v3.5</div>
     </div>
-    <div class="meta-strip">
-      <div class="meta-box"><span>Creator</span><strong>Fadli (pedlipop)</strong></div>
-      <div class="meta-box"><span>Format Kartu</span><strong>Kotak 1:1 (65×65 mm)</strong></div>
-      <div class="meta-box"><span>Total Turn</span><strong>4Q × Jml Pemain (U-Shape)</strong></div>
-      <div class="meta-box"><span>Estimasi Durasi</span><strong>~35–45 Menit (4–6P)</strong></div>
-    </div>
-  </div>
-
-  <h2><span class="sec-num">01</span> Ringkasan 1 Menit &amp; Tujuan Permainan</h2>
-  <p>Kalian adalah <strong>Manajer Departemen</strong> yang duduk melingkar <strong>U-Shape</strong> menghadap Papan Meja Direksi. Tiap pemain memiliki <strong>Deck Pribadi Departemen (12 Kartu Kotak 1:1)</strong> dan <strong>Playmat Meja Kerja A4</strong> untuk menyiapkan kartu secara <strong>TERTUTUP</strong> (<em>Baris Depan Siap Maju + Baris Belakang SET Jebakan</em> — hanya pemilik meja yang boleh mengintip!). Saat rapat, kalian <strong>membuka &amp; memajukan kartu DARI MEJA KERJA ke Tumpukan Tengah</strong> secara berurutan, menerbitkan <strong>Memo</strong> lewat kombo <code>Kinerja + Aksi</code>, dan membalik <strong>Interupsi <em>"MA'AF, PAK!"</em></strong> dengan konsekuensi menarik <strong>1 Kartu Kelalaian tertutup</strong> yang dibuka barengan sebelum turn berikutnya!</p>
-
-  <div class="grid-2">
-    <div class="callout green">
-      <strong>🏆 Kondisi Menang (Grup &amp; Individu)</strong><br/>
-      Bertahan hingga akhir <strong>Q4</strong> tanpa dipecat (<code>KPI &gt; 0</code>) <strong>DAN</strong> Reputasi Perusahaan minimal <strong>Stabil (<code>8–15</code>)</strong>.<br/>
-      <span style="font-size:8.4pt;color:#166534;"><em>Evaluasi (<code>4–7</code>) = Restrukturisasi / Menang Parsial bila lolos Final Cut Q4.</em></span>
-    </div>
-    <div class="callout red">
-      <strong>💀 Kondisi Kalah</strong><br/>
-      <strong>Individu:</strong> <code>KPI = 0</code> tanpa SP3, kena Layoff <em>Corporate Crisis</em>, atau gugur <em>Final Cut RUPS Q4</em> (<code>KPI ≤ 3</code>).<br/>
-      <strong>Grup:</strong> Perusahaan berakhir di <strong>Krisis (<code>1–3</code>)</strong> atau seluruh manajer habis dipecat.
+    <div class="meta">
+      <div><span>Pencipta</span><strong>Fadli (pedlipop)</strong></div>
+      <div><span>Pemain</span><strong>4–6 Orang (bisa 3)</strong></div>
+      <div><span>Lama Main</span><strong>± 35–45 Menit (4Q)</strong></div>
+      <div><span>Isi Kotak</span><strong>180 Kartu (65×65 mm)</strong></div>
     </div>
   </div>
 
-  <h2><span class="sec-num">02</span> Deck per Departemen (50/50) &amp; Urutan 4 Tag (1 → 2 → 3 → 4)</h2>
-  <div class="grid-4">
-    <div class="tag-card"><strong>[1] 📄 #Dokumen</strong><span>Arsip, SOP &amp; Audit</span><span class="memo-pill">MEMO: [REVISI]</span></div>
-    <div class="tag-card"><strong>[2] ⚙️ #Operasional</strong><span>Eksekusi Lapangan</span><span class="memo-pill">MEMO: [LEMBUR]</span></div>
-    <div class="tag-card"><strong>[3] 💰 #Keuangan</strong><span>Budget &amp; Bonus</span><span class="memo-pill">MEMO: [BEKU BUDGET]</span></div>
-    <div class="tag-card"><strong>[4] 🗣️ #Politisi</strong><span>Lobi &amp; Sabotase</span><span class="memo-pill">MEMO: [DIINCER BOS]</span></div>
-  </div>
-
-  <table>
-    <thead><tr><th>Departemen</th><th>Deck Pribadi (12 Kartu 1:1 · Rasio 50/50)</th><th>Peran &amp; Gaya Main</th></tr></thead>
-    <tbody>
-      <tr><td><strong>📄 Legal / IT</strong></td><td><strong><code>6 #Dokumen</code></strong> + 2 #Pol + 2 #Ops + 2 #Keu</td><td>Spesialis arsip, pertahanan &amp; lempar <code>[REVISI]</code>.</td></tr>
-      <tr><td><strong>🗣️ Marketing / PR</strong></td><td><strong><code>6 #Politisi</code></strong> + 2 #Dok + 2 #Ops + 2 #Keu</td><td>Spesialis lobi, curi kredit &amp; <code>[DIINCER BOS]</code>.</td></tr>
-      <tr><td><strong>⚙️ Operasional</strong></td><td><strong><code>6 #Operasional</code></strong> + 2 #Dok + 2 #Pol + 2 #Keu</td><td>Penyelamat Reputasi &amp; lempar <code>[LEMBUR]</code>.</td></tr>
-      <tr><td><strong>💰 Finance</strong></td><td><strong><code>6 #Keuangan</code></strong> + 2 #Dok + 2 #Pol + 2 #Ops</td><td>Penguasa Bonus, efisiensi &amp; <code>[BEKU BUDGET]</code>.</td></tr>
-      <tr><td><strong>👔 HRD</strong> <em>(Pemain 5)</em></td><td><strong><code>4 #Dok + 4 #Pol</code></strong> + 2 #Ops + 2 #Keu</td><td>Spesialis etika, sidak &amp; Interupsi.</td></tr>
-      <tr><td><strong>📈 Sales</strong> <em>(Pemain 6)</em></td><td><strong><code>4 #Keu + 4 #Ops</code></strong> + 2 #Dok + 2 #Pol</td><td>Agresif closing, kejar KPI &amp; Bonus.</td></tr>
-    </tbody>
-  </table>
-
-  <h2><span class="sec-num">03</span> Metrik &amp; Setup Meja Kerja (Ala Yu-Gi-Oh)</h2>
-  <div class="grid-2">
-    <div>
-      <table>
-        <thead><tr><th>KPI Manajer (Cap 10)</th><th>Nilai</th><th>Payday / Efek</th></tr></thead>
-        <tbody>
-          <tr><td><strong>🟢 Aman</strong></td><td><code>8–10</code></td><td><code>+2 Bonus</code> + Draw <code>1 Kartu</code></td></tr>
-          <tr><td><strong>🟡 Pengawasan</strong></td><td><code>4–7</code></td><td><strong>Start <code>6</code></strong> · <code>+1B</code> + <code>1 Kartu</code></td></tr>
-          <tr><td><strong>🔴 Kritis</strong></td><td><code>1–3</code></td><td><code>+1 Bonus</code> · Rawan Final Cut Q4</td></tr>
-          <tr><td><strong>💀 Nol</strong></td><td><code>0</code></td><td>Q1–Q3: <strong>SP3</strong> (→ <code>3</code>) · Q4: <strong>FIRED</strong></td></tr>
-        </tbody>
-      </table>
+  <h2><span class="num">01</span> Tujuan &amp; Cara Menang</h2>
+  <p>Kalian adalah <strong>Manajer Departemen</strong> selama <strong>4 Triwulan</strong>. Jumlah putaran rapat per Triwulan = jumlah pemain (6 pemain = 6 putaran).</p>
+  <div class="g2">
+    <div class="box green">
+      <strong>🏆 Menang Penuh:</strong> Bertahan akhir <strong>Q4</strong> dengan <strong>KPI <code>8–10</code></strong> <strong>DAN</strong> <strong>Reputasi <code>10–15</code></strong>.<br/>
+      <span style="font-size:8pt;color:#166534;"><em>Selamat (Menang Sebagian):</em> Bertahan akhir Q4 (<code>KPI 4–7</code> atau <code>Rep 4–9</code>, asal <code>KPI ≥ 4</code>).</span>
     </div>
-    <div>
-      <table>
-        <thead><tr><th>Reputasi (Cap 15)</th><th>Nilai</th><th>Status Perusahaan</th></tr></thead>
-        <tbody>
-          <tr><td><strong>🟢 Sangat Baik</strong></td><td><code>13–15</code></td><td>Menang Penuh · Bebas Final Cut Q4</td></tr>
-          <tr><td><strong>🟢 Stabil</strong></td><td><code>8–12</code></td><td><strong>Start <code>10</code></strong> · Target Menang Grup</td></tr>
-          <tr><td><strong>🟡 Evaluasi</strong></td><td><code>4–7</code></td><td>Restrukturisasi (Menang Parsial)</td></tr>
-          <tr><td><strong>🔴 Krisis</strong></td><td><code>1–3</code></td><td>Kalah Grup · <code>&lt; 2</code> = <strong>Crisis!</strong></td></tr>
-        </tbody>
-      </table>
+    <div class="box red">
+      <strong>💀 Kalah:</strong> <strong>Dipecat</strong> (<code>KPI 0</code> di Q4, masih pegang SP2 di akhir Q3, gugur <code>KPI ≤ 3</code> akhir Q4, atau kena pangkas Krisis) atau <strong>Bangkrut</strong> (<code>Rep &lt; 2</code> di Q4 / berakhir <code>1–3</code>).
     </div>
   </div>
-  <div class="callout dark">
-    <strong>Setup Awal (30 Detik):</strong> Reputasi = <code>10</code> · KPI tiap pemain = <code>6</code> · Bonus awal = <code>1</code> · <strong>Total Turn/Q = Jumlah Pemain (<code>P</code>)</strong>. Kocok <strong>Deck Pribadi Departemen (12 kartu)</strong> lalu tarik <strong>6 kartu</strong>: pasang <strong>3 kartu TERTUTUP ke Playmat Meja Kerja</strong> (2–3 di Baris Depan Siap Maju, dan/atau 1 di Baris Belakang <code>SET</code> Jebakan — hanya Anda yang boleh intip!), sisakan <strong>3 kartu di Tangan</strong>! Deck Kelalaian (16 kartu) taruh <strong>tertutup di Papan Tengah</strong>.
+
+  <h2><span class="num">02</span> 4 Tema Kerja &amp; 3 Angka Penting</h2>
+  <div class="g4">
+    <div class="tcard"><strong>📄 #Dokumen</strong><span>Berkas &amp; audit</span><span class="mpill">📌 [REVISI]</span></div>
+    <div class="tcard"><strong>⚙️ #Operasional</strong><span>Lapangan &amp; sistem</span><span class="mpill">📌 [LEMBUR]</span></div>
+    <div class="tcard"><strong>💰 #Keuangan</strong><span>Anggaran &amp; kas</span><span class="mpill">📌 [BEKU BUDGET]</span></div>
+    <div class="tcard"><strong>🗣️ #Politisi</strong><span>Presentasi &amp; lobi</span><span class="mpill">📌 [DIINCER BOS]</span></div>
   </div>
 
-  <h2><span class="sec-num">04</span> Alur Setiap Turn (4 Fase Cepat — Anti-Debat!)</h2>
-
-  <div class="phase-card">
-    <div class="phase-head"><span class="phase-pill">FASE 1</span><strong>Kabar Pimpinan — Roll Dadu Situasi (D6)</strong></div>
-    <p>Pimpinan Rapat turn ini melempar <strong>D6 Situasi</strong>: <code>1</code> Merah (2 Sit, <code>-1 KPI</code> semua, <code>-2 Rep</code>) · <code>2</code> Payday (<code>+1 Rep</code>, cairkan &amp; lempar ulang) · <code>3–4</code> Biasa (1 Sit) · <code>5</code> Sibuk (2 Sit) · <code>6</code> SunnyDay (1 Sit, bebas hilang KPI). <strong>Aturan 2 Situasi:</strong> Jika 2 Situasi terbuka, efek keduanya jalan dan <strong>KEDUA <code>#Tag</code>-nya sah sebagai Tag Fokus!</strong></p>
+  <div class="g3">
+    <div class="box" style="margin-bottom:0;">
+      <strong>📊 KPI Pribadi</strong> (Mulai <strong><code>5</code></strong> · Maks <code>10</code>)<br/>
+      🟢 <strong><code>8–10</code> Aman:</strong> Gajian <code>+2B</code>, hapus 1 SP<br/>
+      🟡 <strong><code>4–7</code> Awasi:</strong> Gajian <code>+1B</code><br/>
+      🔴 <strong><code>1–3</code> Kritis:</strong> Gajian <code>+1B</code><br/>
+      💀 <strong><code>0</code>:</strong> Q1–Q3 SP1→SP2 (ke <code>3</code>, <code>-1B</code>) · Q4 Dipecat!
+    </div>
+    <div class="box" style="margin-bottom:0;">
+      <strong>🏢 Reputasi</strong> (Mulai <strong><code>9</code></strong> · Maks <code>15</code>)<br/>
+      🟢 <strong><code>13–15</code> Sangat Baik:</strong> Bebas gugur akhir Q4<br/>
+      🟢 <strong><code>10–12</code> Stabil:</strong> Target Menang Penuh<br/>
+      🟡 <strong><code>4–9</code> Evaluasi:</strong> Menang Sebagian<br/>
+      🔴 <strong><code>1–3</code> Krisis:</strong> <code>&lt; 2</code> = Krisis / Q4 Bangkrut!
+    </div>
+    <div class="box teal" style="margin-bottom:0;">
+      <strong>💰 Kas Kantor</strong> (Mulai <strong><code>1</code></strong> · Maks <code>10</code>)<br/>
+      Didapat dari <strong>Target Proyek</strong> &amp; kartu Omzet.<br/>
+      Dipakai Pimpinan Rapat untuk <strong>4 Belanja Kas</strong>.<br/>
+      <strong>Akhir Q4:</strong> Tiap <code>4 Kas</code> sisa = <strong><code>+1 Rep</code></strong>!
+    </div>
   </div>
 
-  <div class="phase-card">
-    <div class="phase-head"><span class="phase-pill green">FASE 2</span><strong>Tumpukan Rapat — Majukan Kartu DARI MEJA KERJA!</strong></div>
-    <p>Mulai dari Pimpinan Rapat (searah jarum jam), tiap manajer memilih <strong>1 kartu dari Baris Depan Meja Kerjanya</strong> untuk dimajukan ke <strong>Tumpukan Tengah</strong> <em>(atau <strong>2 kartu Paket Combo Kinerja + Aksi se-Tag</strong> sekaligus)</em>:</p>
-    <ul>
-      <li><strong>Kinerja (Hijau) SESUAI <code>#Tag</code> Situasi:</strong> Terapkan <code>+KPI / +Rep</code> + Efek Tumpukan (<em>Jika kartu sebelum Anda sama Tag → Maka +1 Bonus</em>).</li>
-      <li><strong>Kinerja (Hijau) BEDA <code>#Tag</code> Situasi:</strong> Efek jalan, <strong>TAPI tarik 1 Kelalaian TERTUTUP</strong> ke Slot Kelalaian Meja Kerjamu!</li>
-      <li><strong>Kartu Aksi (Pink):</strong> Bebas dimainkan beda <code>#Tag</code> <strong>tanpa tarik Kelalaian</strong>, <strong>TAPI tidak dihitung sebagai setoran <code>#Tag</code></strong> saat Audit Tumpukan!</li>
-      <li><strong>🔥 Kombo Memo (<code>Kinerja + Aksi</code> se-Tag):</strong> Kapan pun <strong>Aksi</strong> mendarat di atas <strong>Kinerja bertag SAMA</strong> (di tumpukan atau Paket Combo 2 kartu) → <strong>MEMO <code>#Tag</code> langsung terbit!</strong> <em>(Maks 1 Memo aktif per pemain — Memo baru mengganti Memo lama).</em></li>
-      <li><strong>✋ Interupsi <code>"MA'AF, PAK!"</code> (Buka dari Slot <code>SET</code> Tertutup):</strong> Maksimal <strong>1 Interupsi per kartu Kinerja</strong> (siapa cepat dia dapat), dimainkan <strong>di luar giliran</strong> &amp; ditaruh menyamping di sebelah Kinerja yang di-counter (tidak mengubah urutan tumpukan). <strong>Pelaku Interupsi WAJIB tarik 1 Kelalaian TERTUTUP!</strong></li>
-      <li><strong>⏰ Ronde Lembur (Akhir Fase 2):</strong> Setelah semua pemain selesai giliran normal, pemain yang terkena Memo <strong><code>[LEMBUR]</code></strong> memajukan <strong>1 kartu ekstra dari Meja Kerjanya</strong> sebelum Fase 3!</li>
-    </ul>
-  </div>
-
-  <div class="phase-card">
-    <div class="phase-head"><span class="phase-pill red">FASE 3</span><strong>Buka Kelalaian Barengan &amp; Poker Tumpukan (Flush · Straight · Double)</strong></div>
-    <ol>
-      <li><strong>Buka Kelalaian:</strong> Semua pemain yang punya kartu di <strong>Slot Kelalaian Tertunda</strong> membukanya bersamaan &amp; menerapkan <code>-KPI / -Rep</code>! <em>(Senjata Makan Tuan: jika <code>#Tag</code> cocok dengan Interupsi yang tadi Anda pakai → <code>-1 KPI</code> ekstra! Catatan: penyambung <strong>STRAIGHT</strong> yang sukses dibebaskan dari Kelalaian beda Tag!)</em></li>
-      <li><strong>Poker Tumpukan (Ambil 1 Pola Tertinggi dari Tumpukan Tengah):</strong>
-        <strong>🔥 FLUSH</strong> (<code>4+</code> Tag SAMA) → <strong><code>+2 Rep</code></strong> (<code>+3 Rep</code> jika Tag Situasi) &amp; kontributor <code>+1 KPI</code> ·
-        <strong>⚡ STRAIGHT</strong> (4 kartu berurutan <code>[1]→[2]→[3]→[4]</code> melingkar <strong>mulai dari <code>#Tag</code> Situasi!</strong>) → <strong><code>+2 Rep</code></strong> &amp; penyambung <code>+1 Bonus</code> ·
-        <strong>🤝 DOUBLE</strong> (<code>2</code> Tag A + <code>2</code> Tag B) → <strong><code>+1 Rep</code></strong> ·
-        <strong>❌ BUNTU</strong> → <strong><code>-1 Rep</code></strong>!
-      </li>
+  <h2><span class="num">03</span> Persiapan Awal (30 Detik)</h2>
+  <div class="box amber">
+    <ol style="margin-bottom:0;">
+      <li>Pasang <strong>Reputasi <code>9</code></strong>, <strong>Kas <code>1</code></strong>, <strong>KPI <code>5</code></strong> tiap pemain, dan beri <strong>1 Bonus awal</strong>.</li>
+      <li>Pajang <strong>4 Kartu Belanja Kas</strong> terbuka di pinggir papan, lalu buka <strong>1 Kartu Target Proyek</strong> di tengah.</li>
+      <li>Bagi jatah 1 Triwulan <em>(tanpa isi ulang tiap putaran)</em>: <strong><code>Jumlah Pemain + 1</code> Kinerja + <code>4</code> Aksi</strong> (Q4: <code>Jumlah Pemain</code> + <code>3</code>).</li>
+      <li><strong>Susun Meja Kerja DULU (serentak sebelum lempar dadu!):</strong> Taruh tertutup <strong>3 Kinerja di Depan</strong> &amp; <strong>2 Aksi di Belakang</strong>. Sisanya dipegang di tangan sebagai cadangan (<em>mis. 6P Q1–Q3: 4 Kinerja + 2 Aksi di tangan</em>).</li>
     </ol>
   </div>
 
-  <div class="phase-card">
-    <div class="phase-head"><span class="phase-pill">FASE 4</span><strong>Arsip, Tarik Kartu &amp; Susun Ulang Meja Kerja</strong></div>
-    <p>Kartu di Tumpukan Tengah kembali ke <strong>Arsip (Discard) Pribadi</strong> pemiliknya. Semua penyintas tarik dari <strong>Deck Pribadi Departemen</strong> (kocok ulang Arsip bila habis!) hingga total <strong><code>Meja Kerja + Tangan = 6 Kartu</code></strong> <em>(Q4: <strong><code>5 Kartu</code></strong>)</em>, lalu susun kartu <strong>TERTUTUP</strong> dari Tangan ke <strong>Baris Depan (maks 3 Siap Maju)</strong> &amp; <strong>Baris Belakang (maks 2 <code>SET</code> Jebakan)</strong>!</p>
+  <h2><span class="num">04</span> Cara Main Setiap Putaran (4 Langkah)</h2>
+  <p><strong>Pimpinan Rapat</strong> bergilir searah jarum jam tiap putaran.</p>
+
+  <div class="step">
+    <div class="step-h"><span class="spill">LANGKAH 1</span><strong>Lempar Dadu &amp; Buka Situasi</strong></div>
+    <p style="margin-bottom:0;">Dadu: <code>1</code> Merah (2 Sit, semua <code>-1 KPI</code>, <code>-2 Rep</code>) · <code>2</code> Gajian (bagikan Bonus, <strong>lempar ulang</strong>) · <code>3–4</code> Biasa (1 Sit) · <code>5</code> Sibuk (2 Sit) · <code>6</code> Cerah (1 Sit, kebal <code>-KPI</code> Situasi). <strong>Jika 2 Situasi:</strong> efek keduanya jalan, <strong>gabungkan semua temanya</strong>, dan tema yang muncul di <em>kedua kartu</em> memberi <strong><code>+1 Bonus</code></strong> saat disetor!</p>
   </div>
 
-  <h2><span class="sec-num">05</span> 4 Memo, Eskalasi Q1–Q4, Bonus &amp; Crisis</h2>
-  <table>
-    <thead><tr><th>Memo (Maks 1/Pemain)</th><th>Kombo</th><th>Efek Saat Menempel</th><th>Cara Copot</th></tr></thead>
-    <tbody>
-      <tr><td><strong>📌 [REVISI]</strong></td><td><code>#Dok + #Dok</code></td><td>Putar <code>90°</code> 1 kartu Meja Kerja target (<code>-1 KPI</code> saat maju) / Kinerja non-<code>#Dok</code> <code>-1 KPI</code>.</td><td>Main Kinerja <code>#Dokumen</code></td></tr>
-      <tr><td><strong>📌 [DIINCER BOS]</strong></td><td><code>#Pol + #Pol</code></td><td>Turn depan target otomatis jadi sasaran <strong>Tunjuk Bos (Acak)</strong> berikutnya.</td><td>Setelah kena / Kinerja <code>#Pol</code></td></tr>
-      <tr><td><strong>📌 [LEMBUR]</strong></td><td><code>#Ops + #Ops</code></td><td><strong>Ronde Lembur (Akhir Fase 2):</strong> Wajib majukan <strong>1 kartu ekstra</strong> dari Meja Kerja!</td><td>Selesai main kartu ekstra</td></tr>
-      <tr><td><strong>📌 [BEKU BUDGET]</strong></td><td><code>#Keu + #Keu</code></td><td>Turn depan target <strong>tidak bisa memakai Token Bonus</strong> sama sekali.</td><td>Main Kinerja <code>#Keuangan</code></td></tr>
-    </tbody>
-  </table>
-
-  <table>
-    <thead><tr><th>Triwulan</th><th>Turn</th><th>Meja+Tangan</th><th>Aturan Khusus</th><th>SP3</th><th>Akhir Q</th></tr></thead>
-    <tbody>
-      <tr><td><strong>Q1 · Masa Percobaan</strong></td><td><code>P</code> Turn</td><td>6 Kartu</td><td>Situasi lunak (penalti maks <code>-1</code>)</td><td>Aktif</td><td><code>+1 Bonus</code></td></tr>
-      <tr><td><strong>Q2 · Tekanan Naik</strong></td><td><code>P</code> Turn</td><td>6 Kartu</td><td>Situasi normal</td><td>Aktif</td><td><code>+1 Bonus</code></td></tr>
-      <tr><td><strong>Q3 · Musim Efisiensi</strong></td><td><code>P</code> Turn</td><td>6 Kartu</td><td>Situasi eskalasi (<code>-1 KPI</code> ekstra pada ancaman)</td><td>Aktif</td><td><code>+2 Bonus</code></td></tr>
-      <tr><td><strong>Q4 · Mode RUPS</strong></td><td><code>P</code> Turn</td><td><strong>5 Kartu</strong></td><td><strong>Sorotan RUPS</strong> (KPI terendah <code>-1 KPI</code>/turn) + <strong>Final Cut (<code>KPI ≤ 3</code>)</strong></td><td><strong>MATI!</strong></td><td><strong>End Game</strong></td></tr>
-    </tbody>
-  </table>
-
-  <div class="grid-2">
-    <div class="callout blue">
-      <strong>🪙 Token Bonus</strong> <em>(Terkunci jika [BEKU BUDGET])</em>: <code>1B</code> = Tarik +1 Kartu (boleh langsung pasang ke Meja!) · <code>3B</code> = Scry 3 ambil 1 · <strong>Sogok Pemain</strong> bebas · <code>5B</code> = <strong>Sogok Boss</strong> (1/3 → KPI <code>8</code> Aman; gagal → Bonus <code>0</code> + 2 Kelalaian tertutup!).
-    </div>
-    <div class="callout">
-      <strong>🗣️ Etika &amp; Crisis:</strong> Panggil <strong>"Bapak"</strong>, salam, <strong>"Terima kasih"</strong>, <strong>"Maaf, Pak!"</strong> (lupa = <code>-1B</code> / <code>+1 Kel</code>). <strong>Corporate Crisis (<code>Rep &lt; 2</code>):</strong> Layoff (<code>Q1: ≤2 SP3, Q2: ≤3, Q3: ≤4, Q4: terendah</code>) → Rep reset ke <strong><code>6</code></strong>.
-    </div>
+  <div class="step">
+    <div class="step-h"><span class="spill g">LANGKAH 2</span><strong>Setor 1 Kartu Kinerja (Hitung Langsung!)</strong></div>
+    <ul style="margin-bottom:0;">
+      <li><strong>Wajib maju 1 Kinerja dari Depan</strong> (boleh maju duluan sukarela; jika tidak ada, pilih acak). Tunggu ~3 detik jika ada lawan menyela pakai Aksi (<em>"Maaf, Pak!"</em> — maks. 1 selaan serang/Kinerja).</li>
+      <li><strong>Langsung hitung</strong> KPI, Reputasi, Kas, Bonus, atau efek di kartu (termasuk kartu <code>0/0</code> bertrik &amp; tempel <code>📌 Memo</code>).</li>
+      <li><strong>Beda tema Situasi?</strong> Efek kartu tetap jalan, <strong>TAPI ambil 1 Kelalaian tertutup!</strong> <em>(Kinerja habis = <code>-1 KPI</code> + 1 Kelalaian.)</em></li>
+      <li><strong>Target Proyek (Maks. 1 selesai/Triwulan):</strong> Jika <strong>3 Kinerja terakhir</strong> cocok urutan di tengah meja (mis. <code>📄 ➔ 📄 ➔ 🗣️</code>), hadiahnya <strong>langsung cair</strong>! Lawan boleh menyelak maju duluan untuk memutusnya.</li>
+    </ul>
   </div>
 
-  <!-- CHEAT SHEET BACK PAGE -->
+  <div class="step">
+    <div class="step-h"><span class="spill r">LANGKAH 3</span><strong>Sidak, Hasil Rapat &amp; Belanja Kas</strong></div>
+    <ol style="margin-bottom:4px;">
+      <li><strong>Sidak Acak:</strong> Pilih 1 orang acak (prioritas <code>[DIINCER BOS]</code>) → buka 1 Kelalaiannya. <strong>3+ Kelalaian tertutup = langsung buka semua!</strong></li>
+      <li><strong>Hasil Rapat (Ambil 1 Tertinggi):</strong>
+        <strong>5+ Tema Sama:</strong> <code>+2 Rep, +1 Kas</code>, penyumbang <code>+1 KPI &amp; +1B</code> ·
+        <strong>4 Tema Sama:</strong> <code>+1 Rep</code>, penyumbang <code>+1 KPI</code> <em>(jika cocok Situasi)</em> ·
+        <strong>2 Pasang (<code>2+2</code>):</strong> <strong>Aman</strong> (<code>0 Rep, 0 Kas</code>) ·
+        <strong>Buntu</strong> <em>(dan Proyek tak selesai)</em>: <strong><code>-2 Rep, -1 Kas</code></strong>.
+      </li>
+      <li><strong>Belanja Kas (Pilihan Pimpinan Rapat):</strong> <strong><code>2K</code> THR</strong> (semua <code>+1B</code> / 2 orang <code>+1 KPI</code>) · <strong><code>3K</code> Tim Humas</strong> (1Q: <code>-Rep</code> berkurang 1 &amp; batal <code>1×</code> Sidak) · <strong><code>4K</code> Upgrade Sistem</strong> (1Q: tiap <strong>4+ Sama</strong> penyumbang <code>+1 KPI</code>) · <strong><code>5K</code> Dana Darurat</strong> (<code>+3 Rep</code> seketika!).</li>
+    </ol>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="spill t">LANGKAH 4</span><strong>Rapikan &amp; Susun Ulang Meja (Serentak)</strong></div>
+    <p style="margin-bottom:0;">Buang kartu tengah ke Kartu Terpakai. Semua pemain <strong>serentak</strong> mengisi ulang Baris Depan &amp; Belakang dari tangan, lalu ganti Pimpinan Rapat.</p>
+  </div>
+
   <div class="page-break"></div>
-  <div class="cheat-sheet">
-    <div class="cheat-title">📋 Contekan Meja Playtest — Boedak Berdasi v3.1</div>
-    <div class="cheat-sub">Taruh 1 lembar ini di samping Papan Meja Direksi agar semua pemain langsung lancar main!</div>
 
-    <div class="grid-2">
-      <div class="callout dark">
-        <strong>⚡ 4 FASE SETIAP TURN (TOTAL = P TURN / Q)</strong>
-        <ol style="margin-top:4px;">
-          <li><strong>Roll D6 Situasi</strong> → Buka 1–2 Situasi → Lihat <strong><code>#Tag</code> Fokus</strong> <em>(jika 2 Situasi, kedua Tag sah!)</em>.</li>
-          <li><strong>Majukan 1 Kartu DARI MEJA KERJA</strong> ke Tumpukan Tengah:
-            <ul>
-              <li>Kinerja cocok <code>#Tag</code> → Aman + Efek Tumpukan.</li>
-              <li>Kinerja beda <code>#Tag</code> → <strong>Tarik 1 Kelalaian Tertutup</strong>.</li>
-              <li>Aksi bebas beda Tag (0 Kelalaian, tapi tak masuk Audit).</li>
-              <li>Aksi di atas Kinerja se-Tag → <strong>Terbit Memo (Maks 1/orang)!</strong></li>
-              <li>Buka Interupsi <em>"MA'AF, PAK!"</em> dari Slot <code>SET</code> (di luar giliran, maks 1/Kinerja) → <strong>Tarik 1 Kelalaian Tertutup!</strong></li>
-              <li><strong>Ronde Lembur:</strong> Target <code>[LEMBUR]</code> majukan 1 kartu lagi di akhir Fase 2!</li>
-            </ul>
-          </li>
-          <li><strong>Buka Semua Kelalaian Barengan</strong> + <strong>Poker Tumpukan</strong> (<code>FLUSH</code> 4+ sama = <code>+2/+3 Rep</code> · <code>STRAIGHT</code> <code>[1]→[2]→[3]→[4]</code> dr Situasi = <code>+2 Rep +1B</code> · <code>DOUBLE</code> 2+2 = <code>+1 Rep</code> · <code>BUNTU</code> = <code>-1 Rep</code>).</li>
-          <li><strong>Arsip Pribadi → Tarik dari Deck Dept (Total Meja+Tangan = 6, Q4 = 5) → Susun Meja Kerja!</strong></li>
-        </ol>
-      </div>
-      <div class="callout green">
-        <strong>🎯 ANGKA KUNCI &amp; DADU D6</strong>
-        <ul style="margin-top:4px;">
-          <li><strong>KPI Manajer:</strong> Start <code>6</code> · Cap <code>10</code> · Aman <code>8–10</code> · Pengawasan <code>4–7</code> · Kritis <code>1–3</code> · <code>0</code> = SP3 (Q1–Q3 → <code>3</code>) / FIRED (Q4).</li>
-          <li><strong>Reputasi Perusahaan:</strong> Start <code>10</code> · Cap <code>15</code> · Menang <code>8–15</code> · Evaluasi <code>4–7</code> · Krisis <code>1–3</code> · <code>&lt; 2</code> = Corporate Crisis (reset <code>6</code>).</li>
-          <li><strong>D6 Situasi:</strong> <code>1</code> Merah (2 Sit, <code>-1 KPI</code> semua, <code>-2 Rep</code>) · <code>2</code> Payday (<code>+1 Rep</code> + Cairkan + Lempar Ulang) · <code>3–4</code> Biasa (1 Sit) · <code>5</code> Sibuk (2 Sit) · <code>6</code> SunnyDay (1 Sit, 0 hilang KPI).</li>
-          <li><strong>Payday:</strong> KPI <code>8–10</code> = <code>+2B + 1K</code> · KPI <code>4–7</code> = <code>+1B + 1K</code> · KPI <code>1–3</code> = <code>+1B</code>.</li>
-          <li><strong>Etika:</strong> "Bapak" · Salam · "Terima kasih" · "Maaf, Pak!" (Lupa = <code>-1B</code> / <code>+1 Kel</code>).</li>
-        </ul>
-      </div>
+  <h2><span class="num">05</span> Tutup Buku, Tekanan Akhir Tahun, Bonus &amp; Etika</h2>
+  <div class="g2">
+    <div class="box green">
+      <strong>📦 Tutup Buku Akhir Triwulan (Tanpa Hukuman Kartu Sisa!)</strong>
+      <ol style="margin-top:3px; margin-bottom:0;">
+        <li>Buka semua sisa <strong>Kelalaian tertutup</strong> di meja tiap pemain.</li>
+        <li>Buang sisa Kinerja &amp; Aksi <strong>tanpa penalti</strong>.</li>
+        <li><strong>Target Kantor:</strong> Akhir Q1–Q2 <strong><code>-2 Rep</code></strong> · Akhir Q3–Q4 <strong><code>-4 Rep</code></strong>!</li>
+        <li><strong>SP:</strong> KPI <code>8–10</code> hapus 1 SP. <strong>Akhir Q3 masih SP2 = Dipecat!</strong></li>
+        <li>Bagi jatah Triwulan baru, buka 1 Target Proyek baru, susun meja serentak.</li>
+      </ol>
     </div>
-
-    <h3>🔥 4 Kombo Memo &amp; Urutan Straight (<code>[1] #Dok → [2] #Ops → [3] #Keu → [4] #Pol</code>)</h3>
-    <table>
-      <thead><tr><th>Urutan &amp; Tag</th><th>Memo</th><th>Efek Singkat</th></tr></thead>
-      <tbody>
-        <tr><td><strong>[1] 📄 #Dokumen</strong></td><td><code>[REVISI]</code></td><td>Putar <code>90°</code> 1 kartu Meja Kerja target (<code>-1 KPI</code> saat maju) / Kinerja non-<code>#Dok</code> <code>-1 KPI</code>.</td></tr>
-        <tr><td><strong>[2] ⚙️ #Operasional</strong></td><td><code>[LEMBUR]</code></td><td><strong>Ronde Lembur (Akhir Fase 2):</strong> Target wajib majukan <strong>1 kartu ekstra</strong> dari Meja Kerja!</td></tr>
-        <tr><td><strong>[3] 💰 #Keuangan</strong></td><td><code>[BEKU BUDGET]</code></td><td>Turn depan target tidak bisa memakai Token Bonus.</td></tr>
-        <tr><td><strong>[4] 🗣️ #Politisi</strong></td><td><code>[DIINCER BOS]</code></td><td>Turn depan target otomatis jadi sasaran <strong>Tunjuk Bos (Acak)</strong>.</td></tr>
-      </tbody>
-    </table>
+    <div class="box red">
+      <strong>🔥 Tekanan Q3 &amp; Q4 (RUPS — Tanpa Ampun!)</strong>
+      <ul style="margin-top:3px; margin-bottom:0;">
+        <li><strong>Q3–Q4:</strong> Tiap Situasi Krisis tambah <strong><code>-1 Rep</code></strong> &amp; <strong><code>-1 KPI</code></strong> ke 1 pemain acak.</li>
+        <li><strong>Q4:</strong> SP <strong>MATI</strong> (<code>KPI 0</code> = dipecat) &amp; penyelamatan gratis <strong>MATI</strong> (<code>Rep &lt; 2</code> = <strong>Bangkrut!</strong>).</li>
+        <li><strong>Sorotan Q4:</strong> Akhir tiap putaran, <strong>2 pemain KPI terendah <code>-1 KPI</code></strong>.</li>
+        <li><strong>Akhir Q4:</strong> Tiap <code>4 Kas</code> sisa = <code>+1 Rep</code>. Jika Rep <code>&lt; 13</code>, KPI <code>≤ 3</code> gugur!</li>
+      </ul>
+    </div>
   </div>
 
-  <div class="footer-note">
-    <span><strong>Boedak Berdasi</strong> — Master Playtest Rulebook v3.1 (Meja Kerja &amp; Tumpukan Rapat)</span>
-    <span>Creator: Fadli (pedlipop)</span>
+  <div class="g2">
+    <div class="box blue">
+      <strong>🪙 Pakai Keping Bonus</strong> <em>(Tukar kartu, bukan tambah! · terkunci jika <code>[BEKU BUDGET]</code>)</em><br/>
+      • <strong><code>1B</code> Tukar 1 Kartu:</strong> Buang <code>1</code> kartu (Tangan/Meja) → ambil <code>1</code> kartu baru sejenis.<br/>
+      • <strong><code>3B</code> Tukar Pilihan:</strong> Buang <code>1</code> kartu → intip <code>3</code> kartu teratas, ambil <code>1</code>, sisanya ke bawah.<br/>
+      • <strong>Sogok Pemain:</strong> Bebas kasih Bonus demi deal meja.<br/>
+      • <strong><code>5B</code> Sogok Bos:</strong> Undian <strong>1 banding 3</strong> → menang: KPI jadi <code>8</code>; gagal: Bonus <code>0</code> + <code>2</code> Kelalaian tertutup!
+    </div>
+    <div class="box">
+      <strong>📌 Memo &amp; 🗣️ Etika Rapat</strong><br/>
+      • <strong>Memo (Maks. 1/orang):</strong> Hanya keluar dari kartu bertanda <code>📌</code> (Memo baru menimpa lama).<br/>
+      • <strong>Etika:</strong> Panggil <em>"Bapak/Ibu"</em>, salam, <em>"Terima kasih"</em>, &amp; teriak <em>"Maaf, Pak!"</em> saat menyela (lupa = <code>-1B</code> / <code>+1 Kelalaian</code>).<br/>
+      • <strong>Variasi Kartu:</strong> Kinerja punya kartu <code>0/0</code> bertrik khusus; Kelalaian ada yang <code>0 KPI</code>, denda Kas, hingga <strong>nular ke kanan</strong>!
+    </div>
   </div>
+
+  <h2><span class="num">06</span> Kamus Istilah (Glossary)</h2>
+  <p>Jika di kartu atau obrolan pemain ada istilah game / bahasa Inggris, cek artinya di sini:</p>
+  <table class="glos">
+    <thead><tr><th>Istilah di Game / Kartu</th><th>Arti Sederhana</th></tr></thead>
+    <tbody>
+      <tr><td>Bailout / Dana Darurat</td><td>Belanja <code>5 Kas</code> untuk langsung menaikkan <code>+3 Reputasi</code> saat kantor nyaris bangkrut.</td></tr>
+      <tr><td>Buff</td><td>Keuntungan atau dukungan kantor yang aktif sepanjang 1 Triwulan (Tim Humas / Upgrade Sistem).</td></tr>
+      <tr><td>Corporate Crisis</td><td>Krisis Kantor saat Reputasi <code>&lt; 2</code> (Q1–Q3: pemangkasan &amp; kembali ke <code>6</code>; Q4: Bangkrut!).</td></tr>
+      <tr><td>Deck / Discard / Draw</td><td>Tumpukan kartu tertutup / tumpukan kartu terpakai / mengambil kartu baru.</td></tr>
+      <tr><td>Direct</td><td>Efek yang langsung berlaku saat kartu dimainkan atau dibuka, tanpa syarat tambahan.</td></tr>
+      <tr><td>Double Pair</td><td><strong>2 Pasang Tema</strong> (<code>2+2</code>) di tumpukan rapat → Aman (<code>0 Rep, 0 Kas</code>).</td></tr>
+      <tr><td>Final Cut RUPS</td><td>Evaluasi akhir Q4: pemain dengan <code>KPI ≤ 3</code> gugur kecuali Reputasi mencapai <code>13–15</code>.</td></tr>
+      <tr><td>Flush / Super Flush</td><td><strong>4 Tema Sama</strong> (<code>+1 Rep</code>) / <strong>5+ Tema Sama</strong> (<code>+2 Rep, +1 Kas</code>).</td></tr>
+      <tr><td>Interrupt / Counter</td><td>Menyela lawan yang sedang maju memakai Kartu Aksi sambil berseru <em>"Maaf, Pak!"</em>.</td></tr>
+      <tr><td>Layoff</td><td>Pemangkasan manajer ber-KPI rendah saat Krisis Kantor di Q1–Q3.</td></tr>
+      <tr><td>Playmat / SET</td><td>Alas Meja Kerja / menaruh kartu secara tertutup di Meja Kerja sebelum rapat mulai.</td></tr>
+      <tr><td>RNG / Tunjuk Bos</td><td>Memilih 1 pemain secara acak menggunakan roda putar atau undian.</td></tr>
+      <tr><td>Scry (3 Pilih 1)</td><td>Bayar <code>3 Bonus</code> untuk mengintip 3 kartu teratas, pilih 1, sisanya kembalikan ke bawah.</td></tr>
+      <tr><td>SP1 / SP2</td><td>Surat Peringatan saat KPI <code>0</code> di Q1–Q3 (gajian <code>-1B</code>; akhir Q3 masih SP2 = Dipecat).</td></tr>
+      <tr><td>Tag / Multi-Tag</td><td>Tema kerja (<code>#Dok</code>, <code>#Ops</code>, <code>#Keu</code>, <code>#Pol</code>). <em>Multi-Tag</em> = Situasi punya 2–4 tema fokus.</td></tr>
+      <tr><td>Token / Pion</td><td>Keping Bonus/Kas/SP dan penanda angka KPI serta Reputasi.</td></tr>
+      <tr><td>Turn / Union / Volunteer</td><td>Satu putaran rapat / gabungan tema dari 2 Situasi / maju duluan secara sukarela.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="foot">
+    <span><strong>Boedak Berdasi v3.5</strong> — Panduan Bermain Singkat &amp; Mudah Dipahami (180 Kartu 65×65 mm)</span>
+    <span>Pencipta: Fadli (pedlipop)</span>
+  </div>
+
 </body>
 </html>
