@@ -1,0 +1,14 @@
+# Boedak Berdasi
+Board game by pedlipop, current version label is now v0.3.6.1 (user decided 2026-12-12; PDFs say v3.5.3). Rulebook PDF in /mnt/project-files.
+Goals: web app of the game, card creator, stat tracker; find edge cases with solutions; illustrated rulebook PDF (Nano Banana images if possible).
+HARD RULE: never add rules/mechanics on our own. Propose any new rule to the user with its purpose.
+No repository.
+- rules-v353-summary.md: components, setup numbers, round flow from the PDF
+- roadmap-decisions.md: 8-stage fix roadmap and the user's answers per stage
+- balance-sim-v353.md: 3000-game simulation results, simulator path, pending balance proposals
+Goal 5: flag imbalances and suggest either a rule change or removing the card, for consistency (user decides).
+Goal 6: rulebook in easy Indonesian; add a designer guidebook section placed just before the final playmat and card deck pages, for future game design.
+RESOLVED (2026-12-12): earlier pending proposals (simplifications 1-7, Rapat Perdana, sim fixes) and the 6-Situasi pool idea were all decided in the 8-stage roadmap; see roadmap-decisions.md. Change list doc v0.3.6.1: https://claude.ai/artifact/Gxb2UV2Uwx38EqzC9fYAG7 (awaiting approval). Review: https://claude.ai/artifact/NBb4aWk4U3DLSa2MUv7hdL Sim: https://claude.ai/artifact/HNifCjEdxWAC77ezvTFN52
+FOCUS (2026-12-12): user wants to design and balance for 5 players first.
+NANO BANANA (2026-12-12): GEMINI_API_KEY env var works (model list OK; best = gemini-3-pro-image), user topped up billing 07:40, generation works. Script: rulebook-v0361/art/gen.py (model out prompt aspect [ref images]). ART STYLE (user): follow user's v3.5 reference images in rulebook-v0361/art/ref/ (cream bg, thick navy outline sticker cartoon, magenta/mustard/teal/green/coral) and develop the iconography from them too. Samples in art/samples/. DRAF 2 (2026-12-12): rulebook-v0361/...(draf 2).pdf, 28 pages + 17 v3.5 appendix pages. Source source-html-d2/build.py pulls text from source-html/p*.html unchanged (edit text there, then rerun build + chrome print + append draf1 pages 17+). User asked for chapters + TOC + one "Komponen" chapter with all anatomy. Art: art/scenes/*.jpg, art/icons/*.png (transparent, reusable for app/cards). DRAF 2b (08:2x): user wanted raster (non-vector) card anatomy + templates for deck and playmat. Card template = art/templates/frame_[jenis].jpg + back_[jenis].jpg (one AI frame recolored per type; zones in style.css .bb), card art art/cards/; playmats art/templates/playmat-*-kosong.png (rebuilt in PIL for exact counts, labels overlaid in HTML). 31 pages + 17 v3.5 appendix. USER REVISED (08:44): cards = frame per type only, text typed on top (no card illustrations); playmat NO image (keep CSS boxes). Current = draf 2c (29 + 17 pages); build_2b.py keeps the 2b variant.
+DESIGN TARGET (2026-12-12, user): team loss at 5P should stay around 50%, so the game stays challenging.

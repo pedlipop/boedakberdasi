@@ -1,0 +1,57 @@
+<!-- PAGE 5: ALUR + L0 L1 -->
+<section class="page">
+  <h2><span class="tag">ALUR MAIN</span> Satu game, satu Triwulan, satu putaran</h2>
+  <svg viewBox="0 0 520 150" style="width:100%;margin-bottom:3mm" font-family="Inter">
+    <g font-size="10" font-weight="800">
+      <rect x="0" y="0" width="520" height="38" rx="8" fill="#1f2430"/>
+      <text x="14" y="23" fill="#ffd23f">1 GAME</text>
+      <g fill="#fff"><rect x="80" y="8" width="96" height="22" rx="5" fill="#33405e"/><text x="128" y="23" text-anchor="middle">Q1</text>
+      <rect x="186" y="8" width="96" height="22" rx="5" fill="#33405e"/><text x="234" y="23" text-anchor="middle">Q2</text>
+      <rect x="292" y="8" width="96" height="22" rx="5" fill="#7a3a3a"/><text x="340" y="23" text-anchor="middle">Q3 (tekanan)</text>
+      <rect x="398" y="8" width="112" height="22" rx="5" fill="#a23030"/><text x="454" y="23" text-anchor="middle">Q4 · RUPS</text></g>
+    </g>
+    <g font-size="9" font-weight="700">
+      <rect x="0" y="48" width="520" height="34" rx="8" fill="#eef4ff" stroke="#9dbcf5"/>
+      <text x="14" y="69" fill="#1d4fb8" font-weight="900">1 TRIWULAN</text>
+      <g fill="#1f2430"><rect x="94" y="55" width="80" height="20" rx="4" fill="#fff" stroke="#9dbcf5"/><text x="134" y="69" text-anchor="middle">Awal Triwulan</text>
+      <text x="183" y="69">→</text>
+      <rect x="194" y="55" width="200" height="20" rx="4" fill="#fff" stroke="#9dbcf5"/><text x="294" y="69" text-anchor="middle">5 putaran rapat (1 per pemain)</text>
+      <text x="403" y="69">→</text>
+      <rect x="414" y="55" width="96" height="20" rx="4" fill="#fff" stroke="#9dbcf5"/><text x="462" y="69" text-anchor="middle">Tutup Buku</text></g>
+    </g>
+    <g font-size="8.5" font-weight="700">
+      <rect x="0" y="92" width="520" height="56" rx="8" fill="#ecfbf1" stroke="#7fd6a0"/>
+      <text x="14" y="113" fill="#137a3d" font-weight="900">1 PUTARAN</text>
+      <g fill="#1f2430">
+      <rect x="14" y="120" width="76" height="22" rx="4" fill="#fff" stroke="#7fd6a0"/><text x="52" y="134" text-anchor="middle">0 Susun meja</text>
+      <rect x="98" y="120" width="76" height="22" rx="4" fill="#fff" stroke="#7fd6a0"/><text x="136" y="134" text-anchor="middle">1 Dadu & Situasi</text>
+      <rect x="182" y="120" width="76" height="22" rx="4" fill="#fff" stroke="#7fd6a0"/><text x="220" y="134" text-anchor="middle">2 Maju lapor</text>
+      <rect x="266" y="120" width="76" height="22" rx="4" fill="#fff" stroke="#7fd6a0"/><text x="304" y="134" text-anchor="middle">3 Buka Kelalaian</text>
+      <rect x="350" y="120" width="76" height="22" rx="4" fill="#fff" stroke="#7fd6a0"/><text x="388" y="134" text-anchor="middle">4 Nilai Meja</text>
+      <rect x="434" y="120" width="76" height="22" rx="4" fill="#fff" stroke="#7fd6a0"/><text x="472" y="134" text-anchor="middle">Penutup</text>
+      </g>
+      <path d="M110 103 L330 103" stroke="#7fd6a0" stroke-width="1.5" stroke-dasharray="3 3"/><text x="338" y="106" fill="#137a3d" font-size="7.5">lalu Pimpinan Rapat pindah ke kiri, ulangi</text>
+    </g>
+  </svg>
+
+  <div class="step"><div class="n">LANGKAH<b>0</b></div><div class="c">
+    <h3 style="margin-top:0">Susun meja kerja (semua bersamaan, sebelum dadu)</h3>
+    <p>Pilih dari jatahmu lalu pasang tertutup: <b>3 Kinerja di Baris Depan</b> dan <b>2 Aksi di Baris Belakang</b>. Sisanya tetap di tangan untuk mengisi slot yang kosong.</p>
+    <p class="small">Penting: Kinerja dan Aksi <b>hanya boleh dimainkan dari meja</b>, bukan langsung dari tangan. Tip: pasang tema yang beragam di Baris Depan.</p>
+  </div></div>
+
+  <div class="step"><div class="n">LANGKAH<b>1</b></div><div class="c">
+    <h3 style="margin-top:0">Pimpinan Rapat melempar dadu, lalu buka Situasi</h3>
+    <table>
+      <tr><th style="width:15%">Dadu</th><th style="width:22%">Hari</th><th>Yang terjadi</th></tr>
+      <tr><td><span class="die">1</span></td><td>Hari Merah</td><td>Semua <span class="pill neg">-1 KPI</span>, <span class="pill neg">Rep -2</span>, buka 2 Situasi.</td></tr>
+      <tr><td><span class="die">2</span></td><td>Hari Gajian</td><td>Bagikan Bonus: KPI 8–10 dapat <span class="pill bon">+2</span>, KPI 1–7 dapat <span class="pill bon">+1</span>. Pegang SP1/SP2? Potong 1. Lalu <b>lempar lagi</b>.</td></tr>
+      <tr><td><span class="die">3</span> <span class="die">4</span></td><td>Hari Biasa</td><td>Buka 1 Situasi.</td></tr>
+      <tr><td><span class="die">5</span></td><td>Hari Sibuk</td><td>Buka 2 Situasi sekaligus.</td></tr>
+      <tr><td><span class="die">6</span></td><td>Hari Cerah</td><td>Buka 1 Situasi. Semua kebal efek -KPI dari Situasi.</td></tr>
+    </table>
+    <p><b>Setelah Situasi terbuka:</b> jalankan dampaknya. Ingat, di Q3–Q4 tiap Situasi KRISIS menambah -1 Rep dan -1 KPI ke 1 pemain acak (pakai dadu nomor kursi). Kalau terbuka 2 Situasi, gabungkan semua temanya jadi Tema Fokus.</p>
+    <div class="box b small" style="margin:0"><b>Situasi diambil dari 6 kartu Triwulan ini</b> <span class="new">BARU</span>. Karena semua sudah melihat 6 kartu itu di awal Triwulan, kalian bisa merencanakan tema mana yang mungkin muncul.<br><b>SIT-020 Rapat Maraton</b> <span class="new">BARU</span>: Rep -1, dan pemain yang maju paling terakhir -1 KPI (kalau 2+ orang pegang [LEMBUR], Pimpinan Rapat memilih urutannya).</div>
+  </div></div>
+  <div class="foot"><span>Boedak Berdasi v0.3.6.1 — Alur main, Langkah 0–1</span><span>Hal. 5</span></div>
+</section>
