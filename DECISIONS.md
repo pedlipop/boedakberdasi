@@ -28,11 +28,11 @@ Hasil simulasi akhir (5P, 2000 game, semua aturan baru): tim kalah ~50%, Menang 
 
 | Folder | Isi |
 |---|---|
-| `rulebook-v0361/` | Draf buku panduan v0.3.6.1 (draf 1, 2, 2b, 2c, 2d, 2e — terbaru 2e), sumber HTML (`source-html/`, `source-html-d2/` + `build.py`), aset gambar (`art/`: scenes, icons, templates kartu & playmat, ref gaya v3.5, `gen.py` untuk Nano Banana) |
+| `rulebook-v0361/` | Draf buku panduan v0.3.6.1 (draf 1, 2, 2b, 2c, 2d, 2e, 2f — terbaru 2f), sumber HTML (`source-html/`, `source-html-d2/` + `build.py`), aset gambar (`art/`: scenes, icons, templates kartu & playmat, ref gaya v3.5, `gen.py` untuk Nano Banana) |
 | `simulation/` | Simulator balance Python (`bb_sim.py` untuk v3.5.3, `bb_sim_v0361.py` dengan semua aturan baru, flag `dept` untuk Departemen; pakai `PYTHONHASHSEED=0`) |
 | `originals-v3.5/` | PDF asli v3.5 / v3.5.3: buku panduan, playmat, set 180 kartu |
 | `docs/memory/` | Catatan memori proyek (ekspor markdown) |
 
 `art/gen.py` membaca kunci API dari variabel lingkungan `GEMINI_API_KEY`; tidak ada kunci yang disimpan di repo.
 
-Ukuran file besar: draf 2b ±21 MB, draf 2c ±13 MB, draf 2d ±13 MB, draf 2e ±13 MB, draf 2 ±11 MB (semua di bawah batas GitHub 100 MB, jadi tidak memakai Git LFS).
+Ukuran file besar: draf 2b ±21 MB, draf 2c ±13 MB, draf 2d ±13 MB, draf 2e ±13 MB, draf 2f ±13 MB, draf 2 ±11 MB (semua di bawah batas GitHub 100 MB, jadi tidak memakai Git LFS).

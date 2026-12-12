@@ -131,16 +131,49 @@ anat2 = f'''<h2><span class="tag">ANATOMI</span> Kartu lainnya</h2>
 </div>'''
 
 backs = '<h2><span class="tag">BELAKANG KARTU</span> Tiap dek punya warna sendiri</h2><div class="cardrow" style="justify-content:space-between;margin-bottom:2mm">' + ''.join(bback(k, ic or 'rep', nm) for k, ic, nm in KINDS) + '</div><p class="small">Warna belakang kartu sama dengan warna bingkai depannya, jadi dek Kelalaian yang tertutup tetap mudah dikenali.</p>'
+
+O = '#1f2430'
+def pawn(x, y, c, s=1.0):
+    return (f'<g transform="translate({x},{y}) scale({s})"><ellipse cx="0" cy="40" rx="17" ry="5" fill="#000" opacity=".12"/>'
+            f'<path d="M-15 38 Q-15 24 -7 18 Q-12 12 -12 4 A12 12 0 0 1 12 4 Q12 12 7 18 Q15 24 15 38 Z" fill="{c}" stroke="{O}" stroke-width="2.6" stroke-linejoin="round"/>'
+            f'<ellipse cx="-4" cy="0" rx="3.5" ry="5" fill="#fff" opacity=".55"/></g>')
+SVG_PION = ('<svg class="compsvg" viewBox="0 0 220 90">' + pawn(30, 30, '#2aa198', 1.1) + pawn(72, 30, '#f2b631', 1.1)
+            + ''.join(pawn(112 + i * 22, 38, c, .8) for i, c in enumerate(['#e0478f', '#4f7cff', '#ff8a3d', '#8e5bd6', '#3fb950']))
+            + f'<text x="30" y="88" text-anchor="middle" font-size="10" font-weight="800" fill="{O}">Rep</text><text x="72" y="88" text-anchor="middle" font-size="10" font-weight="800" fill="{O}">Kas</text><text x="156" y="88" text-anchor="middle" font-size="10" font-weight="800" fill="{O}">KPI (1 per pemain)</text></svg>')
+def coin(x, y, c='#e0478f'):
+    return (f'<g transform="translate({x},{y})"><ellipse cx="0" cy="6" rx="22" ry="8" fill="#000" opacity=".12"/><rect x="-22" y="-6" width="44" height="10" fill="{c}" stroke="{O}" stroke-width="2.4"/>'
+            f'<ellipse cx="0" cy="4" rx="22" ry="7" fill="{c}" stroke="{O}" stroke-width="2.4"/><ellipse cx="0" cy="-6" rx="22" ry="7" fill="#ff9cc9" stroke="{O}" stroke-width="2.4"/>'
+            f'<text x="0" y="-2.5" text-anchor="middle" font-size="9" font-weight="900" fill="{O}">B</text></g>')
+SVG_BONUS = ('<svg class="compsvg" viewBox="0 0 220 90">' + coin(55, 70) + coin(55, 58) + coin(55, 46) + coin(55, 34) + coin(55, 22)
+             + coin(120, 70) + coin(120, 58) + coin(178, 70)
+             + f'<text x="150" y="22" text-anchor="middle" font-size="10" font-weight="800" fill="{O}">maks. 5 per pemain</text></svg>')
+def letter(x, y, c, t, r):
+    return (f'<g transform="translate({x},{y}) rotate({r})"><rect x="-32" y="-22" width="64" height="44" rx="4" fill="#fff" stroke="{O}" stroke-width="2.6"/>'
+            f'<path d="M-32 -22 L0 4 L32 -22" fill="none" stroke="{O}" stroke-width="2.2"/><rect x="-20" y="4" width="40" height="15" rx="3" fill="{c}" stroke="{O}" stroke-width="2"/>'
+            f'<text x="0" y="15.5" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">{t}</text></g>')
+SVG_SP = '<svg class="compsvg" viewBox="0 0 220 90">' + letter(75, 46, '#ff8a3d', 'SP1', -8) + letter(150, 44, '#d93a3a', 'SP2', 7) + '</svg>'
+def pips(n, pts):
+    m = {1: [(0, 0)], 2: [(-1, -1), (1, 1)], 3: [(-1, -1), (0, 0), (1, 1)], 5: [(-1, -1), (1, -1), (0, 0), (-1, 1), (1, 1)]}
+    return ''.join(pts(a, b) for a, b in m[n])
+def die_svg():
+    top = '<polygon points="60,8 104,26 60,44 16,26" fill="#fff" stroke="#1f2430" stroke-width="2.6" stroke-linejoin="round"/>'
+    left = '<polygon points="16,26 60,44 60,92 16,74" fill="#f1f1f4" stroke="#1f2430" stroke-width="2.6" stroke-linejoin="round"/>'
+    right = '<polygon points="60,44 104,26 104,74 60,92" fill="#dcdde3" stroke="#1f2430" stroke-width="2.6" stroke-linejoin="round"/>'
+    t = pips(5, lambda a, b: f'<ellipse cx="{60 + (a - b) * 13}" cy="{26 + (a + b) * 5.5}" rx="4.2" ry="2.6" fill="#1f2430"/>')
+    l = pips(2, lambda a, b: f'<ellipse cx="{38 + a * 11}" cy="{59 + b * 13 + a * 4.5}" rx="3" ry="4" fill="#d93a3a"/>')
+    r = pips(3, lambda a, b: f'<ellipse cx="{82 + a * 11}" cy="{59 + b * 13 - a * 4.5}" rx="3" ry="4" fill="#1f2430"/>')
+    return f'<svg class="diesvg" viewBox="0 0 120 100">{top}{left}{right}{t}{l}{r}</svg>'
+
 tokens = f'''<h2 style="margin-top:4mm"><span class="tag">KEPING & DADU</span> Perlengkapan lain</h2>
 <div class="grid3">
- <div class="box"><b>Pion</b><p class="small" style="margin:1mm 0 0">Pion untuk Reputasi, Kas dan KPI.<br>{ico('rep')} Reputasi 0–15 (mulai 9)<br>{ico('kas')} Kas 0–5 (mulai 1)<br>{ico('kpi')} KPI tiap pemain 0–10 (mulai 5)</p></div>
- <div class="box p"><b>{ico('bonus')} Keping Bonus</b><p class="small" style="margin:1mm 0 0">Keping pribadi untuk menukar kartu, menyogok teman, atau menyogok bos. Mulai dengan 1. Maksimal 5 Bonus per pemain; kelebihannya hangus.</p></div>
- <div class="box r"><b>{ico('sp')} Penanda SP1/SP2</b><p class="small" style="margin:1mm 0 0">Nyawa cadangan di Q1–Q3 saat KPI 0 (KPI kembali ke 3, Gajian -1 Bonus). KPI 8–10 di akhir Triwulan hapus 1 SP.</p></div>
+ <div class="box">{SVG_PION}<b>Pion</b><p class="small" style="margin:1mm 0 0">Pion untuk Reputasi, Kas dan KPI.<br>{ico('rep')} Reputasi 0–15 (mulai 9)<br>{ico('kas')} Kas 0–5 (mulai 1)<br>{ico('kpi')} KPI tiap pemain 0–10 (mulai 5)</p></div>
+ <div class="box p">{SVG_BONUS}<b>{ico('bonus')} Keping Bonus</b><p class="small" style="margin:1mm 0 0">Keping pribadi untuk menukar kartu, menyogok teman, atau menyogok bos. Mulai dengan 1. Maksimal 5 Bonus per pemain; kelebihannya hangus.</p></div>
+ <div class="box r">{SVG_SP}<b>{ico('sp')} Penanda SP1/SP2</b><p class="small" style="margin:1mm 0 0">Nyawa cadangan di Q1–Q3 saat KPI 0 (KPI kembali ke 3, Gajian -1 Bonus). KPI 8–10 di akhir Triwulan hapus 1 SP.</p></div>
 </div>
-<div class="box"><b>🎲 1 dadu D6</b> · dilempar Pimpinan Rapat di Langkah 1:
+<div class="box" style="display:flex;gap:4mm;align-items:center">{die_svg()}<div style="flex:1"><b>🎲 1 dadu D6</b> · dilempar Pimpinan Rapat di Langkah 1:
  <div class="dicefaces" style="margin-top:2mm">
   <div><span class="die">1</span><br>Hari Merah</div><div><span class="die">2</span><br>Hari Gajian</div><div><span class="die">3</span><br>Hari Biasa</div><div><span class="die">4</span><br>Hari Biasa</div><div><span class="die">5</span><br>Hari Sibuk</div><div><span class="die">6</span><br>Hari Cerah</div>
-  <div class="small" style="text-align:left;font-weight:400;margin-left:3mm;flex:1">Efek tiap hari ada di tabel Langkah 1 (hal. @@p5@@). Dadu juga dipakai untuk undian nomor kursi 1–5.</div></div></div>'''
+  <div class="small" style="text-align:left;font-weight:400;margin-left:3mm;flex:1">Efek tiap hari ada di tabel Langkah 1 (hal. @@p5@@). Dadu juga dipakai untuk undian nomor kursi 1–5.</div></div></div></div>'''
 
 gallery = f'''<h2><span class="tag">DALAM GAMBAR</span> Satu putaran rapat</h2>
 <div class="gal">

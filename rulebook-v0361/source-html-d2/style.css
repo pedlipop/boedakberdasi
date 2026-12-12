@@ -149,3 +149,6 @@ tr.hl td { background:#fff8e1; font-weight:600; }
 .bb.dep { width:56mm; }
 .bb.dep .depfx { top:49%; height:42%; flex-direction:column; align-items:stretch; justify-content:center; gap:1.4cqw; text-align:left; font-size:4.1cqw; line-height:1.1; padding:0 2.5cqw; }
 .bb.dep .depfx b { display:inline-block; min-width:12cqw; }
+
+.compsvg { display:block; width:100%; height:24mm; margin:0 0 2mm; background:#f6f7fb; border-radius:2.5mm; }
+.diesvg { width:30mm; height:25mm; flex:0 0 auto; }
