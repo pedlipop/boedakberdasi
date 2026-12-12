@@ -126,7 +126,7 @@ anat2 = f'''<h2><span class="tag">ANATOMI</span> Kartu lainnya</h2>
  </div>
  <p class="small" style="margin:1.5mm 0 0">Hadiah ✔ dan hukuman ✘ tiap Memo ada di tabel Memo (hal. @@p8@@).</p></div>
 <div class="grid2">
- <div class="box"><div class="anat">{bb('departemen', 'DEPARTEMEN', 'DEP', 'Departemen', 'dep', fx='Kekuatan khusus per zona KPI', size='xs')}<div><b>⬛ Departemen</b> (6)<p class="small" style="margin:1mm 0 0">Kekuatan khusus per zona KPI. <b>Simpan dulu di game pertama</b>, pakai mulai game kedua.</p><p class="small" style="margin:0;color:#8a90a0">Gambar: contoh tata letak, bukan kartu asli.</p></div></div></div>
+ <div class="box"><div class="anat">{bb('departemen', 'DEPARTEMEN', 'DEP', 'Departemen', 'dep', fx='Kekuatan khusus per zona KPI', size='xs')}<div><b>⬛ Departemen</b> (6)<p class="small" style="margin:1mm 0 0">Kekuatan khusus per zona KPI. <b>Simpan dulu di game pertama</b>, pakai mulai game kedua (aturan di hal. @@p17@@).</p><p class="small" style="margin:0;color:#8a90a0">Gambar: contoh tata letak, bukan kartu asli.</p></div></div></div>
  <div class="box b"><b>🟦 Contekan Meja</b> (2)<p class="small" style="margin:1mm 0 0">Ringkasan aturan untuk ditaruh terbuka di meja (isinya sama dengan hal. @@p12@@).</p></div>
 </div>'''
 
@@ -161,7 +161,7 @@ CH = {1: ('Kenalan Dulu', 'Cerita singkat permainan, cara menang dan kalah, tiga
       2: ('Komponen', 'Isi kotak, arti ikon, anatomi setiap jenis kartu, playmat, keping, dan dadu, semua di satu tempat.', 'bab2-komponen.jpg'),
       3: ('Persiapan', 'Cara menyusun meja untuk 5 pemain dan apa yang dilakukan di awal setiap Triwulan.', 'persiapan-meja.jpg'),
       4: ('Cara Main', 'Urutan satu putaran rapat dari Langkah 0 sampai Penutup, lalu Tutup Buku dan akhir game.', 'langkah1.jpg'),
-      5: ('Contoh, Mode Pemula & Contekan', 'Contoh satu putaran penuh, Rapat Perdana untuk game pertama, kamus istilah, dan contekan meja.', 'contoh-putaran.jpg'),
+      5: ('Contoh, Mode Pemula & Contekan', 'Contoh satu putaran penuh, Rapat Perdana untuk game pertama, kamus istilah, aturan lanjutan Departemen, dan contekan meja.', 'contoh-putaran.jpg'),
       6: ('Guidebook Desainer', 'Catatan untuk pengembangan game ke depan. Pemain tidak perlu membaca bab ini.', 'bab6-desainer.jpg')}
 SECTIONS = {}  # chapter -> list of (title, key)
 def sec(ch, title, key): SECTIONS.setdefault(ch, []).append((title, key))
@@ -186,7 +186,7 @@ titles4 = {5: 'Alur main · Langkah 0–1', 6: 'Langkah 2 · Maju lapor', 7: 'La
 for n in range(5, 10):
     h = rd(n); page(f'p{n}', 4, inner(h), re.search(r'v0\.3\.6\.1 — ([^<]*)</span>', h).group(1), re.search(r'<section class="([^"]*)"', h).group(1)); sec(4, titles4[n], f'p{n}')
 chapter(5)
-for n, t in [(10, 'Contoh satu putaran'), (11, 'Rapat Perdana & kamus'), (12, 'Contekan meja')]:
+for n, t in [(10, 'Contoh satu putaran'), (11, 'Rapat Perdana & kamus'), (17, 'Aturan lanjutan: Departemen'), (12, 'Contekan meja')]:
     h = rd(n); page(f'p{n}', 5, inner(h), re.search(r'v0\.3\.6\.1 — ([^<]*)</span>', h).group(1), re.search(r'<section class="([^"]*)"', h).group(1)); sec(5, t, f'p{n}')
 chapter(6)
 for n, t in [(13, 'Pilar identitas & target'), (14, 'Tuas desain & alasan aturan'), (15, 'Kartu baru, simulator, belum diuji')]:

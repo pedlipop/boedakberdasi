@@ -20,7 +20,7 @@
 
   <h2><span class="tag">6</span> Simulator</h2>
   <div class="box small"><p>File: <b>simulation/bb_sim_v0361.py</b> di folder proyek. Jalankan dengan <code>PYTHONHASHSEED=0 python3 bb_sim_v0361.py 5 2000 mix</code> (5 pemain, 2.000 game, bot campuran).</p>
-  <p style="margin:0">Aturan v0.3.6.1 diaktifkan lewat <code>BBFLAGS=pool6,mull,belanja1,fatalC,filler,memoN,bcap5,memo_kompak,krisis_sp,tie_off</code> dan <code>KASCAP=5</code>. Ubah satu flag untuk menguji satu perubahan. Hasil yang dicatat: % Kalah Bersama, % Menang Penuh, % dipecat, Rapat Buntu per game.</p></div>
+  <p style="margin:0">Aturan v0.3.6.1 diaktifkan lewat <code>BBFLAGS=pool6,mull,belanja1,fatalC,filler,memoN,bcap5,memo_kompak,krisis_sp,tie_off</code> (tambah <code>,dept</code> untuk aturan lanjutan Departemen) dan <code>KASCAP=5</code>. Ubah satu flag untuk menguji satu perubahan. Hasil yang dicatat: % Kalah Bersama, % Menang Penuh, % dipecat, Rapat Buntu per game.</p></div>
 
   <h2><span class="tag">7</span> Yang belum diuji</h2>
   <table>
@@ -28,13 +28,15 @@
     <tr><td>Etika, Sogok Teman, negosiasi voting</td><td>Tidak bisa disimulasikan. Perlu playtest langsung.</td></tr>
     <tr><td>Waktu main</td><td>Voting Belanja dan Fatal menambah diskusi. Cek apakah masih 35–45 menit.</td></tr>
     <tr><td>4 dan 6 pemain</td><td>Semua perbaikan diukur untuk 5 pemain. Di v3.5.3, 4 pemain paling sulit (75% kalah) dan 6 pemain 61%.</td></tr>
-    <tr><td>Kartu Departemen</td><td>Belum disimulasikan dengan aturan baru.</td></tr>
+    <tr><td>Kartu Departemen</td><td>Sudah disimulasikan (Kalah Bersama 49,5%, flag <code>dept</code>). Kekuatan yang butuh keputusan pemain (intip, etika, slot tambahan) belum bisa diuji bot.</td></tr>
     <tr><td>Tafsiran bertanda <span class="cek">CEK</span></td><td>Perlu keputusan desainer (daftar di bawah).</td></tr>
   </table>
   <div class="box r small"><b>Daftar CEK di buku ini:</b>
     <ol style="margin:1mm 0 0"><li>Mulligan: kartu lama dibuang, ambil kartu baru sejumlah yang sama (hal. 4).</li>
     <li>Voting Fatal memakai cara voting Belanja: mayoritas pemain aktif, seri = Pimpinan Rapat (hal. 7).</li>
     <li>Memo berhasil tapi kartu tidak ikut pola: Memo tetap dilepas tanpa hadiah (hal. 8).</li>
-    <li>Pemegang SP2 yang dapat SP dari Krisis langsung dipecat (hal. 9).</li></ol></div>
+    <li>Pemegang SP2 yang dapat SP dari Krisis langsung dipecat (hal. 9).</li>
+    <li>Departemen: kekuatan yang hasilnya baru terlihat nanti diumumkan di giliranmu (hal. @@p17@@).</li>
+    <li>Departemen General Affairs Awasi: slot Depan ke-4 berlaku sampai Tutup Buku (hal. @@p17@@).</li></ol></div>
   <div class="foot"><span>Boedak Berdasi v0.3.6.1 — Guidebook Desainer</span><span>Hal. 15</span></div>
 </section>

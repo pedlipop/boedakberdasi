@@ -152,6 +152,8 @@ class Game:
         s.sit_deck = list(SIT.keys()); s.r.shuffle(s.sit_deck); s.sit_disc = []
         s.kel_deck = list(KEL.keys()); s.r.shuffle(s.kel_deck); s.kel_disc = []
         s.pry_deck = list(PRY.keys()); s.r.shuffle(s.pry_deck)
+        deps = ['HRD', 'FIN', 'OPS', 'LEGAL', 'MKT', 'GA']; s.r.shuffle(deps)
+        for i, p in enumerate(s.ps): p.dep = deps[i % 6]; p.dep_q = 0
         s.memo_supply = {m: (n if 'memoN' in FLAGS else 2) for m in MEMO_OF.values()}
         s.leader = s.r.randrange(n)
         s.gr = 0  # global round counter
@@ -279,6 +281,51 @@ class Game:
 
     def others(s, p):
         return [o for o in s.alive() if o is not p]
+
+    def dep_zone(s, p):
+        return 'K' if p.kpi <= 3 else ('A' if p.kpi <= 7 else 'M')
+
+    def dep_ok(s, p):
+        return 'dept' in FLAGS and p.alive and getattr(p, 'dep', None) and getattr(p, 'dep_q', 0) != s.q
+
+    def dep_use(s, p, tag):
+        p.dep_q = s.q; s.ev['dep_' + p.dep + '_' + tag] += 1
+
+    def dep_pre(s):
+        for p in s.alive():
+            if not s.dep_ok(p) or not p.hidden or s.dep_zone(p) != 'K': continue
+            if p.dep in ('HRD', 'LEGAL'):
+                s.kel_disc.append(p.hidden.pop()); s.dep_use(p, 'K')
+            elif p.dep == 'MKT':
+                o = s.top_opp(p)
+                if o: o.hidden.append(p.hidden.pop()); s.dep_use(p, 'K')
+
+    def dep_post(s, res):
+        for p in s.alive():
+            if not s.dep_ok(p): continue
+            z = s.dep_zone(p); d = p.dep
+            mine = [c for c, pp in s.row if pp is p]
+            if d == 'HRD' and z == 'M' and p.strat != 'coop':
+                o = s.top_opp(p)
+                if o: s.draw_kel(o); s.dep_use(p, z)
+            elif d == 'FIN' and z == 'K' and p.ha:
+                p.ha.pop(); s.add_b(p, 2); s.dep_use(p, z)
+            elif d == 'FIN' and z == 'A':
+                s.add_b(p, 1); s.dep_use(p, z)
+            elif d == 'FIN' and z == 'M' and 'finkas' in FLAGS:
+                s.add_kas(1, 'dep'); s.dep_use(p, z)
+            elif d == 'OPS' and z == 'K':
+                s.add_kpi(p, 2, 'dep'); s.add_rep(-1, 'dep'); s.dep_use(p, z)
+            elif d == 'OPS' and z == 'A' and p.ha and s.rep <= 10:
+                p.ha.pop(); s.add_rep(1, 'dep'); s.dep_use(p, z)
+            elif d == 'OPS' and z == 'M' and mine and mine[0].th == 'Ops':
+                s.add_kpi(p, 1, 'dep'); s.dep_use(p, z)
+            elif d == 'LEGAL' and z == 'A' and p.memo:
+                s.drop_memo(p); s.dep_use(p, z)
+            elif d == 'MKT' and z == 'M' and res in ('kompak', 'super'):
+                s.add_kpi(p, 1, 'dep'); s.dep_use(p, z)
+            elif d == 'GA' and z == 'M':
+                s.add_b(p, 1); s.add_rep(1, 'dep'); s.dep_use(p, z)
 
     def top_opp(s, p):
         o = s.others(p)
@@ -462,7 +509,7 @@ class Game:
             if d != 2: break
             for p in s.alive():
                 g = 2 if p.kpi >= 8 else 1
-                if p.sp: g -= 1
+                if p.sp and 'nogajisp' not in FLAGS: g -= 1
                 s.add_b(p, g)
         s.cerah = (d == 6)
         if d == 1:
@@ -504,6 +551,7 @@ class Game:
             s.turn(nxt)
         if s.over: return
         # ---- L3 reveal
+        s.dep_pre()
         s.reveal()
         s.check_krisis('L3')
         if s.over: return
@@ -532,6 +580,7 @@ class Game:
         elif res == 'buntu':
             if s.proj_done_this_round: s.ev['buntu_cancelled'] += 1
             else: s.add_rep(-2, 'buntu'); s.add_kas(-1, 'buntu')
+        s.dep_post(res)
         s.check_krisis('L4')
         if s.over: return
         # ---- Penutup: belanja
@@ -908,7 +957,7 @@ class Game:
                 if p.kpi >= 8 and p.sp > 0: p.sp -= 1; s.ev['sp_cleared'] += 1
             if s.q == 3:
                 for p in s.alive():
-                    if p.sp >= 2: s.fire(p, 'SP2_end_Q3')
+                    if p.sp >= 2 and 'nosp2q3' not in FLAGS: s.fire(p, 'SP2_end_Q3')
 
     def finish(s):
         res = {'n': s.n}
@@ -923,7 +972,7 @@ class Game:
             else:
                 if s.rep < 13:
                     for p in s.alive():
-                        if p.kpi <= 3: s.fire(p, 'final_eval')
+                        if p.kpi <= 3 and 'noeval' not in FLAGS: s.fire(p, 'final_eval')
                 s.result = 'ok'
         res['result'] = s.result
         res['rep'] = s.rep
@@ -935,7 +984,7 @@ class Game:
         for p in s.ps:
             o = {'seat': p.seat, 'strat': p.strat, 'kpi': p.kpi, 'sp': p.sp, 'alive': p.alive,
                  'cause': p.out_cause, 'out_q': p.out_q, 'k': p.played_k, 'a': p.played_a,
-                 'th': dict(p.th_count), 'kel': p.kel_drawn, 'b': p.b, 'sela_hits': p.sela_hits, 'sogok_win': p.sogok_win}
+                 'th': dict(p.th_count), 'kel': p.kel_drawn, 'b': p.b, 'sela_hits': p.sela_hits, 'sogok_win': p.sogok_win, 'dep': getattr(p, 'dep', None)}
             if s.result != 'ok' or not p.alive: o['outcome'] = 'lose'
             elif p.kpi >= 8 and s.rep >= 10: o['outcome'] = 'full'
             elif 4 <= p.kpi <= 7 or (4 <= s.rep <= 9 and p.kpi >= 4): o['outcome'] = 'partial'
