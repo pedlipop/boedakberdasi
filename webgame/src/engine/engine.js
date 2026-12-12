@@ -228,7 +228,7 @@ export class Game {
   *startQuarter() {
     const q = this.q;
     this.say(`═══ Awal Triwulan Q${q} ═══`, 'head');
-    this.belanjaUsed = false; this.projDone = false;
+    this.belanjaUsed = false; this.belanjaBought = null; this.projDone = false;
     this.proj = this.pryDeck.pop() || null;
     if (this.proj) this.say(`Target Proyek: ${this.proj.name} (${this.proj.seq.map((t) => TH_ICON[t]).join(' → ')}).`);
     this.poolAll = [];
@@ -1018,7 +1018,7 @@ export class Game {
     this.say(`💰 ${prop.name} mengusulkan Belanja ${card.name} (${card.cost} Kas).`);
     const ok = yield* this.vote('belanja:' + card.id, `Setuju Belanja ${card.name} (${card.cost} Kas)?`, prop);
     if (!ok) return;
-    this.kas -= card.cost; this.belanjaUsed = true; this.bump('buy_' + card.cost);
+    this.kas -= card.cost; this.belanjaUsed = true; this.belanjaBought = card.id; this.bump('buy_' + card.cost);
     this.say(`💰 Belanja ${card.name}: Kas -${card.cost} → ${this.kas}.`, 'good');
     if (card.cost === 5) this.addRep(this.flags.darurat4 ? 4 : 3, card.name);
     else if (card.cost === 4) { for (const p of this.alive()) this.addKpi(p, 1, card.name); this.addRep(1, card.name); }

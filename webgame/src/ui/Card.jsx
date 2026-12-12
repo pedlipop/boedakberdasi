@@ -89,3 +89,71 @@ export function Card({ c, size = 'sm', onClick, selected, dim, title }) {
 export function ThemeChip({ th }) {
   return <span className={`chip th-${th}`}>{TH_ICON[th]} {TH_NAME[th]}</span>;
 }
+
+// ---------- digital compact card (board view) + Card Inspector ----------
+const KIND_COLOR = { kinerja: 'var(--navy)', aksi: 'var(--mag)', situasi: 'var(--coral)', kelalaian: '#6b3fa0', proyek: 'var(--teal-d)', belanja: 'var(--mus)', memo: 'var(--mus)', departemen: 'var(--navy)' };
+const listeners = new Set();
+let inspState = null;
+export function setInspector(s) { inspState = s; listeners.forEach((f) => f(s)); }
+export function useInspector() {
+  const [s, set] = React.useState(inspState);
+  React.useEffect(() => { listeners.add(set); return () => listeners.delete(set); }, []);
+  return s;
+}
+let hoverTimer = null;
+const insProps = (c) => ({
+  onMouseEnter: (e) => { const x = e.clientX, y = e.clientY; clearTimeout(hoverTimer); hoverTimer = setTimeout(() => { if (!inspState || !inspState.pinned) setInspector({ c, x, y }); }, 260); },
+  onMouseLeave: () => { clearTimeout(hoverTimer); if (inspState && !inspState.pinned) setInspector(null); },
+  onContextMenu: (e) => { e.preventDefault(); clearTimeout(hoverTimer); setInspector({ c, x: e.clientX, y: e.clientY, pinned: true }); },
+});
+
+export function MiniCard({ c, onClick, act, sel, dim, faceDown, small, badge }) {
+  const kind = kindOf(c);
+  if (faceDown) return <div className={`mc back ${small ? 'chipc' : ''}`} style={{ '--kc': KIND_COLOR[kind] }}><img src={icon(KIND_ICON[kind])} alt="" /><span>{KIND_NAME[kind]}</span></div>;
+  const th = typeof c.th === 'string' ? c.th : null;
+  const col = th ? `var(--${th})` : kind === 'situasi' ? (c.krisis ? 'var(--coral)' : 'var(--green)') : KIND_COLOR[kind];
+  let title = c.name || c.title || '', top = KIND_NAME[kind], pills = null, foot = '', body = '';
+  if (kind === 'kinerja') { top = `${TH_ICON[th]} ${c.kind}`; pills = [[sgn(c.kpi), 'KPI', cls(c.kpi)], [sgn(c.rep), 'Rep', cls(c.rep)]]; body = c.text; }
+  else if (kind === 'aksi') { top = `${TH_ICON[th]} AKSI`; foot = c.label; body = c.text; }
+  else if (kind === 'situasi') { top = `${c.krisis ? 'KRISIS' : 'PELUANG'} ${c.th.map((t) => TH_ICON[t]).join('')}`; body = c.nums || c.text; }
+  else if (kind === 'kelalaian') { top = `${TH_ICON[th]} ${c.cat}`; foot = c.ling ? '⏳ s.d. putaran depan' : '⚡ Langsung'; }
+  else if (kind === 'proyek') { top = 'PROYEK'; body = c.seq.map((t) => TH_ICON[t]).join(' → '); }
+  else if (kind === 'memo') { title = MEMO_NAME[c.key]; top = `${TH_ICON[th]} MEMO`; body = c.rule; }
+  else if (kind === 'departemen') { top = 'DEPARTEMEN'; body = '1× per Triwulan'; }
+  else if (kind === 'belanja') { top = `${c.cost} KAS`; body = c.text; }
+  if (small) {
+    return (
+      <button type="button" className={`mc chipc ${act ? 'act' : ''} ${sel ? 'sel' : ''} ${dim ? 'dim' : ''}`} style={{ '--kc': col }} onClick={onClick} {...insProps(c)} aria-label={title}>
+        <i className="rb" />{th ? TH_ICON[th] : ''} <b>{title}</b>
+      </button>
+    );
+  }
+  const Tag = onClick ? 'button' : 'div';
+  return (
+    <Tag type={onClick ? 'button' : undefined} className={`mc ${act ? 'act' : ''} ${sel ? 'sel' : ''} ${dim ? 'dim' : ''}`} style={{ '--kc': col }} onClick={onClick} {...insProps(c)} aria-label={onClick ? title : undefined}>
+      <span className="rb">{top}</span>
+      <b className="tt">{title}</b>
+      {pills ? <span className="pl">{pills.map(([n, k, cl]) => <span key={k} className={cl}>{n}<small>{k}</small></span>)}</span> : body ? <span className="bd">{body}</span> : null}
+      {foot && <span className="ft">{foot}</span>}
+      {badge && <span className="bdg">{badge}</span>}
+    </Tag>
+  );
+}
+
+export function Inspector() {
+  const s = useInspector();
+  if (!s) return null;
+  const W = 240, H = 330;
+  const left = Math.min(Math.max(8, s.x + 18), window.innerWidth - W - 12);
+  const top = Math.min(Math.max(8, s.y - 60), window.innerHeight - H - 12);
+  const c = s.c, kind = kindOf(c);
+  const extra = kind === 'memo' ? `${c.rule}. Berhasil: ${c.ok}. Gagal: ${c.fail}.` : kind === 'departemen' ? '' : c.text;
+  return (
+    <div className={`insp ${s.pinned ? 'pin' : ''}`} style={{ left, top }} role="dialog" aria-label={`Detail ${c.name || ''}`}>
+      {s.pinned && <button className="x" onClick={() => setInspector(null)} aria-label="Tutup">×</button>}
+      <Card c={c} size="ins" />
+      {extra && <p>{extra}</p>}
+      {!s.pinned && <p className="small">Klik kanan untuk menahan jendela ini.</p>}
+    </div>
+  );
+}
