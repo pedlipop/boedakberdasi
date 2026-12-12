@@ -1,0 +1,63 @@
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: Inter, "Noto Color Emoji", sans-serif; color:#1f2430; font-size:9.6pt; line-height:1.42; }
+.page { width:210mm; height:297mm; padding:13mm 13mm 14mm; position:relative; page-break-after:always; overflow:hidden; background:#fff; }
+.page:last-child { page-break-after:auto; }
+.foot { position:absolute; bottom:6mm; left:13mm; right:13mm; font-size:7.5pt; color:#8a90a0; display:flex; justify-content:space-between; border-top:1px solid #e3e6ee; padding-top:2mm; }
+h1 { font-family:"Inter Display",Inter; font-weight:900; font-size:30pt; margin:0; letter-spacing:-.5px; }
+h2 { font-family:"Inter Display",Inter; font-weight:800; font-size:15pt; margin:0 0 3mm; display:flex; align-items:center; gap:3mm; }
+h2 .tag { background:#1f2430; color:#ffd23f; font-size:8pt; padding:1.2mm 3mm; border-radius:99px; letter-spacing:.5px; }
+h3 { font-size:10.5pt; margin:3.5mm 0 1.5mm; font-weight:800; }
+p { margin:0 0 2mm; }
+ul,ol { margin:0 0 2mm; padding-left:5mm; } li { margin-bottom:.8mm; }
+.box { border:1.5px solid #e3e6ee; border-radius:3mm; padding:3mm 3.5mm; margin-bottom:3mm; background:#fafbfd; }
+.box.y { background:#fff8e1; border-color:#f3cf5b; } .box.g { background:#ecfbf1; border-color:#7fd6a0; }
+.box.r { background:#fff0f0; border-color:#f2a3a3; } .box.b { background:#eef4ff; border-color:#9dbcf5; }
+.box.p { background:#f6efff; border-color:#c7a6f2; } .box.dark { background:#1f2430; color:#fff; border-color:#1f2430; }
+.box h3:first-child { margin-top:0; }
+.grid2 { display:grid; grid-template-columns:1fr 1fr; gap:3mm; } .grid3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:3mm; }
+.grid4 { display:grid; grid-template-columns:repeat(4,1fr); gap:2.5mm; }
+table { width:100%; border-collapse:collapse; margin-bottom:3mm; font-size:8.8pt; }
+th { background:#1f2430; color:#fff; text-align:left; padding:1.6mm 2mm; font-weight:700; }
+td { border-bottom:1px solid #e3e6ee; padding:1.5mm 2mm; vertical-align:top; }
+tr.hl td { background:#fff8e1; font-weight:600; }
+.pill { display:inline-block; border-radius:99px; padding:0 2mm; font-weight:700; font-size:8.3pt; border:1px solid; white-space:nowrap; }
+.kpi { background:#e7f8ee; color:#137a3d; border-color:#7fd6a0; } .rep { background:#e9f0ff; color:#1d4fb8; border-color:#9dbcf5; }
+.kas { background:#fff4d6; color:#8a5a00; border-color:#f3cf5b; } .bon { background:#fdeaf5; color:#a3216b; border-color:#f0a6cf; }
+.neg { background:#ffe9e9; color:#b42318; border-color:#f2a3a3; }
+.new { display:inline-block; background:#ff5a36; color:#fff; font-size:6.8pt; font-weight:800; padding:.2mm 1.6mm; border-radius:1mm; vertical-align:middle; letter-spacing:.3px; }
+.cek { display:inline-block; background:#7c3aed; color:#fff; font-size:6.8pt; font-weight:800; padding:.2mm 1.6mm; border-radius:1mm; vertical-align:middle; }
+.t-dok{color:#2457c5}.t-ops{color:#c25a00}.t-keu{color:#0b8a5f}.t-pol{color:#7b2fc4}
+.step { display:flex; gap:3mm; margin-bottom:3mm; }
+.step .n { flex:0 0 13mm; height:13mm; border-radius:3mm; background:#1f2430; color:#ffd23f; font-weight:900; font-size:8pt; display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1; }
+.step .n b { font-size:16pt; }
+.step .c { flex:1; }
+.small { font-size:8.2pt; color:#4a5060; }
+/* mini cards */
+.card { width:30mm; height:30mm; border-radius:2mm; border:1.5px solid #9ad7ae; background:#f2fbf5; padding:1.5mm; font-size:6.4pt; display:flex; flex-direction:column; position:relative; flex:0 0 auto; }
+.card .hd { display:flex; justify-content:space-between; font-weight:800; font-size:5.6pt; color:#fff; background:#1e8a4c; margin:-1.5mm -1.5mm 1mm; padding:.8mm 1.5mm; border-radius:1.6mm 1.6mm 0 0; }
+.card .ti { font-weight:800; font-size:7.4pt; margin:1mm 0; line-height:1.1; }
+.card .ft { margin-top:auto; font-size:5.2pt; color:#667; display:flex; justify-content:space-between; }
+.card.aksi { border-color:#f0a6cf; background:#fff3fa; } .card.aksi .hd { background:#c2367f; }
+.card.sit { border-color:#f3cf5b; background:#fffaea; } .card.sit .hd { background:#c79100; }
+.card.kel { border-color:#f2a3a3; background:#fff3f3; } .card.kel .hd { background:#c03030; }
+.card.pry { border-color:#7fd3cf; background:#effbfa; } .card.pry .hd { background:#13827c; }
+.card.back { background:repeating-linear-gradient(45deg,#2c3242,#2c3242 2mm,#353c4f 2mm,#353c4f 4mm); border-color:#1f2430; color:#ffd23f; align-items:center; justify-content:center; font-weight:900; font-size:8pt; }
+.card.sm { width:20mm; height:20mm; font-size:5pt; } .card.sm .ti{font-size:6pt}
+.row { display:flex; gap:2mm; align-items:center; flex-wrap:wrap; }
+.slot { border:1.5px dashed #b6bccb; border-radius:2mm; display:flex; align-items:center; justify-content:center; text-align:center; color:#8a90a0; font-size:6.5pt; font-weight:700; }
+.arrow { font-size:14pt; color:#8a90a0; font-weight:900; }
+.die { display:inline-flex; width:9mm; height:9mm; border:1.5px solid #1f2430; border-radius:2mm; align-items:center; justify-content:center; font-weight:900; font-size:12pt; background:#fff; }
+.cover { background:linear-gradient(160deg,#1f2430 0%,#2d3550 60%,#3a2f5c 100%); color:#fff; }
+.cover .foot { color:#aab; border-color:#444b60; }
+.badge { display:inline-block; background:#ffd23f; color:#1f2430; font-weight:900; padding:1.5mm 4mm; border-radius:99px; font-size:9pt; }
+.stat { background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.18); border-radius:3mm; padding:2.5mm 3mm; }
+.stat small { display:block; color:#ffd23f; font-weight:800; font-size:7pt; letter-spacing:.5px; }
+.stat b { font-size:11pt; }
+.track { display:flex; gap:.8mm; } .track span { flex:1; text-align:center; font-weight:800; font-size:7pt; padding:1mm 0; border-radius:1mm; }
+.divider { background:#1f2430; color:#fff; display:flex; flex-direction:column; justify-content:center; padding:30mm 20mm; }
+.guide h2 .tag { background:#7c3aed; color:#fff; }
+.guide .box.dk { background:#f6efff; border-color:#c7a6f2; }
+.box.dark .small, .box.dark li { color:#e7e9f2; }
+.step .n { font-size:6pt; letter-spacing:.2px; }
+.tight td{padding:1.1mm 2mm} .tight .box{margin-bottom:2.2mm} .tight h2{margin-bottom:2mm}

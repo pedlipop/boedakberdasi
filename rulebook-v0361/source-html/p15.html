@@ -1,0 +1,40 @@
+<!-- GUIDEBOOK 3 -->
+<section class="page guide">
+  <h2><span class="tag">5</span> Cara menambah atau mengubah kartu</h2>
+  <div class="grid2">
+    <div class="box dk"><h3>Checklist kartu baru</h3><ol class="small">
+      <li><b>Tema seimbang.</b> Tiap tema punya 15 Kinerja dan 9 Aksi dengan statistik setara. Kalau menambah di satu tema, tambahkan juga di tiga tema lain.</li>
+      <li><b>Egois vs Korban.</b> Jumlah KPI + Rep di kartu Kinerja biasanya kecil (+3/-2, +1/+1). Kartu yang memberi keduanya besar akan merusak dilema.</li>
+      <li><b>Teks minimal.</b> Bisa dibaca dalam 1 detik. Satu efek per kartu.</li>
+      <li><b>Waktu main jelas.</b> Aksi harus punya label kapan dimainkan (JAGA, SERANG, TRIK, MEMO, OMZET, SELA, Setelah [Tema], Potong Antrean).</li>
+      <li><b>Cek combo.</b> Gabungkan dengan "Abaikan Aksi & Kelalaian", Dana Taktis, dan Tim Humas. Pastikan tidak ada cara bebas risiko yang berulang.</li>
+      <li><b>Cek batas.</b> Kas maks. 5, Bonus maks. 5, Memo maks. 1 per pemain.</li>
+      <li><b>Uji di simulator</b>, lalu playtest minimal 3 game.</li></ol></div>
+    <div class="box"><h3>Aturan emas perubahan</h3><ul class="small">
+      <li>Ubah <b>satu hal</b> per versi, ukur, baru lanjut.</li>
+      <li>Kalau ada kartu yang terus jadi masalah, pilih: ubah aturannya atau buang kartunya, demi konsistensi.</li>
+      <li>Setiap aturan baru harus menjawab "masalah apa yang diselesaikan?". Tulis di tabel bagian 4.</li>
+      <li>Nomor versi: v0.3.6.1 → naikkan angka terakhir untuk perbaikan kecil, angka ketiga untuk perubahan aturan.</li>
+      <li>Cetak ulang kartu, playmat, dan buku sekaligus supaya istilah selalu sama.</li></ul></div>
+  </div>
+
+  <h2><span class="tag">6</span> Simulator</h2>
+  <div class="box small"><p>File: <b>simulation/bb_sim_v0361.py</b> di folder proyek. Jalankan dengan <code>PYTHONHASHSEED=0 python3 bb_sim_v0361.py 5 2000 mix</code> (5 pemain, 2.000 game, bot campuran).</p>
+  <p style="margin:0">Aturan v0.3.6.1 diaktifkan lewat <code>BBFLAGS=pool6,mull,belanja1,fatalC,filler,memoN,bcap5,memo_kompak,krisis_sp,tie_off</code> dan <code>KASCAP=5</code>. Ubah satu flag untuk menguji satu perubahan. Hasil yang dicatat: % Kalah Bersama, % Menang Penuh, % dipecat, Rapat Buntu per game.</p></div>
+
+  <h2><span class="tag">7</span> Yang belum diuji</h2>
+  <table>
+    <tr><th style="width:32%">Hal</th><th>Kenapa perlu dicek</th></tr>
+    <tr><td>Etika, Sogok Teman, negosiasi voting</td><td>Tidak bisa disimulasikan. Perlu playtest langsung.</td></tr>
+    <tr><td>Waktu main</td><td>Voting Belanja dan Fatal menambah diskusi. Cek apakah masih 35–45 menit.</td></tr>
+    <tr><td>4 dan 6 pemain</td><td>Semua perbaikan diukur untuk 5 pemain. Di v3.5.3, 4 pemain paling sulit (75% kalah) dan 6 pemain 61%.</td></tr>
+    <tr><td>Kartu Departemen</td><td>Belum disimulasikan dengan aturan baru.</td></tr>
+    <tr><td>Tafsiran bertanda <span class="cek">CEK</span></td><td>Perlu keputusan desainer (daftar di bawah).</td></tr>
+  </table>
+  <div class="box r small"><b>Daftar CEK di buku ini:</b>
+    <ol style="margin:1mm 0 0"><li>Mulligan: kartu lama dibuang, ambil kartu baru sejumlah yang sama (hal. 4).</li>
+    <li>Voting Fatal memakai cara voting Belanja: mayoritas pemain aktif, seri = Pimpinan Rapat (hal. 7).</li>
+    <li>Memo berhasil tapi kartu tidak ikut pola: Memo tetap dilepas tanpa hadiah (hal. 8).</li>
+    <li>Pemegang SP2 yang dapat SP dari Krisis langsung dipecat (hal. 9).</li></ol></div>
+  <div class="foot"><span>Boedak Berdasi v0.3.6.1 — Guidebook Desainer</span><span>Hal. 15</span></div>
+</section>
