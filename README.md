@@ -56,7 +56,7 @@ Aturan lengkap ada di buku panduan. README ini hanya gambaran singkat.
 
 | File | Keterangan |
 |---|---|
-| [Buku Panduan v0.3.6.1 (draf 2d)](rulebook-v0361/Boedak%20Berdasi%20v0.3.6.1%20%E2%80%94%20Buku%20Panduan%20%28draf%202d%29.pdf) | Draf terbaru: bab, daftar isi, anatomi komponen, aturan lanjutan Departemen, guidebook desainer, lampiran playmat dan kartu v3.5 |
+| [Buku Panduan v0.3.6.1 (draf 2e)](rulebook-v0361/Boedak%20Berdasi%20v0.3.6.1%20%E2%80%94%20Buku%20Panduan%20%28draf%202e%29.pdf) | Draf terbaru: bab, daftar isi, anatomi komponen, kartu Departemen di Persiapan, guidebook desainer, lampiran playmat dan kartu v3.5 |
 | [Buku Panduan v0.3.6.1 (draf 1)](rulebook-v0361/Boedak%20Berdasi%20v0.3.6.1%20%E2%80%94%20Buku%20Panduan%20%28draf%201%29.pdf) | Draf teks pertama, tanpa ilustrasi baru |
 | [Buku Panduan v3.5.3](originals-v3.5/Boedak%20Berdasi%20v0.3.5%20%E2%80%94%20Buku%20Panduan.pdf) | Versi sebelumnya (dasar perubahan) |
 | [Buku Panduan Bergambar v3.5](originals-v3.5/Boedak%20Berdasi%20v3.5%20%E2%80%94%20Buku%20Panduan%20Bergambar%20%288%20hal%29.pdf) · [Playmat v3.5](originals-v3.5/Boedak%20Berdasi%20v3.5%20%E2%80%94%20Playmat%20A4%20%282%20hal%29.pdf) · [180 Kartu v3.5](originals-v3.5/Boedak%20Berdasi%20v3.5%20%E2%80%94%20Full%20Set%20180%20Kartu%20%2815%20hal%29.pdf) | File asli v3.5 |

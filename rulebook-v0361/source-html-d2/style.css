@@ -144,3 +144,8 @@ tr.hl td { background:#fff8e1; font-weight:600; }
 .bb .ttl2 span { font-weight:900; font-size:7cqw; line-height:1.05; color:#1f2430; padding:0 2cqw; }
 .bb .fx { left:13.6%; width:72.6%; top:68.4%; height:12.8%; background:#fff; border:.55cqw solid #2a2f45; border-radius:2.6cqw; font-size:4.6cqw; padding:0 2cqw; z-index:2; }
 .bb .fx.tall { height:20.5%; }
+
+.depgrid { display:grid; grid-template-columns:repeat(3, 56mm); justify-content:space-between; row-gap:4mm; margin:3mm 0 1mm; }
+.bb.dep { width:56mm; }
+.bb.dep .depfx { top:49%; height:42%; flex-direction:column; align-items:stretch; justify-content:center; gap:1.4cqw; text-align:left; font-size:4.1cqw; line-height:1.1; padding:0 2.5cqw; }
+.bb.dep .depfx b { display:inline-block; min-width:12cqw; }

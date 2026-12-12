@@ -126,7 +126,7 @@ anat2 = f'''<h2><span class="tag">ANATOMI</span> Kartu lainnya</h2>
  </div>
  <p class="small" style="margin:1.5mm 0 0">Hadiah ✔ dan hukuman ✘ tiap Memo ada di tabel Memo (hal. @@p8@@).</p></div>
 <div class="grid2">
- <div class="box"><div class="anat">{bb('departemen', 'DEPARTEMEN', 'DEP', 'Departemen', 'dep', fx='Kekuatan khusus per zona KPI', size='xs')}<div><b>⬛ Departemen</b> (6)<p class="small" style="margin:1mm 0 0">Kekuatan khusus per zona KPI. <b>Simpan dulu di game pertama</b>, pakai mulai game kedua (aturan di hal. @@p17@@).</p><p class="small" style="margin:0;color:#8a90a0">Gambar: contoh tata letak, bukan kartu asli.</p></div></div></div>
+ <div class="box"><div class="anat">{bb('departemen', 'DEPARTEMEN', 'DEP', 'Departemen', 'dep', fx='Kekuatan khusus per zona KPI', size='xs')}<div><b>⬛ Departemen</b> (6)<p class="small" style="margin:1mm 0 0">Kekuatan khusus per zona KPI. <b>Simpan dulu di game pertama</b>, dibagikan sebelum main mulai game kedua (hal. @@p17@@).</p><p class="small" style="margin:0;color:#8a90a0">Gambar: contoh tata letak, bukan kartu asli.</p></div></div></div>
  <div class="box b"><b>🟦 Contekan Meja</b> (2)<p class="small" style="margin:1mm 0 0">Ringkasan aturan untuk ditaruh terbuka di meja (isinya sama dengan hal. @@p12@@).</p></div>
 </div>'''
 
@@ -159,9 +159,9 @@ def page(key, ch, html, label, cls='page'): pages.append(dict(key=key, ch=ch, ht
 
 CH = {1: ('Kenalan Dulu', 'Cerita singkat permainan, cara menang dan kalah, tiga angka yang harus dijaga, dan empat tema pekerjaan.', 'bab1-kenalan.jpg'),
       2: ('Komponen', 'Isi kotak, arti ikon, anatomi setiap jenis kartu, playmat, keping, dan dadu, semua di satu tempat.', 'bab2-komponen.jpg'),
-      3: ('Persiapan', 'Cara menyusun meja untuk 5 pemain dan apa yang dilakukan di awal setiap Triwulan.', 'persiapan-meja.jpg'),
+      3: ('Persiapan', 'Cara menyusun meja untuk 5 pemain, membagikan kartu Departemen, dan apa yang dilakukan di awal setiap Triwulan.', 'persiapan-meja.jpg'),
       4: ('Cara Main', 'Urutan satu putaran rapat dari Langkah 0 sampai Penutup, lalu Tutup Buku dan akhir game.', 'langkah1.jpg'),
-      5: ('Contoh, Mode Pemula & Contekan', 'Contoh satu putaran penuh, Rapat Perdana untuk game pertama, kamus istilah, aturan lanjutan Departemen, dan contekan meja.', 'contoh-putaran.jpg'),
+      5: ('Contoh, Mode Pemula & Contekan', 'Contoh satu putaran penuh, Rapat Perdana untuk game pertama, kamus istilah, dan contekan meja.', 'contoh-putaran.jpg'),
       6: ('Guidebook Desainer', 'Catatan untuk pengembangan game ke depan. Pemain tidak perlu membaca bab ini.', 'bab6-desainer.jpg')}
 SECTIONS = {}  # chapter -> list of (title, key)
 def sec(ch, title, key): SECTIONS.setdefault(ch, []).append((title, key))
@@ -180,13 +180,27 @@ page('k3', 2, anat2, 'Anatomi kartu lainnya'); sec(2, 'Proyek, Belanja, Memo, De
 page('k4', 2, '<h2><span class="tag">PLAYMAT</span> Papan tengah & alas meja kerja</h2>' + playmat + tokens, 'Playmat, keping & dadu'); sec(2, 'Playmat', 'k4'); sec(2, 'Keping & dadu', 'k4')
 chapter(3)
 page('p4', 3, f'<h2><span class="tag">PERSIAPAN</span> Susunan meja untuk 5 pemain</h2><img class="sceneimg" style="margin-bottom:3mm" src="{S}persiapan-meja.jpg"><p class="small">Bagian-bagian papan dan alas meja dijelaskan di Bab 2 (hal. @@k4@@).</p>' + persiapan, 'Persiapan'); sec(3, 'Susunan meja & jatah kartu', 'p4'); sec(3, 'Persiapan awal & awal Triwulan', 'p4')
+DEPS = [('DEP-001', 'HRD · SDM', 'Batalkan 1 Kelalaian tertutupmu, atau bebas 1 hukuman etika', 'Intip 1 Kinerja di baris depan lawan', '1 lawan ambil 1 Kelalaian tertutup'),
+        ('DEP-002', 'FINANCE · Keuangan', 'Buang 1 Aksi dari tangan → +2 Bonus', 'Diskon 1 Bonus untuk penukaran putaran ini', 'Kunci Bonus 1 lawan selama 1 putaran'),
+        ('DEP-003', 'OPERASIONAL · Lapangan', '+2 KPI pribadi, tapi Rep -1', 'Buang 1 Aksi dari tangan → +1 Rep', '+1 KPI saat setor kartu #Operasional'),
+        ('DEP-004', 'LEGAL / IT · Sistem', 'Lepas Memo-mu, atau buang 1 Kelalaian ⏳-mu', 'Lepas 1 Memo di meja mana pun', 'Abaikan Aksi lawan putaran ini'),
+        ('DEP-005', 'MARKETING / PR · Humas', 'Oper 1 Kelalaian (tertutup / ⏳) ke lawan', 'Maju sekarang (potong antrean)', '+1 KPI kalau rapat Kompak atau Super Kompak'),
+        ('DEP-006', 'GENERAL AFFAIRS · Umum', 'Ambil 1 Aksi dari Kartu Terpakai', '+1 slot Depan di Meja Kerja', 'Langsung +1 Bonus & +1 Rep')]
+def dep_card(code, name, k, a, m):
+    return (f'<div class="bb dep"><img class="fr" src="{T}frame_departemen.jpg"><div class="z hdr">DEPARTEMEN</div><div class="z pil">1×/Q</div>'
+            f'<div class="z ttl2" style="top:21%;height:27%;gap:1cqw"><img src="{I}rep.png" style="width:12cqw;height:12cqw"><span style="font-size:6cqw">{name}</span></div>'
+            f'<div class="z fx depfx"><div><b>🔴 1–3</b> {k}</div><div><b>🟡 4–7</b> {a}</div><div><b>🟢 8–10</b> {m}</div></div>'
+            f'<div class="z ftr">{code}</div></div>')
+DEPCARDS = '<div class="depgrid">' + ''.join(dep_card(*d) for d in DEPS) + '</div><p class="small" style="margin:0 0 1mm;color:#8a90a0">Kartu Departemen v0.3.6.1. Teks DEP-001, DEP-004 dan DEP-005 sudah dirapikan dari v3.5.3.</p>'
+p17 = rd(17).replace('@@DEPCARDS@@', DEPCARDS)
+page('p17', 3, inner(p17), 'Persiapan: Kartu Departemen'); sec(3, 'Bagikan kartu Departemen', 'p17')
 chapter(4)
 page('gal', 4, gallery, 'Satu putaran dalam gambar'); sec(4, 'Satu putaran dalam gambar', 'gal')
 titles4 = {5: 'Alur main · Langkah 0–1', 6: 'Langkah 2 · Maju lapor', 7: 'Langkah 3–4 · Kelalaian & nilai meja', 8: 'Penutup · Bonus · Memo', 9: 'SP, Krisis, Tutup Buku, akhir game'}
 for n in range(5, 10):
     h = rd(n); page(f'p{n}', 4, inner(h), re.search(r'v0\.3\.6\.1 — ([^<]*)</span>', h).group(1), re.search(r'<section class="([^"]*)"', h).group(1)); sec(4, titles4[n], f'p{n}')
 chapter(5)
-for n, t in [(10, 'Contoh satu putaran'), (11, 'Rapat Perdana & kamus'), (17, 'Aturan lanjutan: Departemen'), (12, 'Contekan meja')]:
+for n, t in [(10, 'Contoh satu putaran'), (11, 'Rapat Perdana & kamus'), (12, 'Contekan meja')]:
     h = rd(n); page(f'p{n}', 5, inner(h), re.search(r'v0\.3\.6\.1 — ([^<]*)</span>', h).group(1), re.search(r'<section class="([^"]*)"', h).group(1)); sec(5, t, f'p{n}')
 chapter(6)
 for n, t in [(13, 'Pilar identitas & target'), (14, 'Tuas desain & alasan aturan'), (15, 'Kartu baru, simulator, belum diuji')]:

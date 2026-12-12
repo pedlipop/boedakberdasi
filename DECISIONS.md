@@ -20,7 +20,7 @@ Catatan detail per tahap ada di [docs/memory/roadmap-decisions.md](docs/memory/r
 7. **Tutup Buku & SP/Krisis** — Krisis memberi SP (bukan langsung dipecat), dicek langsung saat Rep < 2, reset Rep ke 6; SP2 + KPI 0 = dipecat; seri KPI terendah di Q4: laporan beda tema kena -1 dulu, lalu Pimpinan memilih.
 8. **Menang/kalah** — Rep 0-3 di akhir Q4 = tim kalah; "Menang Sebagian" jadi **Kontrak Diperpanjang**; Menang Solo jadi **Karyawan Terbaik**; mode pemula **Rapat Perdana** disetujui. Elemen bertahan hidup v3.5.3 tetap dipakai semua.
 
-9. **Aturan lanjutan: Departemen** (game kedua dan seterusnya) — tiap pemain dapat 1 Departemen acak terbuka (5P: 1 sisa ke kotak); dipakai 1× per Triwulan di giliran sendiri sesuai zona KPI saat itu; bukan Aksi; dibalik setelah dipakai, dibuka lagi saat Tutup Buku. Teks dirapikan: HRD Awasi (intip 1 Kinerja depan lawan), Legal/IT Kritis (lepas Memo-mu atau buang 1 Kelalaian ⏳-mu), Legal/IT Aman (Abaikan Aksi), Marketing Awasi (maju sekarang). Kekuatan antar departemen dibiarkan. Simulasi 5P 3.000 game: tim kalah 49,5% dengan Departemen (51,6% tanpa). Ada di buku draf 2d hal. 23.
+9. **Aturan lanjutan: Departemen** (game kedua dan seterusnya) — tiap pemain dapat 1 Departemen acak terbuka (5P: 1 sisa ke kotak); dipakai 1× per Triwulan di giliran sendiri sesuai zona KPI saat itu; bukan Aksi; dibalik setelah dipakai, dibuka lagi saat Tutup Buku. Teks dirapikan: HRD Awasi (intip 1 Kinerja depan lawan), Legal/IT Kritis (lepas Memo-mu atau buang 1 Kelalaian ⏳-mu), Legal/IT Aman (Abaikan Aksi), Marketing Awasi (maju sekarang). Kekuatan antar departemen dibiarkan. Simulasi 5P 3.000 game: tim kalah 49,5% dengan Departemen (51,6% tanpa). Kartu dibagikan saat persiapan sebelum main; ada di Bab 3 Persiapan (buku draf 2e hal. 13) lengkap dengan gambar 6 kartunya. Dua tafsiran (kekuatan tertunda diumumkan di giliran sendiri; slot Depan GA sampai Tutup Buku) disetujui.
 
 Hasil simulasi akhir (5P, 2000 game, semua aturan baru): tim kalah ~50%, Menang Penuh ~10% pemain, dipecat ~12%.
 
@@ -28,11 +28,11 @@ Hasil simulasi akhir (5P, 2000 game, semua aturan baru): tim kalah ~50%, Menang 
 
 | Folder | Isi |
 |---|---|
-| `rulebook-v0361/` | Draf buku panduan v0.3.6.1 (draf 1, 2, 2b, 2c, 2d — terbaru 2d), sumber HTML (`source-html/`, `source-html-d2/` + `build.py`), aset gambar (`art/`: scenes, icons, templates kartu & playmat, ref gaya v3.5, `gen.py` untuk Nano Banana) |
+| `rulebook-v0361/` | Draf buku panduan v0.3.6.1 (draf 1, 2, 2b, 2c, 2d, 2e — terbaru 2e), sumber HTML (`source-html/`, `source-html-d2/` + `build.py`), aset gambar (`art/`: scenes, icons, templates kartu & playmat, ref gaya v3.5, `gen.py` untuk Nano Banana) |
 | `simulation/` | Simulator balance Python (`bb_sim.py` untuk v3.5.3, `bb_sim_v0361.py` dengan semua aturan baru, flag `dept` untuk Departemen; pakai `PYTHONHASHSEED=0`) |
 | `originals-v3.5/` | PDF asli v3.5 / v3.5.3: buku panduan, playmat, set 180 kartu |
 | `docs/memory/` | Catatan memori proyek (ekspor markdown) |
 
 `art/gen.py` membaca kunci API dari variabel lingkungan `GEMINI_API_KEY`; tidak ada kunci yang disimpan di repo.
 
-Ukuran file besar: draf 2b ±21 MB, draf 2c ±13 MB, draf 2d ±13 MB, draf 2 ±11 MB (semua di bawah batas GitHub 100 MB, jadi tidak memakai Git LFS).
+Ukuran file besar: draf 2b ±21 MB, draf 2c ±13 MB, draf 2d ±13 MB, draf 2e ±13 MB, draf 2 ±11 MB (semua di bawah batas GitHub 100 MB, jadi tidak memakai Git LFS).
