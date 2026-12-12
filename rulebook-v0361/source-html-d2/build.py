@@ -126,7 +126,7 @@ anat2 = f'''<h2><span class="tag">ANATOMI</span> Kartu lainnya</h2>
  </div>
  <p class="small" style="margin:1.5mm 0 0">Hadiah ✔ dan hukuman ✘ tiap Memo ada di tabel Memo (hal. @@p8@@).</p></div>
 <div class="grid2">
- <div class="box"><div class="anat">{bb('departemen', 'DEPARTEMEN', 'DEP', 'Departemen', 'dep', fx='Kekuatan khusus per zona KPI', size='xs')}<div><b>⬛ Departemen</b> (6)<p class="small" style="margin:1mm 0 0">Kekuatan khusus per zona KPI. <b>Simpan dulu di game pertama</b>, dibagikan sebelum main mulai game kedua (hal. @@p17@@).</p><p class="small" style="margin:0;color:#8a90a0">Gambar: contoh tata letak, bukan kartu asli.</p></div></div></div>
+ <div class="box"><div class="anat">{bb('departemen', 'DEPARTEMEN', 'DEP', 'Departemen', 'dep', fx='Kekuatan khusus per zona KPI', size='xs')}<div><b>⬛ Departemen</b> (6)<p class="small" style="margin:1mm 0 0">Kekuatan khusus per zona KPI. Dibagikan sebelum main, dipakai sejak game pertama (hal. @@p17@@).</p><p class="small" style="margin:0;color:#8a90a0">Gambar: contoh tata letak, bukan kartu asli.</p></div></div></div>
  <div class="box b"><b>🟦 Contekan Meja</b> (2)<p class="small" style="margin:1mm 0 0">Ringkasan aturan untuk ditaruh terbuka di meja (isinya sama dengan hal. @@p12@@).</p></div>
 </div>'''
 
