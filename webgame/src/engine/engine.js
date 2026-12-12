@@ -312,7 +312,7 @@ export class Game {
     let ns = 1;
     if (d === 1) {
       for (const p of this.alive()) this.addKpi(p, -1, 'Hari Merah');
-      this.addRep(this.flags.merah1 ? -1 : -2, 'Hari Merah'); ns = 2;
+      this.addRep(-1, 'Hari Merah'); ns = 2;
     } else if (d === 5) ns = 2;
     this.sits = [];
     for (let i = 0; i < ns; i++) {
