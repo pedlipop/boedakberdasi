@@ -122,7 +122,7 @@ export class Game {
   addKas(d, src = '') {
     if (!d) return;
     const old = this.kas;
-    this.kas = clamp(this.kas + d, 0, 5);
+    this.kas = clamp(this.kas + d, 0, this.flags.kas6 ? 6 : 5);
     if (this.kas !== old) this.say(`Kas ${d > 0 ? '+' : ''}${d} (${src}) → ${this.kas}`, d > 0 ? 'good' : 'bad');
   }
   addB(p, d, src = '') {
@@ -161,15 +161,16 @@ export class Game {
   }
   krisis() {
     if (this.over || this.rep >= 2) return;
-    if (this.q >= 4) {
+    if (this.q >= 4 && !(this.flags.q4save && this.kas >= 3 && !this.q4saved)) {
       this.say('🚨 Reputasi di bawah 2 di Q4: BANGKRUT! Semua kalah.', 'bad');
       this.result = 'bangkrut'; this.over = true; throw new GameOver();
     }
+    if (this.q >= 4) { this.kas -= 3; this.q4saved = true; this.rep = 4; this.say('Kas 3 dipakai menyelamatkan kantor (eksperimen).'); return; }
     const lim = { 1: 2, 2: 3, 3: 4 }[this.q];
     this.say(`🚨 KRISIS KANTOR (Q${this.q}): pemain KPI ≤ ${lim} dapat SP, Reputasi kembali ke 6.`, 'bad');
     this.bump('krisis');
     for (const p of this.alive()) if (p.kpi <= lim) this.giveSp(p, 'Krisis');
-    this.rep = 6;
+    this.rep = this.flags.reset7 ? 7 : 6;
   }
 
   drawKel(p, why = '') {
@@ -311,7 +312,7 @@ export class Game {
     let ns = 1;
     if (d === 1) {
       for (const p of this.alive()) this.addKpi(p, -1, 'Hari Merah');
-      this.addRep(-2, 'Hari Merah'); ns = 2;
+      this.addRep(this.flags.merah1 ? -1 : -2, 'Hari Merah'); ns = 2;
     } else if (d === 5) ns = 2;
     this.sits = [];
     for (let i = 0; i < ns; i++) {
@@ -373,7 +374,7 @@ export class Game {
     if (e.rep) this.addRep(e.rep, s.name);
     if (e.kas) this.addKas(e.kas, s.name);
     if (s.krisis && this.q >= 3) {
-      this.addRep(-1, 'tekanan Q3–Q4');
+      if (!this.flags.q34noRep) this.addRep(-1, 'tekanan Q3–Q4');
       this.sitKpi(dice(this.alive()), -1, 'tekanan Q3–Q4');
     }
   }
@@ -983,7 +984,7 @@ export class Game {
       this.addRep(2, 'Super Kompak'); this.addKas(1, 'Super Kompak');
       for (const r of this.row) if (r.p && r.p.alive && r.c.th === t) { this.addKpi(r.p, 1, 'Super Kompak'); this.addB(r.p, 1, 'Super Kompak'); }
     } else if (res === 'kompak') {
-      this.addRep(1, 'Kompak');
+      this.addRep(this.flags.kompak2q4 && this.q === 4 ? 2 : 1, 'Kompak');
       for (const r of this.row) if (r.p && r.p.alive && r.c.th === t && this.focus.includes(t)) this.addKpi(r.p, 1, 'Kompak');
     } else if (res === 'buntu') {
       if (this.projThisRound) this.say('Rapat Buntu batal karena Target Proyek selesai putaran ini.', 'good');
@@ -1019,7 +1020,7 @@ export class Game {
     if (!ok) return;
     this.kas -= card.cost; this.belanjaUsed = true; this.bump('buy_' + card.cost);
     this.say(`💰 Belanja ${card.name}: Kas -${card.cost} → ${this.kas}.`, 'good');
-    if (card.cost === 5) this.addRep(3, card.name);
+    if (card.cost === 5) this.addRep(this.flags.darurat4 ? 4 : 3, card.name);
     else if (card.cost === 4) { for (const p of this.alive()) this.addKpi(p, 1, card.name); this.addRep(1, card.name); }
     else if (card.cost === 3) {
       this.addRep(1, card.name);
@@ -1078,7 +1079,7 @@ export class Game {
   *tutupBuku() {
     this.say(`═══ Tutup Buku Q${this.q} ═══`, 'head');
     for (const p of this.alive()) { p.back = []; p.ha = []; p.front = []; p.hk = []; p.extraFront = false; }
-    this.addRep(this.q <= 2 ? -2 : -4, 'Target kantor');
+    this.addRep(this.q <= 2 ? -2 : (this.flags.tutup3 ? -3 : -4), 'Target kantor');
     if (this.flags.lateKrisis) this.krisis();
     if (this.q <= 3) {
       for (const p of this.alive()) if (p.kpi >= 8 && p.sp > 0) { p.sp--; this.say(`${p.name}: Pemutihan, SP berkurang 1.`, 'good'); }
