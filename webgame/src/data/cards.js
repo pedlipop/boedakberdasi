@@ -757,7 +757,7 @@ export default {
    "label": "JAGA",
    "timing": "OWN",
    "eff": "jaga_abaikan",
-   "text": "Putaran ini: Abaikan Aksi & Kelalaian (Aksi lawan tidak berpengaruh, Kelalaian tertutupmu dibuang tanpa dibuka)."
+   "text": "Abaikan Aksi & Kelalaian putaran ini."
   },
   {
    "id": "AKS-005",

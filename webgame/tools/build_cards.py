@@ -51,7 +51,7 @@ for c in raw:
         lab, tim, eff = AKS[num]
         txt = clean(' '.join(L[3:-1]))
         if num == 21: txt = 'Bayar 1 Bonus: buang 1 Kelalaian (tertutup / ⏳) milik siapa saja.'
-        if num == 4: txt = 'Putaran ini: Abaikan Aksi & Kelalaian (Aksi lawan tidak berpengaruh, Kelalaian tertutupmu dibuang tanpa dibuka).'
+        if num == 4: txt = 'Abaikan Aksi & Kelalaian putaran ini.'
         label = L[2].split(' 📌')[0].replace('URUTAN Setelah', 'Setelah').strip()
         if num == 36: label = 'POTONG ANTREAN'
         out['aksi'].append(dict(id=cd, th=thof(L[0]), name=L[1], label=label, timing=tim, eff=eff, text=txt))

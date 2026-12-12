@@ -1,3 +1,8 @@
+import '@fontsource/lilita-one/latin-400.css';
+import '@fontsource/figtree/latin-400.css';
+import '@fontsource/figtree/latin-600.css';
+import '@fontsource/figtree/latin-700.css';
+import '@fontsource/figtree/latin-800.css';
 import React, { useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import './ui/styles.css';
@@ -11,11 +16,11 @@ import { icon } from './ui/assets.js';
 function App() {
   const [tab, setTab] = useState('game');
   const [cfg, setCfg] = useState(null);
-  const tabs = [['game', '🎲 Main'], ['creator', '🃏 Card Creator'], ['tracker', '📊 Stat Tracker'], ['rules', '📖 Kartu & Aturan']];
+  const tabs = [['game', 'Main'], ['creator', 'Card Creator'], ['tracker', 'Stat Tracker'], ['rules', 'Kartu & Aturan']];
   return (
     <>
       <div className="nav">
-        <div className="brand"><img src={icon('pimpinan')} alt="" />BOEDAK BERDASI <span style={{ fontWeight: 600, opacity: .8 }}>v0.3.6.1</span></div>
+        <div className="brand"><img src={icon('pimpinan')} alt="" />Boedak Berdasi <small>v0.3.6.1</small></div>
         {tabs.map(([k, v]) => <button key={k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>{v}</button>)}
       </div>
       <div style={{ display: tab === 'game' ? 'block' : 'none' }}>

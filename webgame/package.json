@@ -9,6 +9,8 @@
     "sim": "node scripts/simulate.mjs"
   },
   "dependencies": {
+    "@fontsource/figtree": "^5.3.1",
+    "@fontsource/lilita-one": "^5.3.1",
     "html-to-image": "^1.11.13",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"

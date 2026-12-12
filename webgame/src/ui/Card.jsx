@@ -58,7 +58,7 @@ export function Card({ c, size = 'sm', onClick, selected, dim, title }) {
       <div className={`bb dep ${size} ${selected ? 'sel' : ''} ${dim ? 'dim' : ''}`} onClick={onClick} title={title}>
         <img className="fr" src={frame('departemen')} alt="" />
         <div className="z hdr">DEPARTEMEN</div><div className="z pil">1×/Q</div>
-        <div className="z ttl" style={{ top: '21%' }}>{c.name}</div>
+        <div className="z ttl">{c.name}</div>
         <div className="z depfx">
           <div><b>🔴 1–3</b> {c.K}</div><div><b>🟡 4–7</b> {c.A}</div><div><b>🟢 8–10</b> {c.M}</div>
         </div>

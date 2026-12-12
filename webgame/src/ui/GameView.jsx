@@ -46,35 +46,37 @@ export default function GameView({ config, onExit }) {
       )}
       {zoom && <div className="zoom" onClick={() => setZoom(null)}><Card c={zoom} size="xl" /></div>}
 
-      <div className="status" style={{ marginBottom: 10 }}>
-        <div className="stat"><div className="k">Triwulan</div><div className="v">Q{g.q || 1}</div><div className="small">putaran {g.rd + 1}/{g.n}</div></div>
-        <div className="stat"><div className="k">Reputasi kantor</div><div className="v"><img src={icon('rep')} alt="" />{g.rep}</div>
-          <div className="track">{Array.from({ length: 16 }, (_, i) => <span key={i} className={`${i <= g.rep ? 'on' : ''} ${i < 4 ? 'bad' : ''} ${i >= 10 ? 'win' : ''}`} />)}</div></div>
-        <div className="stat"><div className="k">Kas kantor</div><div className="v"><img src={icon('kas')} alt="" />{g.kas}<span className="small">/5</span></div></div>
+      <div className="direksi">
+        <div className="stat"><div className="k">Triwulan</div><div className="v">Q{g.q || 1}</div><div className="small">putaran {g.rd + 1} dari {g.n}</div></div>
+        <div className="stat"><div className="k">Reputasi kantor</div><div className="v"><img src={icon('rep')} alt="" />{g.rep}<span className="small">dari 15</span></div>
+          <div className="gauge" aria-hidden="true">{Array.from({ length: 16 }, (_, i) => <span key={i} className={`${i <= g.rep && i > 0 ? 'on' : ''} ${i < 4 ? 'bad' : ''} ${i >= 10 ? 'win' : ''}`} />)}</div>
+          <div className="gauge-l"><span>0–3 kalah</span><span>10+ syarat Menang Penuh</span></div></div>
+        <div className="stat"><div className="k">Kas kantor</div><div className="v"><img src={icon('kas')} alt="" />{g.kas}</div>
+          <div className="kas" aria-hidden="true">{Array.from({ length: 5 }, (_, i) => <span key={i} className={i < g.kas ? 'on' : ''} />)}</div></div>
         <div className="stat"><div className="k">Dadu</div><div className="v">{g.lastDie ? <><span className="die">{DIE_FACE[g.lastDie]}</span><span className="small">{DIE_NAME[g.lastDie]}</span></> : '–'}</div></div>
-        <div className="stat"><div className="k">Pimpinan Rapat</div><div className="v" style={{ fontSize: 16 }}><img src={icon('pimpinan')} alt="" />{L ? L.name : '–'}</div></div>
-        <div className="stat grow"><div className="k">Tema Fokus</div><div className="row" style={{ marginTop: 4 }}>{g.focus.length ? g.focus.map((t) => <ThemeChip key={t} th={t} />) : <span className="small">belum ada</span>}</div>
-          <div className="small">Belanja Kas Triwulan ini: {g.belanjaUsed ? 'sudah dipakai' : 'belum'} · Stok Memo: {Object.entries(g.memoSupply).map(([k, v]) => `${MEMO_NAME[k]} ${v}`).join(', ')}</div></div>
-        <div className="row"><button className="sm ghost" onClick={onExit}>⟵ Keluar</button></div>
+        <div className="stat"><div className="k">Tema Fokus</div><div className="row" style={{ marginTop: 4 }}>{g.focus.length ? g.focus.map((t) => <ThemeChip key={t} th={t} />) : <span className="small">menunggu dadu</span>}</div>
+          <div className="small">Belanja Kas: {g.belanjaUsed ? 'sudah dipakai Triwulan ini' : 'masih tersedia'}</div></div>
+        <button className="sm ghost" onClick={onExit}>Keluar</button>
       </div>
 
       <div className="board">
-        <div className="col">
-          <div className="panel">
-            <div className="row" style={{ alignItems: 'flex-start' }}>
-              <div className="col"><b>Situasi putaran ini</b><div className="row">{g.sits.map((s, i) => <Card key={i} c={s} size="sm" onClick={() => setZoom(s)} />)}{!g.sits.length && <span className="small">—</span>}</div></div>
-              <div className="col"><b>Target Proyek {g.projDone ? '✅' : ''}</b>{g.proj ? <Card c={g.proj} size="sm" dim={g.projDone} onClick={() => setZoom(g.proj)} /> : <span className="small">—</span>}</div>
-              <div className="col grow"><b>Meja Laporan</b>
+        <div className="col" style={{ gap: 16 }}>
+          <div className="table">
+            <div className="head">
+              <div className="col"><h3>Situasi</h3><div className="row">{g.sits.map((s, i) => <Card key={i} c={s} size="sm" onClick={() => setZoom(s)} />)}{!g.sits.length && <span className="small">Belum dibuka</span>}</div></div>
+              <div className="col"><h3>Target Proyek{g.projDone ? ' (selesai)' : ''}</h3>{g.proj ? <Card c={g.proj} size="sm" dim={g.projDone} onClick={() => setZoom(g.proj)} /> : <span className="small">—</span>}</div>
+              <div className="col grow"><h3>Meja Laporan{L ? ` · Pimpinan: ${L.name}` : ''}</h3>
                 <div className="meja">{Array.from({ length: g.n }, (_, i) => {
                   const r = g.row[i];
-                  return r ? <div key={i} className="slotwrap"><Card c={r.c} size="sm" onClick={() => setZoom(r.c)} /><div className="who">#{i + 1} {r.filler ? 'pengisi' : r.p.name}</div></div>
-                    : <div key={i} className="slotwrap"><div className="slot">{i + 1}</div></div>;
+                  return r ? <div key={i} className="slotwrap"><Card c={r.c} size="sm" onClick={() => setZoom(r.c)} /><div className="who">{i + 1}. {r.filler ? 'kartu pengisi' : r.p.name}</div></div>
+                    : <div key={i} className="slotwrap"><div className={`slot ${i === g.row.length ? 'next' : ''}`}>{i + 1}</div></div>;
                 })}</div>
               </div>
             </div>
-            <div className="row"><button className="sm ghost" onClick={() => setShowPool(!showPool)}>{showPool ? 'Sembunyikan' : 'Lihat'} 6 Situasi Triwulan ini</button>
-              {g.lastPattern && <span className="chip">Hasil rapat terakhir: {{ super: '🔥 Super Kompak', kompak: '⭐ Kompak', pair: '🤝 2 Pasang', buntu: '❌ Rapat Buntu' }[g.lastPattern.res]} {g.lastPattern.t ? TH_ICON[g.lastPattern.t] : ''}</span>}</div>
-            {showPool && <div className="row" style={{ marginTop: 6 }}>{g.poolAll.map((s) => <Card key={s.id} c={s} size="xs" onClick={() => setZoom(s)} />)}</div>}
+            <div className="tools"><button className="sm" onClick={() => setShowPool(!showPool)}>{showPool ? 'Tutup' : 'Lihat'} 6 Situasi Triwulan ini</button>
+              {g.lastPattern && <span className="chip" style={{ color: 'var(--navy)' }}>Rapat terakhir: {{ super: 'Super Kompak', kompak: 'Kompak', pair: '2 Pasang (aman)', buntu: 'Rapat Buntu' }[g.lastPattern.res]} {g.lastPattern.t ? TH_ICON[g.lastPattern.t] : ''}</span>}
+              <span className="small">Stok Memo: {Object.entries(g.memoSupply).map(([k, v]) => `${MEMO_NAME[k]} ${v}`).join(' · ')}</span></div>
+            {showPool && <div className="row" style={{ marginTop: 8, position: 'relative', zIndex: 1 }}>{g.poolAll.map((s) => <Card key={s.id} c={s} size="xs" onClick={() => setZoom(s)} />)}</div>}
           </div>
 
           {g.finished ? <EndPanel g={g} onExit={onExit} /> : req && !needHandoff && (
@@ -88,11 +90,11 @@ export default function GameView({ config, onExit }) {
           </div>
         </div>
         <div className="col">
-          <div className="panel"><b>Etika rapat</b>
+          <div className="panel"><h3>Etika rapat</h3>
             <p className="small">Ada yang lupa "Bapak/Ibu", salam, "Terima kasih", atau "Maaf, Pak!"? Tekan namanya: -1 Bonus (kalau Bonus kosong, ambil 1 Kelalaian).</p>
-            <div className="row">{g.alive().map((p) => <button key={p.i} className="sm" disabled={g.finished} onClick={() => { g.etika(p.i); force(); }}>🙇 {p.name}</button>)}</div>
+            <div className="row">{g.alive().map((p) => <button key={p.i} className="sm" disabled={g.finished} onClick={() => { g.etika(p.i); force(); }}>{p.name} lupa</button>)}</div>
           </div>
-          <div className="panel"><b>Catatan rapat</b><Log g={g} /></div>
+          <div className="notepad"><h3>Notulen rapat</h3><Log g={g} /></div>
         </div>
       </div>
     </div>
@@ -118,7 +120,7 @@ function Chooser({ g, req, actorName, sel, setSel, answer, setZoom }) {
   const cards = req.cards || [];
   return (
     <div className="panel chooser col">
-      <div className="small">Keputusan untuk: <b>{actorName}</b></div>
+      <span className="who">{actorName}</span>
       <h3>{req.title}</h3>
       {cards.length > 0 && <div className="row">{cards.map((c) => <Card key={c.id} c={c} size="md" onClick={() => setZoom(c)} />)}</div>}
       {groups.map((gr) => (
@@ -150,7 +152,7 @@ function MyDesk({ g, p, setZoom }) {
   if (!p.alive) return null;
   return (
     <div className="panel col">
-      <b>Meja kerja {p.name} (hanya kamu yang lihat)</b>
+      <h3>Meja kerja {p.name}</h3><span className="small">Hanya kamu yang melihat bagian ini.</span>
       <div className="row" style={{ alignItems: 'flex-start' }}>
         <div className="col"><span className="grp">Baris Depan · Kinerja</span><div className="hand">{p.front.map((c) => <Card key={c.id} c={c} size="sm" onClick={() => setZoom(c)} />)}</div></div>
         <div className="col"><span className="grp">Baris Belakang · Aksi {g.slots(p) === 1 ? '(1 slot terkunci: Panik)' : ''}</span><div className="hand">{p.back.map((c, i) => <Card key={c.id} c={c} size="sm" dim={i >= g.slots(p)} onClick={() => setZoom(c)} />)}</div></div>
@@ -167,7 +169,7 @@ function Mat({ g, p, me }) {
   const turn = g.pending && g.pending.actor === p.i;
   return (
     <div className={`mat ${g.curLeader === p ? 'leader' : ''} ${turn ? 'turn' : ''} ${p.alive ? '' : 'out'}`}>
-      <div className="nm">{g.curLeader === p && <img src={icon('pimpinan')} width={20} alt="Pimpinan" />}{p.name}<span className="small">{p.bot ? '🤖 ' + BOT_STYLES[p.bot] : '🙋 manusia'}</span></div>
+      <div className="nm">{p.name}<span className="small">{p.bot ? BOT_STYLES[p.bot] : 'Manusia'}</span></div>
       <div className="badges">
         <span className={`badge kpi${z}`}><img src={icon('kpi')} alt="" />KPI {p.kpi}</span>
         <span className="badge"><img src={icon('bonus')} alt="" />Bonus {p.b}</span>
