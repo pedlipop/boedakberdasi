@@ -30,9 +30,12 @@ function Live() {
   const [st, setSt] = useState(() => { try { return JSON.parse(localStorage.getItem('bb_tracker_live')) || null; } catch { return null; } });
   const [names, setNames] = useState('Ani, Budi, Candra, Dina, Eko');
   const [undo, setUndo] = useState([]);
+  const [msg, setMsg] = useState('');
+  const [ask, setAsk] = useState(false);
   const put = (s, msg) => { setUndo([...undo.slice(-40), st]); const n = { ...s, log: [...s.log, `Q${s.q} P${s.rd}: ${msg}`] }; setSt(n); localStorage.setItem('bb_tracker_live', JSON.stringify(n)); };
   if (!st) return (
     <div className="panel col" style={{ maxWidth: 640 }}>
+      {msg && <div className="recent"><b>{msg}</b></div>}
       <h3>Tracker untuk game fisik</h3>
       <p className="small">Catat angka saat main di meja sungguhan: Reputasi, Kas, KPI, Bonus, SP. Di akhir game hasilnya dihitung sesuai aturan v0.3.6.1 dan disimpan ke riwayat.</p>
       <label>Nama pemain (pisahkan koma, 4–6 orang)</label>
@@ -60,7 +63,7 @@ function Live() {
     const full = players.filter((p) => p.outcome === 'full');
     if (full.length) { const mx = Math.max(...full.map((p) => p.kpi)); const c = full.filter((p) => p.kpi === mx); const mb = Math.max(...c.map((p) => p.b)); c.filter((p) => p.b === mb).forEach((p) => { p.best = true; }); }
     saveHistory({ src: 'meja', date: new Date().toISOString(), v: '0.3.6.1', n: st.ps.length, result, rep, kas: st.kas, players, log: st.log });
-    alert(`Disimpan: ${RES[result]}. Lihat tab Riwayat & statistik.`);
+    setMsg(`Game tersimpan: ${RES[result]}. Hasilnya ada di Riwayat & statistik.`);
     localStorage.removeItem('bb_tracker_live'); setSt(null);
   };
   return (
@@ -83,7 +86,8 @@ function Live() {
             <button className="sm" onClick={tutup}>📕 Tutup Buku Q{st.q}</button>
             <button className="sm" disabled={!undo.length} onClick={() => { setSt(undo[undo.length - 1]); setUndo(undo.slice(0, -1)); }}>↶ Batal</button>
             <button className="sm pri" onClick={finish}>🏁 Selesai & hitung hasil</button>
-            <button className="sm ghost" onClick={() => { if (confirm('Hapus game yang sedang dicatat?')) { localStorage.removeItem('bb_tracker_live'); setSt(null); } }}>Hapus</button>
+            {ask ? <><span className="small">Hapus catatan game ini?</span><button className="sm" onClick={() => { localStorage.removeItem('bb_tracker_live'); setSt(null); setAsk(false); }}>Ya, hapus</button><button className="sm ghost" onClick={() => setAsk(false)}>Batal</button></>
+              : <button className="sm ghost" onClick={() => setAsk(true)}>Hapus</button>}
           </div>
           {st.rep < 2 && <b style={{ color: '#b3261e' }}>Reputasi di bawah 2: {st.q === 4 ? 'BANGKRUT!' : 'Krisis Kantor sekarang!'}</b>}
         </div>
@@ -116,6 +120,7 @@ function Live() {
 function Stats() {
   const [h, setH] = useState(loadHistory());
   const [src, setSrc] = useState('all');
+  const [ask, setAsk] = useState(false);
   const list = h.filter((g) => src === 'all' || g.src === src);
   const N = list.length;
   const pl = list.flatMap((g) => g.players.map((p) => ({ ...p, n: g.n })));
@@ -132,7 +137,8 @@ function Stats() {
         <span className="grow" />
         <button className="sm" onClick={() => download('boedak-berdasi-riwayat.json', JSON.stringify(h, null, 1))}>⬇ Ekspor JSON</button>
         <label className="sm" style={{ cursor: 'pointer' }}>⬆ Impor <input type="file" accept=".json" onChange={imp} style={{ display: 'none' }} /></label>
-        <button className="sm ghost" onClick={() => { if (confirm('Hapus semua riwayat?')) { setHistory([]); setH([]); } }}>Hapus semua</button>
+        {ask ? <><span className="small">Hapus semua riwayat?</span><button className="sm" onClick={() => { setHistory([]); setH([]); setAsk(false); }}>Ya, hapus</button><button className="sm ghost" onClick={() => setAsk(false)}>Batal</button></>
+          : <button className="sm ghost" onClick={() => setAsk(true)}>Hapus semua</button>}
       </div>
       <div className="status">
         <div className="stat"><div className="k">Game</div><div className="v">{N}</div></div>
