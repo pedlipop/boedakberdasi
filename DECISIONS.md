@@ -22,6 +22,8 @@ Catatan detail per tahap ada di [docs/memory/roadmap-decisions.md](docs/memory/r
 
 9. **Departemen** (dipakai sejak game pertama, termasuk Rapat Perdana) — tiap pemain dapat 1 Departemen acak terbuka (5P: 1 sisa ke kotak); dipakai 1× per Triwulan di giliran sendiri sesuai zona KPI saat itu; bukan Aksi; dibalik setelah dipakai, dibuka lagi saat Tutup Buku. Teks dirapikan: HRD Awasi (intip 1 Kinerja depan lawan), Legal/IT Kritis (lepas Memo-mu atau buang 1 Kelalaian ⏳-mu), Legal/IT Aman (Abaikan Aksi), Marketing Awasi (maju sekarang). Kekuatan antar departemen dibiarkan. Simulasi 5P 3.000 game: tim kalah 49,5% dengan Departemen (51,6% tanpa). Kartu dibagikan saat persiapan sebelum main; ada di Bab 3 Persiapan (buku draf 2e hal. 13) lengkap dengan gambar 6 kartunya. Dua tafsiran (kekuatan tertunda diumumkan di giliran sendiri; slot Depan GA sampai Tutup Buku) disetujui.
 
+10. **Hari Merah** (2026-12-12) — dadu 1 Hari Merah jadi Rep -1 (dulu -2). Alasan: simulasi web dengan Krisis dicek langsung (7C) memberi tim kalah 58,5%; dengan Rep -1 jadi 51,0% (5P, 4.000 game), Menang Penuh 10,8%, dipecat 9,8%. Simulator Python lama mengecek Krisis hanya di titik tertentu, jadi angka 50% sebelumnya belum memakai 7C.
+
 Hasil simulasi akhir (5P, 2000 game, semua aturan baru): tim kalah ~50%, Menang Penuh ~10% pemain, dipecat ~12%.
 
 ## Isi branch ini
